@@ -1,10 +1,10 @@
+import { StoreCard } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/feedback";
 import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
 import { FlashList } from "@shopify/flash-list";
 import { useRouter } from "expo-router";
-import { StoreCard } from "./components";
 import { HAS_STORES, STORES_LIST } from "./data";
 import styles from "./storesYouFollowScreenStyles";
 
@@ -39,7 +39,10 @@ const StoresYouFollowScreen = () => {
               name={item.name}
               imgSrc={item.imgSrc}
               followerNumber={item.followerNumber}
-              removeFollowing={() => {}}
+              // every store in this list is followed; pressing unfollows
+              isFollowing={true}
+              onFollowPress={() => {}}
+              onPress={() => router.push("/store")}
               style={styles.card}
             />
           )}

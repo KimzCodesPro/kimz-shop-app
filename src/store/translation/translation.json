@@ -257,13 +257,26 @@
       "favorite_addedDesc": "يمكنك العثور على هذا المنتج في المفضلة في أي وقت.",
       "favorite_removedTitle": "تمت الإزالة من المفضلة",
       "favorite_removedDesc": "لم يعد هذا المنتج في قائمة المفضلة.",
+      "store_title": "المتجر",
+      "product_title": "تفاصيل المنتج",
       "stores_followingButton": "تتابعه",
       "stores_emptyTitle": "لا تتابع أي متجر حتى الآن",
       "stores_emptyDesc": "تصفح المنتجات وتابع متاجرك المفضلة لتجدها هنا.",
       "stores_browseButton": "تصفح المنتجات",
       "stores_storeDetailTitle": "المتجر",
       "stores_storeProductsHeading": "المنتجات",
-      "stores_followersCount": "{{count}} متابع"
+      "stores_followersCount": "{{count}} متابع",
+      "itemDetails_title": "تفاصيل المنتج",
+      "itemDetails_inStock": "متوفر",
+      "itemDetails_color": "اللون",
+      "itemDetails_followButton": "متابعة",
+      "itemDetails_readMoreButton": "اقرأ المزيد",
+      "itemDetails_readLessButton": "اقرأ أقل",
+      "itemDetails_chooseAmount": "اختر الكمية :",
+      "itemDetails_total": "الإجمالي",
+      "itemDetails_addToCartButton": "أضف إلى السلة",
+      "itemDetails_outOfStock": "غير متوفر",
+      "itemDetails_notifyMeButton": "أشعرني عند توفره"
     }
   },
   "en": {
@@ -524,13 +537,26 @@
       "favorite_addedDesc": "You can find this item in your Favorites anytime.",
       "favorite_removedTitle": "Removed from Favorites",
       "favorite_removedDesc": "This item is no longer in your Favorites.",
+      "store_title": "Store",
+      "product_title": "Product Details",
       "stores_followingButton": "Following",
       "stores_emptyTitle": "You're not following any stores yet",
       "stores_emptyDesc": "Browse products and follow your favorite stores to see them here.",
       "stores_browseButton": "Browse Products",
       "stores_storeDetailTitle": "Store",
       "stores_storeProductsHeading": "Products",
-      "stores_followersCount": "{{count}} followers"
+      "stores_followersCount": "{{count}} followers",
+      "itemDetails_title": "Product Detail",
+      "itemDetails_inStock": "In Stock",
+      "itemDetails_color": "Color",
+      "itemDetails_followButton": "Follow",
+      "itemDetails_readMoreButton": "Read More",
+      "itemDetails_readLessButton": "Read Less",
+      "itemDetails_chooseAmount": "Choose amount :",
+      "itemDetails_total": "Total",
+      "itemDetails_addToCartButton": "Add to Cart",
+      "itemDetails_outOfStock": "Out of Stock",
+      "itemDetails_notifyMeButton": "Notify When Available"
     }
   }
 }
