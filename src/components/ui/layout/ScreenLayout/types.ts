@@ -1,3 +1,4 @@
+import { ReactNode } from "react";
 import { StyleProp, ViewStyle } from "react-native";
 import { VerticalScrollViewProps } from "../VerticalScrollView/types";
 
@@ -9,7 +10,7 @@ type ScreenLayoutBaseProps = {
   // Rendered outside the scroll view so it stays pinned while content scrolls.
   // A function rather than an element so the layout can read its presence off
   // the prop itself — the top inset it carries changes the screen's padding.
-  renderTopBar?: () => React.ReactNode;
+  renderTopBar?: () => ReactNode;
   hasTabBar?: boolean;
   // space between the TopBar and the content. Turn off for content that
   // should sit right under the TopBar, e.g. a full-width image carousel.
@@ -19,7 +20,7 @@ type ScreenLayoutBaseProps = {
   // branches, which is also what blurs a focused input when tapped.
   contentContainerStyle?: StyleProp<ViewStyle>;
   dismissKeyboardOnTap?: boolean;
-  children: React.ReactNode;
+  children: ReactNode;
 };
 
 // Props for the scroll view itself (refs, scroll events, bounce…). Content

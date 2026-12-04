@@ -21,12 +21,13 @@ const Section = <T,>({
           onActionPress={onActionPress}
         />
       </Gutter>
-      <SectionScroll
-        style={styles.scrolling}
-        data={data}
-        renderItem={renderItem}
-        itemHorizontalSpace={itemHorizontalSpace}
-      />
+      <Gutter paddingSides="start">
+        <SectionScroll
+          data={data}
+          renderItem={renderItem}
+          itemHorizontalSpace={itemHorizontalSpace}
+        />
+      </Gutter>
     </View>
   );
 };
