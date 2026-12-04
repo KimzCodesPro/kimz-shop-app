@@ -1,5 +1,5 @@
 import { IconName } from "@/components/icons";
-import React from "react";
+import { ReactNode } from "react";
 import { StyleProp, ViewStyle } from "react-native";
 
 export type StatusType = "default" | "error" | "focused" | "filled";
@@ -7,7 +7,7 @@ export type StatusType = "default" | "error" | "focused" | "filled";
 export type FieldWrapperProps = {
   label?: string;
   fieldIconName: IconName;
-  children: React.ReactNode;
+  children: ReactNode;
   errorMessage?: string;
   currentStatus: StatusType;
   style?: StyleProp<ViewStyle>;

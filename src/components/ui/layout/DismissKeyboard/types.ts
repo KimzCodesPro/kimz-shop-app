@@ -1,6 +1,7 @@
+import { ReactNode } from "react";
 import { StyleProp, ViewStyle } from "react-native";
 
 export type DismissKeyboardProps = {
-  children: React.ReactNode;
+  children: ReactNode;
   style?: StyleProp<ViewStyle>;
 };

@@ -1,6 +1,12 @@
+import { ReactNode } from "react";
 import { StyleProp, ViewStyle } from "react-native";
 
+// Which sides get the gutter. start/end rather than left/right so the padding
+// follows the writing direction under RTL.
+export type GutterPaddingSides = "both" | "start" | "end";
+
 export type GutterProps = {
-  children: React.ReactNode;
+  children: ReactNode;
+  paddingSides?: GutterPaddingSides;
   style?: StyleProp<ViewStyle>;
 };
