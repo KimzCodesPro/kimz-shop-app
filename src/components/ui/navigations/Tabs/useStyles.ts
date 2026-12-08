@@ -8,7 +8,7 @@ const useStyles = () => {
     container: {
       flex: 1,
     },
-    tabs: {
+    tabBar: {
       flexDirection: "row",
     },
     tab: {

@@ -56,8 +56,10 @@ const StoreScreen = () => {
         {/* "Products" + "See All" -> all store products */}
         <SectionTitle
           title={t("stores_storeProductsHeading")}
-          actionText={t("home_seeAll")}
-          onActionPress={openAllProductsHandler}
+          actionBtn={{
+            text: t("home_seeAll"),
+            onPress: openAllProductsHandler,
+          }}
         />
       </View>
       <FlashList

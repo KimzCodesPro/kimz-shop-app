@@ -2,7 +2,9 @@ import { StyleProp, ViewStyle } from "react-native";
 
 export type SectionTitleProps = {
   title: string;
-  actionText?: string;
-  onActionPress?: () => void;
+  actionBtn?: {
+    text: string;
+    onPress: () => void;
+  };
   style?: StyleProp<ViewStyle>;
 };

@@ -1,5 +1,10 @@
 import { SectionTitleProps } from "@/components/ui/layout/SectionTitle/types";
-import { SectionScrollProps } from "./SectionScroll/types";
+import { ReactNode } from "react";
 
-export type SectionProps<T> = Omit<SectionTitleProps, "style"> &
-  SectionScrollProps<T>;
+export type ItemHorizontalSpace = "small" | "large";
+
+export type SectionProps<T> = Omit<SectionTitleProps, "style"> & {
+  data: T[];
+  renderItem: (item: T, index: number) => ReactNode;
+  itemHorizontalSpace?: ItemHorizontalSpace;
+};

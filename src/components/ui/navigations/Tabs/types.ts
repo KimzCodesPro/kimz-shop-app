@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { StyleProp, ViewStyle } from "react-native";
 
-export type TabItem = {
+type TabItem = {
   tabPrefix: string;
   tabTitle: string;
   tabContent: ReactNode;

@@ -39,8 +39,10 @@ const CheckoutScreen = () => {
           <View style={styles.section}>
             <SectionTitle
               title={t("common_shippingAddress")}
-              actionText={t("checkout_change")}
-              onActionPress={openAddressSheetHandler}
+              actionBtn={{
+                text: t("checkout_change"),
+                onPress: openAddressSheetHandler,
+              }}
             />
             <AddressCard
               city={selectedAddress.city}
@@ -53,8 +55,10 @@ const CheckoutScreen = () => {
           <View style={styles.section}>
             <SectionTitle
               title={t("checkout_paymentMethod")}
-              actionText={t("checkout_change")}
-              onActionPress={openPaymentSheetHandler}
+              actionBtn={{
+                text: t("checkout_change"),
+                onPress: openPaymentSheetHandler,
+              }}
             />
             <PaymentCard
               cardNumber={selectedPayment.cardNumber}

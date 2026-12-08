@@ -14,11 +14,11 @@ const useStyles = () => {
       overflow: "hidden",
       backgroundColor: colors.background.surfaceRaised,
     },
-    body: {
+    content: {
       width: "50%",
       alignSelf: "center",
       gap: spacing.space4.height,
-      paddingHorizontal: spacing.space24.width,
+      paddingHorizontal: spacing.space20.width,
     },
     img: {
       width: "50%",

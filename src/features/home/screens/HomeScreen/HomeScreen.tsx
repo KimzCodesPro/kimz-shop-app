@@ -1,4 +1,4 @@
-import { avatarSample } from "@/assets/images";
+import { userSample } from "@/assets/images";
 import { TextInput } from "@/components/ui/inputs";
 import { Gutter, ScreenLayout } from "@/components/ui/layout";
 import { Tabs } from "@/components/ui/navigations";
@@ -29,7 +29,7 @@ const HomeScreen = () => {
         <Header
           userName={t("home_greeting", { name: "Jonathan" })}
           meta={t("home_greetingSub")}
-          imgSrc={avatarSample}
+          imgSrc={userSample}
           unReadNotifications={true}
           onUserPress={() => router.navigate("/account")}
           onFavoritePress={() => router.push("/favorites")}
@@ -51,7 +51,7 @@ const HomeScreen = () => {
         items={[
           {
             tabPrefix: "home",
-            tabTitle: t("common_bottomTabHome"),
+            tabTitle: t("home_tabHome"),
             tabContent: (
               <HomeTab
                 slides={PRODUCTS_SLIDES}
@@ -62,7 +62,7 @@ const HomeScreen = () => {
           },
           {
             tabPrefix: "category",
-            tabTitle: t("common_bottomTabCategory"),
+            tabTitle: t("home_tabCategory"),
             tabContent: <CategoryTab categories={CATEGORIES_LIST} />,
           },
         ]}

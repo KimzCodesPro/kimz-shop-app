@@ -1,11 +1,11 @@
-export type ProductSlide = {
+type ProductSlide = {
   id: number;
   title: string;
   shopName: string;
   img: string;
 };
 
-export type Product = {
+type Product = {
   productName: string;
   brand: string;
   price: number;
@@ -13,7 +13,7 @@ export type Product = {
   img: string;
 };
 
-export type BrandItem = {
+type BrandItem = {
   id: number;
   name: string;
   logo: string;

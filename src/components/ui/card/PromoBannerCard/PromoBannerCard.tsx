@@ -18,7 +18,7 @@ const PromoBannerCard = ({
 
   return (
     <Pressable onPress={onPress} style={[styles.container, style]}>
-      <View style={styles.body}>
+      <View style={styles.info}>
         <Typography
           textTransform="capitalize"
           variant="normalBold"

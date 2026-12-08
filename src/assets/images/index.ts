@@ -4,7 +4,7 @@ export const productPlaceholder = require("./placeholder-product.svg");
 export const categoryPlaceholder = require("./placeholder-category.svg");
 export const brandPlaceholder = require("./placeholder-brand.svg");
 // samples
-export const avatarSample = require("./sample-avatar.webp");
+export const userSample = require("./sample-avatar.webp");
 export const productSample = require("./sample-product.jpg");
 export const productSample2 = require("./sample-product2.webp");
 export const productSample3 = require("./sample-product3.webp");

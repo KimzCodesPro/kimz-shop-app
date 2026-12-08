@@ -1,4 +1,4 @@
-import { avatarSample } from "@/assets/images";
+import { userSample } from "@/assets/images";
 import { UserGreeting } from "@/components/ui/display";
 import { Button, RadioGroup, SwitchGroup } from "@/components/ui/inputs";
 import { ScreenLayout } from "@/components/ui/layout";
@@ -6,7 +6,7 @@ import { TopBar } from "@/components/ui/navigations";
 import { BottomSheet, Modal } from "@/components/ui/overlay";
 import { View } from "react-native";
 import styles from "./accountScreenStyles";
-import { ThemeSelector, NavigationList } from "./components";
+import { NavigationList, ThemeSelector } from "./components";
 import useAccountScreen from "./useAccountScreen";
 
 const AccountScreen = () => {
@@ -38,7 +38,7 @@ const AccountScreen = () => {
       >
         <UserGreeting
           size="lg"
-          imgSrc={avatarSample}
+          imgSrc={userSample}
           userName="Kareem Nour"
           meta="kareem@gmail.com"
         />

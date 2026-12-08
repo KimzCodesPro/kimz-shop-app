@@ -3,7 +3,7 @@ import { HS } from "@/utils";
 import { StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({
-  SectionsContainer: {
+  sectionsContainer: {
     marginTop: spacing.space24.height,
     gap: spacing.space24.height,
   },

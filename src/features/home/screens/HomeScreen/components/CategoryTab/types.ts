@@ -1,5 +1,4 @@
-
-export type Category = {
+type Category = {
   id: number;
   categoryName: string;
   productsCount: number;

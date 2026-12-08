@@ -15,7 +15,7 @@ const useStyles = () => {
       overflow: "hidden",
       backgroundColor: colors.background.surfaceRaised,
     },
-    body: {
+    info: {
       alignSelf: "center",
       flex: 1,
       paddingHorizontal: spacing.space24.width,
@@ -23,7 +23,7 @@ const useStyles = () => {
     img: {
       width: HS(100),
       height: "100%",
-      borderRadius: radius.md,
+      borderRadius: radius.lg,
     },
   });
 

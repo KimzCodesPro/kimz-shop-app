@@ -21,10 +21,11 @@ const HomeTab = ({ slides, products, brands }: HomeTabProps) => {
           autoplay={true}
           autoplayInterval={4000}
           data={slides}
-          height={130}
+          height={135}
           paginationDotType="circle"
           renderItem={(item) => (
             <PromoBannerCard
+              key={item.id}
               title={item.title}
               shopName={item.shopName}
               imgSrc={item.img}
@@ -33,23 +34,32 @@ const HomeTab = ({ slides, products, brands }: HomeTabProps) => {
           )}
         />
       </Gutter>
-      <View style={styles.SectionsContainer}>
+      <View style={styles.sectionsContainer}>
         {/* brand sections */}
         <Section
           itemHorizontalSpace="large"
           title={t("home_popularBrands")}
-          actionText={t("home_seeAll")}
-          onActionPress={() => router.push("/home/brands")}
+          actionBtn={{
+            text: t("home_seeAll"),
+            onPress: () => router.push("/home/brands"),
+          }}
           data={brands}
           renderItem={(item) => (
-            <Brand name={item.name} logo={item.logo} onPress={() => {}} />
+            <Brand
+              key={item.id}
+              name={item.name}
+              logo={item.logo}
+              onPress={() => {}}
+            />
           )}
         />
         {/* new arrivals section */}
         <Section
           title={t("home_newArrivals")}
-          actionText={t("home_seeAll")}
-          onActionPress={() => router.push("/home/newArrival")}
+          actionBtn={{
+            text: t("home_seeAll"),
+            onPress: () => router.push("/home/newArrival"),
+          }}
 
           data={products}
           renderItem={(item, index) => (
@@ -72,8 +82,10 @@ const HomeTab = ({ slides, products, brands }: HomeTabProps) => {
         {/* Hot Deals sections */}
         <Section
           title={t("home_hotDeals")}
-          actionText={t("home_seeAll")}
-          onActionPress={() => router.push("/home/hotDeals")}
+          actionBtn={{
+            text: t("home_seeAll"),
+            onPress: () => router.push("/home/hotDeals"),
+          }}
           data={products.filter((item) => item.salePrice != null)}
           renderItem={(item, index) => (
             <ProductCard

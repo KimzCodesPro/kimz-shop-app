@@ -3,12 +3,7 @@ import { View } from "react-native";
 import { SectionTitleProps } from "./types";
 import useStyles from "./useStyles";
 
-const SectionTitle = ({
-  title,
-  actionText,
-  onActionPress,
-  style,
-}: SectionTitleProps) => {
+const SectionTitle = ({ title, actionBtn, style }: SectionTitleProps) => {
   const { styles, colors } = useStyles();
 
   return (
@@ -17,13 +12,13 @@ const SectionTitle = ({
         {title}
       </Typography>
       {/* optional action, e.g. "See all" */}
-      {actionText && (
+      {actionBtn && (
         <Typography
           variant="smallBold"
           color={colors.primary.base}
-          onPress={onActionPress}
+          onPress={actionBtn.onPress}
         >
-          {actionText}
+          {actionBtn.text}
         </Typography>
       )}
     </View>

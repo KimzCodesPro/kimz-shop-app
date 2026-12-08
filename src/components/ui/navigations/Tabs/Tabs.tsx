@@ -6,7 +6,7 @@ import { TabsProps } from "./types";
 import useStyles from "./useStyles";
 
 const Tabs = ({ items, defaultTab, onTabChange, style }: TabsProps) => {
-  const defaultActiveTab = defaultTab ?? items[0]?.tabPrefix;
+  const defaultActiveTab = defaultTab;
 
   const { styles, colors } = useStyles();
   const [activeTab, setActiveTab] = useState(defaultActiveTab);
@@ -19,9 +19,9 @@ const Tabs = ({ items, defaultTab, onTabChange, style }: TabsProps) => {
   const activeItem = items.find((el) => el.tabPrefix === activeTab);
 
   return (
-    <View style={[style, styles.container]}>
+    <View style={[styles.container, style]}>
       <Gutter>
-        <View style={styles.tabs}>
+        <View style={styles.tabBar}>
           {items.map((item) => {
             const isActive = item.tabPrefix === activeTab;
             return (
