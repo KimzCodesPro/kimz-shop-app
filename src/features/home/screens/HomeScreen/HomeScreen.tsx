@@ -1,7 +1,7 @@
 import { userSample } from "@/assets/images";
 import { TextInput } from "@/components/ui/inputs";
 import { Gutter, ScreenLayout } from "@/components/ui/layout";
-import { Tabs } from "@/components/ui/navigations";
+import { Tabs } from "@/components/ui/display";
 import {
   BRANDS_LIST,
   CATEGORIES_LIST,

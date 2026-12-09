@@ -1,6 +1,7 @@
 import { EmptyState } from "@/components/ui/feedback";
 import { ScreenLayout } from "@/components/ui/layout";
-import { Tabs, TopBar } from "@/components/ui/navigations";
+import { Tabs } from "@/components/ui/display";
+import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
 import { OrderList } from "./components";
 import {
