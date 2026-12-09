@@ -30,7 +30,7 @@ const HomeScreen = () => {
           userName={t("home_greeting", { name: "Jonathan" })}
           meta={t("home_greetingSub")}
           imgSrc={userSample}
-          unReadNotifications={true}
+          notificationsBeenRead={true}
           onUserPress={() => router.navigate("/account")}
           onFavoritePress={() => router.push("/favorites")}
           onNotificationPress={() => router.push("/notifications")}
