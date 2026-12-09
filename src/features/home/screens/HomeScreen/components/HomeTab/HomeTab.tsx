@@ -64,13 +64,14 @@ const HomeTab = ({ slides, products, brands }: HomeTabProps) => {
           data={products}
           renderItem={(item, index) => (
             <ProductCard
+              style={styles.product}
               onPress={() =>
                 router.push({
                   pathname: "/product",
                   params: { itemId: index + 1, from: pathname },
                 })
               }
-              style={styles.product}
+              isFavorite={false}
               productName={item.productName}
               brand={item.brand}
               price={item.price}
@@ -89,13 +90,14 @@ const HomeTab = ({ slides, products, brands }: HomeTabProps) => {
           data={products.filter((item) => item.salePrice != null)}
           renderItem={(item, index) => (
             <ProductCard
+              style={styles.product}
               onPress={() =>
                 router.push({
                   pathname: "/product",
                   params: { itemId: index + 1, from: pathname },
                 })
               }
-              style={styles.product}
+              isFavorite={false}
               productName={item.productName}
               brand={item.brand}
               price={item.price}

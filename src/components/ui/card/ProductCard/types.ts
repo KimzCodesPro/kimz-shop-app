@@ -5,8 +5,8 @@ export type ProductCardProps = {
   price: number;
   discountPrice?: number;
   brand: string;
-  imgSrc?: string;
-  isFavorite?: boolean;
-  onPress?: () => void;
+  imgSrc: string;
+  isFavorite: boolean;
+  onPress: () => void;
   style?: StyleProp<ViewStyle>;
 };

@@ -1,10 +1,7 @@
 import { UserGreetingProps } from "@/components/ui/display/UserGreeting/types";
 import { StyleProp, ViewStyle } from "react-native";
 
-export type HeaderProps = Pick<
-  UserGreetingProps,
-  "userName" | "meta" | "imgSrc"
-> & {
+export type HeaderProps = Omit<UserGreetingProps, "size"> & {
   unReadNotifications: boolean;
   onUserPress: () => void;
   onFavoritePress: () => void;
