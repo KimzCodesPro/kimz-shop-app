@@ -13,7 +13,7 @@ const useStyles = () => {
       alignItems: "center",
       marginTop: spacing.space20.height,
     },
-    iconContainer: {
+    iconsContainer: {
       flexDirection: "row",
       gap: spacing.space12.width,
     },

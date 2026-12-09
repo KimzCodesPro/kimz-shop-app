@@ -25,7 +25,7 @@ const Header = ({
           imgSrc={imgSrc}
         />
       </Pressable>
-      <View style={styles.iconContainer}>
+      <View style={styles.iconsContainer}>
         <Pressable onPress={onFavoritePress}>
           <Icon name="heart-filled" color={colors.foreground.primary} />
         </Pressable>
