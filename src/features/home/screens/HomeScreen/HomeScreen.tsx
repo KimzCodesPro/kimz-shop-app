@@ -47,6 +47,7 @@ const HomeScreen = () => {
         </Pressable>
       </Gutter>
       <Tabs
+        withGutter
         defaultTab="home"
         items={[
           {

@@ -43,7 +43,7 @@ const HomeTab = ({ slides, products, brands }: HomeTabProps) => {
             text: t("home_seeAll"),
             onPress: () => router.push("/home/brands"),
           }}
-          data={brands}
+          items={brands}
           renderItem={(item) => (
             <Brand
               key={item.id}
@@ -61,7 +61,7 @@ const HomeTab = ({ slides, products, brands }: HomeTabProps) => {
             onPress: () => router.push("/home/newArrival"),
           }}
 
-          data={products}
+          items={products}
           renderItem={(item, index) => (
             <ProductCard
               style={styles.product}
@@ -87,7 +87,7 @@ const HomeTab = ({ slides, products, brands }: HomeTabProps) => {
             text: t("home_seeAll"),
             onPress: () => router.push("/home/hotDeals"),
           }}
-          data={products.filter((item) => item.salePrice != null)}
+          items={products.filter((item) => item.salePrice != null)}
           renderItem={(item, index) => (
             <ProductCard
               style={styles.product}

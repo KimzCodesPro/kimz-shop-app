@@ -7,7 +7,7 @@ import useStyles from "./useStyles";
 const Section = <T,>({
   title,
   actionBtn,
-  data,
+  items,
   renderItem,
   itemHorizontalSpace,
 }: SectionProps<T>) => {
@@ -24,7 +24,7 @@ const Section = <T,>({
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.content}
         >
-          {data.map((item, index) => (
+          {items.map((item, index) => (
             <Fragment key={index}>{renderItem(item, index)}</Fragment>
           ))}
         </ScrollView>

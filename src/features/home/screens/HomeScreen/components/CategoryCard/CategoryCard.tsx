@@ -23,6 +23,7 @@ const CategoryCard = ({
           textTransform="capitalize"
           variant="normalBold"
           color={colors.foreground.primary}
+          numberOfLines={2}
         >
           {categoryName}
         </Typography>

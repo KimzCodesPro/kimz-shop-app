@@ -5,7 +5,13 @@ import { Typography } from "../../typography";
 import { TabsProps } from "./types";
 import useStyles from "./useStyles";
 
-const Tabs = ({ items, defaultTab, onTabChange, style }: TabsProps) => {
+const Tabs = ({
+  items,
+  defaultTab,
+  onTabChange,
+  withGutter = false,
+  style,
+}: TabsProps) => {
   const defaultActiveTab = defaultTab;
 
   const { styles, colors } = useStyles();
@@ -20,7 +26,7 @@ const Tabs = ({ items, defaultTab, onTabChange, style }: TabsProps) => {
 
   return (
     <View style={[styles.container, style]}>
-      <Gutter>
+      <Gutter paddingSides={withGutter ? "both" : "none"}>
         <View style={styles.tabBar}>
           {items.map((item) => {
             const isActive = item.tabPrefix === activeTab;
