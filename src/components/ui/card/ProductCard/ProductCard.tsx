@@ -6,7 +6,7 @@ import { showToast } from "@/store/toast/toastSlice";
 import { Image } from "expo-image";
 import { Pressable, View } from "react-native";
 import { Typography } from "../../typography";
-import { calculateDiscountPercentage } from "./helpers";
+import { calculateDiscountPercentage } from "@/utils";
 import { ProductCardProps } from "./types";
 import useStyles from "./useStyles";
 

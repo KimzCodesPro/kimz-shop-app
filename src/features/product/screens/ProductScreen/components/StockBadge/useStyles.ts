@@ -13,7 +13,6 @@ const useStyles = (stockStatus: StockStatus) => {
     container: {
       flexDirection: "row",
       alignItems: "center",
-      alignSelf: "flex-start",
       gap: spacing.space8.width,
       paddingHorizontal: spacing.space12.width,
       paddingVertical: spacing.space8.height,

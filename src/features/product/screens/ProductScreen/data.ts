@@ -6,6 +6,8 @@ const PRODUCT_IMAGES = [productSample, productSample, productSample];
 
 const PRODUCT_PRICE = 149;
 
+const PRODUCT_DISCOUNT_PRICE = 119;
+
 const PRODUCT_STORE = {
   name: "Marc Jacobs",
   followerNumber: 860,
@@ -22,4 +24,9 @@ const PRODUCT_COLORS: ColorOption[] = [
   { name: "Orange", code: "#fb923c" },
 ];
 
-export { PRODUCT_COLORS, PRODUCT_IMAGES, PRODUCT_PRICE, PRODUCT_STORE };
+export { PRODUCT_COLORS,
+  PRODUCT_DISCOUNT_PRICE,
+  PRODUCT_IMAGES,
+  PRODUCT_PRICE,
+  PRODUCT_STORE,
+};

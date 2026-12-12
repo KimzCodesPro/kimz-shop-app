@@ -17,10 +17,16 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
   },
-  stockBadge: {
+  // stock + discount badges sit on top of the images, top end corner
+  badgesRow: {
     position: "absolute",
     top: spacing.space12.height,
     end: spacing.space12.width,
+    start: spacing.space12.width,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: spacing.space8.width,
   },
   titleRow: {
     flexDirection: "row",

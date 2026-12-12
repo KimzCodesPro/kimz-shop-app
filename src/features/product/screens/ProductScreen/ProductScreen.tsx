@@ -12,6 +12,7 @@ import { Image } from "expo-image";
 import { View } from "react-native";
 import {
   ColorSwitcher,
+  DiscountBadge,
   FavoriteButton,
   StickyFooter,
   StockBadge,
@@ -32,6 +33,7 @@ const ProductScreen = () => {
     quantityChangeHandler,
     unitPrice,
     totalPrice,
+    discountPercentage,
     addToCartHandler,
     isFollowingStore,
     toggleFollowStoreHandler,
@@ -76,7 +78,10 @@ const ProductScreen = () => {
               />
             )}
           />
-          <StockBadge stockStatus="inStock" style={styles.stockBadge} />
+          <View style={styles.badgesRow}>
+            <DiscountBadge discountPercentage={discountPercentage} />
+            <StockBadge stockStatus="inStock" />
+          </View>
         </View>
         <Gutter>
           <View style={styles.titleRow}>
