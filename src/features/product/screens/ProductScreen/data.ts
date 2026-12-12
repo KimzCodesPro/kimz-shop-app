@@ -4,9 +4,11 @@ import { ColorOption } from "./components/ColorSwitcher/types";
 // sample data until real product data is connected
 const PRODUCT_IMAGES = [productSample, productSample, productSample];
 
+// current price, already 20% off (the backend sends it discounted)
 const PRODUCT_PRICE = 149;
 
-const PRODUCT_DISCOUNT_PRICE = 119;
+// price before the discount; undefined when there is no discount
+const PRODUCT_ORIGINAL_PRICE: number | undefined = 186.25;
 
 const PRODUCT_STORE = {
   name: "Marc Jacobs",
@@ -24,9 +26,10 @@ const PRODUCT_COLORS: ColorOption[] = [
   { name: "Orange", code: "#fb923c" },
 ];
 
-export { PRODUCT_COLORS,
-  PRODUCT_DISCOUNT_PRICE,
+export {
+  PRODUCT_COLORS,
   PRODUCT_IMAGES,
+  PRODUCT_ORIGINAL_PRICE,
   PRODUCT_PRICE,
   PRODUCT_STORE,
 };

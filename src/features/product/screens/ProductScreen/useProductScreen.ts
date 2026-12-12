@@ -4,8 +4,8 @@ import { Href, useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import {
   PRODUCT_COLORS,
-  PRODUCT_DISCOUNT_PRICE,
   PRODUCT_IMAGES,
+  PRODUCT_ORIGINAL_PRICE,
   PRODUCT_PRICE,
   PRODUCT_STORE,
 } from "./data";
@@ -27,11 +27,14 @@ const useProductScreen = () => {
   const [quantity, setQuantity] = useState(1);
   const [isFollowingStore, setIsFollowingStore] = useState(false);
   const totalPrice = PRODUCT_PRICE * quantity;
+  // pre-discount total, shown crossed out; undefined when there is no discount
+  const originalTotalPrice = PRODUCT_ORIGINAL_PRICE
+    ? PRODUCT_ORIGINAL_PRICE * quantity
+    : undefined;
   // e.g. "-20%", or "" when there is no discount
-  const discountPercentage = calculateDiscountPercentage(
-    PRODUCT_PRICE,
-    PRODUCT_DISCOUNT_PRICE,
-  );
+  const discountPercentage = PRODUCT_ORIGINAL_PRICE
+    ? calculateDiscountPercentage(PRODUCT_ORIGINAL_PRICE, PRODUCT_PRICE)
+    : "";
 
   const addToCartHandler = () => {
     // TODO: add { productId, selectedColor, quantity } to the cart
@@ -66,6 +69,7 @@ const useProductScreen = () => {
     quantityChangeHandler: setQuantity,
     unitPrice: PRODUCT_PRICE,
     totalPrice,
+    originalTotalPrice,
     discountPercentage,
     addToCartHandler,
     isFollowingStore,

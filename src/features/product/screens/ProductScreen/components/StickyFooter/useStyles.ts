@@ -35,6 +35,11 @@ const useStyles = () => {
     total: {
       gap: spacing.space4.height,
     },
+    totalPriceRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing.space8.width,
+    },
     addToCartButton: {
       width: HS(139),
       // Button sets alignSelf: "stretch" on itself, which ignores the row's

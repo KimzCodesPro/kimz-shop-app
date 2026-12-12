@@ -11,6 +11,7 @@ const StickyFooter = ({
   onQuantityChange,
   unitPrice,
   totalPrice,
+  originalTotalPrice,
   onAddToCart,
   style,
 }: StickyFooterProps) => {
@@ -41,9 +42,21 @@ const StickyFooter = ({
             >
               {`${t("itemDetails_total")} ($${unitPrice.toFixed(2)} × ${quantity})`}
             </Typography>
-            <Typography variant="largeBold" color={colors.foreground.primary}>
-              {`$ ${totalPrice.toFixed(2)}`}
-            </Typography>
+            {/* "$ 149.00" + crossed-out "$ 186.25" when discounted */}
+            <View style={styles.totalPriceRow}>
+              <Typography variant="largeBold" color={colors.foreground.primary}>
+                {`$ ${totalPrice.toFixed(2)}`}
+              </Typography>
+              {!!originalTotalPrice && (
+                <Typography
+                  variant="smallRegular"
+                  textDecorationLine="line-through"
+                  color={colors.foreground.tertiary}
+                >
+                  {`$ ${originalTotalPrice.toFixed(2)}`}
+                </Typography>
+              )}
+            </View>
           </View>
           <Button
             title={t("itemDetails_addToCartButton")}

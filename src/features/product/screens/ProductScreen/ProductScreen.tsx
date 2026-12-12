@@ -33,6 +33,7 @@ const ProductScreen = () => {
     quantityChangeHandler,
     unitPrice,
     totalPrice,
+    originalTotalPrice,
     discountPercentage,
     addToCartHandler,
     isFollowingStore,
@@ -121,6 +122,7 @@ const ProductScreen = () => {
         onQuantityChange={quantityChangeHandler}
         unitPrice={unitPrice}
         totalPrice={totalPrice}
+        originalTotalPrice={originalTotalPrice}
         onAddToCart={addToCartHandler}
       />
     </ScreenLayout>
