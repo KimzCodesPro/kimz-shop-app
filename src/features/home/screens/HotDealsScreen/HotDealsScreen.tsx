@@ -7,6 +7,7 @@ import { FlashList } from "@shopify/flash-list";
 import { usePathname, useRouter } from "expo-router";
 import { PRODUCTS_LIST } from "../../data";
 import styles from "./hotDealsScreenStyles";
+import { gridItemStyle } from "@/styles";
 
 const HotDealsScreen = () => {
   const { t } = useTranslation();
@@ -47,7 +48,7 @@ const HotDealsScreen = () => {
             discountPrice={item.salePrice}
             imgSrc={item.img}
             isFavorite={false}
-            style={index % 2 === 0 ? styles.cardStart : styles.cardEnd}
+            style={gridItemStyle(index)}
           />
         )}
       />

@@ -2,8 +2,8 @@ import { ProductCard } from "@/components/ui/card";
 import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { FlashList } from "@shopify/flash-list";
-import styles from "./storeProductsScreenStyles";
 import useStoreProductsScreen from "./useStoreProductsScreen";
+import { gridItemStyle } from "@/styles";
 
 const StoreProductsScreen = () => {
   const { t, products, openProductHandler } = useStoreProductsScreen();
@@ -28,7 +28,7 @@ const StoreProductsScreen = () => {
             discountPrice={item.salePrice}
             imgSrc={item.img}
             isFavorite={false}
-            style={index % 2 === 0 ? styles.cardStart : styles.cardEnd}
+            style={gridItemStyle(index)}
           />
         )}
       />

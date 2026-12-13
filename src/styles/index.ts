@@ -1,0 +1,1 @@
+export { gridItemStyle } from "./gridStyles";

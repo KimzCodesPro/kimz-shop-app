@@ -7,7 +7,7 @@ import { useTranslation } from "@/hooks";
 import { FlashList } from "@shopify/flash-list";
 import { usePathname, useRouter } from "expo-router";
 import { FAVORITES_LIST, HAS_FAVORITES } from "./data";
-import styles from "./favoritesScreenStyles";
+import { gridItemStyle } from "@/styles";
 
 const FavoritesScreen = () => {
   const { t } = useTranslation();
@@ -49,7 +49,7 @@ const FavoritesScreen = () => {
               price={item.price}
               imgSrc={productSample}
               isFavorite
-              style={index % 2 === 0 ? styles.cardStart : styles.cardEnd}
+              style={gridItemStyle(index)}
             />
           )}
         />

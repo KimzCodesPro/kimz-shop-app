@@ -7,6 +7,7 @@ import { FlashList } from "@shopify/flash-list";
 import { usePathname, useRouter } from "expo-router";
 import { PRODUCTS_LIST } from "../../data";
 import styles from "./newArrivalScreenStyles";
+import { gridItemStyle } from "@/styles";
 
 const NewArrivalScreen = () => {
   const { t } = useTranslation();
@@ -45,7 +46,7 @@ const NewArrivalScreen = () => {
             price={item.price}
             imgSrc={item.img}
             isFavorite={false}
-            style={index % 2 === 0 ? styles.cardStart : styles.cardEnd}
+            style={gridItemStyle(index)}
           />
         )}
       />
