@@ -1,6 +1,6 @@
-import { useTheme } from "@/hooks";
 import radius from "@/constants/radius";
 import spacing from "@/constants/spacing";
+import { useTheme } from "@/hooks";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
 
@@ -9,7 +9,6 @@ const useStyles = () => {
 
   const styles = StyleSheet.create({
     container: {
-      width: HS(90),
       gap: spacing.space8.height,
       alignItems: "center",
     },

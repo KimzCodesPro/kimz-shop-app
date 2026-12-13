@@ -5,7 +5,7 @@ import { useRouter } from "expo-router";
 import { Brand } from "../../components";
 import { BRANDS_LIST } from "../../data";
 import { FlatList } from "react-native";
-import styles from "./brandsScreenStyles";
+import styles, { COLUMNS } from "./brandsScreenStyles";
 
 const BrandsScreen = () => {
   const { t } = useTranslation();
@@ -17,11 +17,13 @@ const BrandsScreen = () => {
     >
       <FlatList
         data={BRANDS_LIST}
-        numColumns={3}
+        numColumns={COLUMNS}
         columnWrapperStyle={styles.row}
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => (
           <Brand
+            style={styles.brand}
+            logoStyle={styles.logo}
             name={item.name}
             logo={item.logo}
             onPress={() =>

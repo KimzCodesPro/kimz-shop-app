@@ -4,14 +4,14 @@ import { Image } from "expo-image";
 import { Pressable } from "react-native";
 import { BrandProps } from "./types";
 import useStyles from "./useStyles";
-const Brand = ({ name, logo, onPress }: BrandProps) => {
+const Brand = ({ name, logo, onPress, style, logoStyle }: BrandProps) => {
   const { styles, colors } = useStyles();
 
   return (
-    <Pressable style={styles.container} onPress={onPress}>
+    <Pressable style={[styles.container, style]} onPress={onPress}>
       <Image
         source={logo}
-        style={styles.logo}
+        style={[styles.logo, logoStyle]}
         contentFit="cover"
         placeholder={brandPlaceholder}
         placeholderContentFit="cover"
