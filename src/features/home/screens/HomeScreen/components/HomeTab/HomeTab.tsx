@@ -1,6 +1,7 @@
 import { ProductCard, PromoBannerCard } from "@/components/ui/card";
-import { Brand, Carousel } from "@/components/ui/display";
+import { Carousel } from "@/components/ui/display";
 import { Gutter } from "@/components/ui/layout";
+import { Brand } from "@/features/home/components";
 import { useTranslation } from "@/hooks";
 import { usePathname, useRouter } from "expo-router";
 import { View } from "react-native";
@@ -29,7 +30,11 @@ const HomeTab = ({ slides, products, brands }: HomeTabProps) => {
               title={item.title}
               shopName={item.shopName}
               imgSrc={item.img}
-              onPress={() => {}}
+              onPress={() => {
+                router.push({
+                  pathname: "/products",
+                });
+              }}
             />
           )}
         />
@@ -49,7 +54,12 @@ const HomeTab = ({ slides, products, brands }: HomeTabProps) => {
               key={item.id}
               name={item.name}
               logo={item.logo}
-              onPress={() => {}}
+              onPress={() =>
+                router.push({
+                  pathname: "/products",
+                  params: { filterBy: "brandId", filterValue: item.id },
+                })
+              }
             />
           )}
         />
@@ -58,17 +68,17 @@ const HomeTab = ({ slides, products, brands }: HomeTabProps) => {
           title={t("home_newArrivals")}
           actionBtn={{
             text: t("home_seeAll"),
-            onPress: () => router.push("/home/newArrival"),
+            onPress: () => router.push("/products/newArrival"),
           }}
 
           items={products}
-          renderItem={(item, index) => (
+          renderItem={(item) => (
             <ProductCard
               style={styles.product}
               onPress={() =>
                 router.push({
                   pathname: "/product",
-                  params: { itemId: index + 1, from: pathname },
+                  params: { itemId: item.id, from: pathname },
                 })
               }
               isFavorite={false}
@@ -85,16 +95,16 @@ const HomeTab = ({ slides, products, brands }: HomeTabProps) => {
           title={t("home_hotDeals")}
           actionBtn={{
             text: t("home_seeAll"),
-            onPress: () => router.push("/home/hotDeals"),
+            onPress: () => router.push("/products/hotDeals"),
           }}
           items={products.filter((item) => item.salePrice != null)}
-          renderItem={(item, index) => (
+          renderItem={(item) => (
             <ProductCard
               style={styles.product}
               onPress={() =>
                 router.push({
                   pathname: "/product",
-                  params: { itemId: index + 1, from: pathname },
+                  params: { itemId: item.id, from: pathname },
                 })
               }
               isFavorite={false}

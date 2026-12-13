@@ -8,6 +8,7 @@ export type EmptyStateType =
   | "ordersHistory"
   | "notifications"
   | "storesFollow"
+  | "products"
   | "search";
 
 export type EmptyStateAction = {

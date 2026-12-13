@@ -6,22 +6,22 @@ const FAVORITES_LIST = [
   },
   {
     productName: "Second Item",
-    brand: "Brand Name",
+    brand: "Adidas",
     price: 99,
   },
   {
     productName: "Third Item",
-    brand: "Brand Name",
+    brand: "Nike",
     price: 79,
   },
   {
     productName: "Fourth Item",
-    brand: "Brand Name",
+    brand: "Prada",
     price: 129,
   },
   {
     productName: "Fifth Item",
-    brand: "Brand Name",
+    brand: "Adidas",
     price: 59,
   },
 ];

@@ -6,6 +6,7 @@ type ProductSlide = {
 };
 
 type Product = {
+  id: number;
   productName: string;
   brand: string;
   price: number;

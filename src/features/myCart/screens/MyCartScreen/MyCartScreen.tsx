@@ -12,6 +12,7 @@ const MyCartScreen = () => {
   const {
     t,
     productId,
+    from,
     hasCartItems,
     cartItems,
     checkoutBottomSheetRef,
@@ -39,7 +40,7 @@ const MyCartScreen = () => {
               goBack
               forceBack={{
                 pathname: "/product",
-                params: { itemId: productId },
+                params: { itemId: productId, from },
               }}
             />
           ) : (

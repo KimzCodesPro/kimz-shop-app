@@ -7,10 +7,12 @@ import { CART_ITEMS, CART_SHIPPING, HAS_CART_ITEMS } from "./data";
 const useMyCartScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  // route params arrive as strings, e.g. { productId: "1" }
-  // undefined when the cart is opened from the tab bar
-  const { productId: productIdParam } = useLocalSearchParams<{
+  // route params arrive as strings, e.g. { productId: "1", from: "/favorites" }
+  // both are undefined when the cart is opened from the tab bar
+  // `from` is the product's own back target, handed back when returning to it
+  const { productId: productIdParam, from } = useLocalSearchParams<{
     productId?: string;
+    from?: string;
   }>();
 
   const productId = productIdParam ? +productIdParam : undefined;
@@ -60,6 +62,7 @@ const useMyCartScreen = () => {
   return {
     t,
     productId,
+    from,
     hasCartItems: HAS_CART_ITEMS,
     cartItems,
     checkoutBottomSheetRef,

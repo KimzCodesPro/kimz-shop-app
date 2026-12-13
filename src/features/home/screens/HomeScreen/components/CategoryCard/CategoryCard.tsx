@@ -28,7 +28,7 @@ const CategoryCard = ({
           {categoryName}
         </Typography>
         <Typography variant="xsmallRegular" color={colors.foreground.primary}>
-          {t("home_categoryProductCount", { count: productsCount })}
+          {t("common_productCount", { count: productsCount })}
         </Typography>
       </View>
       <Image

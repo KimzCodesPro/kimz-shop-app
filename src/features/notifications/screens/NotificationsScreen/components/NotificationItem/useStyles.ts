@@ -8,8 +8,6 @@ const useStyles = () => {
   const styles = StyleSheet.create({
     container: {
       paddingVertical: spacing.space16.height,
-      borderBottomWidth: 1,
-      borderBottomColor: colors.border.default,
       gap: spacing.space12.height,
       flexDirection: "row",
     },

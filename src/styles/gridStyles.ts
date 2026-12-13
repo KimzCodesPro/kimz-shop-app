@@ -1,24 +1,27 @@
 import { spacing } from "@/constants";
 import { StyleSheet } from "react-native";
 
-// Space between the two columns, split half on each side of the middle.
-// Padding (not margin) so a cell can also be given width: "50%" in a plain
-// wrapping row without overflowing; inside FlashList it behaves the same.
-const HALF_GUTTER = spacing.space16.width / 2;
-const MARGIN_BOTTOM = spacing.space16.width;
+// How the card's maxWidth is calculated (on the 375px design):
+//   row width = screen - side padding * 2     = 375 - 24 * 2   = 327
+//   card      = (row width - SPACE) / 2       = (327 - 16) / 2 = 155.5
+//   card %    = card / row width * 100        = 47.6%  -> round up to 48%
+// Everything scales with the screen, so 48% fits every phone.
+// If SPACE or the number of columns changes, calculate maxWidth again.
+const SPACE = spacing.space16.width;
 
-const styles = StyleSheet.create({
-  start: {
-    marginBottom: MARGIN_BOTTOM,
-    paddingEnd: HALF_GUTTER,
+// 2-column product grid, used with <FlatList numColumns={2}>.
+const gridStyles = StyleSheet.create({
+  // each row of 2 cards -> columnWrapperStyle
+  row: {
+    gap: SPACE,
+    marginBottom: SPACE,
   },
-  end: {
-    marginBottom: MARGIN_BOTTOM,
-    paddingStart: HALF_GUTTER,
+  // each card -> style
+  card: {
+    flex: 1,
+    // keeps a card that is alone in the last row at half width
+    maxWidth: "48%",
   },
 });
 
-// Style for a cell in a 2-column grid, picked by its index.
-// start/end so the gutter follows the writing direction under RTL.
-export const gridItemStyle = (index: number) =>
-  index % 2 === 0 ? styles.start : styles.end;
+export default gridStyles;

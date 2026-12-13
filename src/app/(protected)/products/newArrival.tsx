@@ -1,4 +1,4 @@
-import { NewArrivalScreen } from "@/features/home";
+import { NewArrivalScreen } from "@/features/products";
 
 const NewArrival = () => {
   return <NewArrivalScreen />;

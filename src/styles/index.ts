@@ -1,1 +1,1 @@
-export { gridItemStyle } from "./gridStyles";
+export { default as gridStyles } from "./gridStyles";

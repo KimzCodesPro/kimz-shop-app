@@ -51,7 +51,8 @@ const useProductScreen = () => {
   const openCartHandler = () => {
     router.push({
       pathname: "/myCart",
-      params: { productId },
+      // the cart sends `from` back, so this screen's back button keeps working
+      params: { productId, from },
     });
   };
 

@@ -1,23 +1,24 @@
 import { ProductCard } from "@/components/ui/card";
 import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
-import { FlashList } from "@shopify/flash-list";
+import { FlatList } from "react-native";
 import useStoreProductsScreen from "./useStoreProductsScreen";
-import { gridItemStyle } from "@/styles";
+import { gridStyles } from "@/styles";
 
 const StoreProductsScreen = () => {
   const { t, products, openProductHandler } = useStoreProductsScreen();
 
   return (
-    // Not scrollable: FlashList is the scroller here.
+    // Not scrollable: FlatList is the scroller here.
     <ScreenLayout
       renderTopBar={() => (
         <TopBar title={t("stores_storeProductsHeading")} goBack />
       )}
     >
-      <FlashList
+      <FlatList
         data={products}
         numColumns={2}
+        columnWrapperStyle={gridStyles.row}
         showsVerticalScrollIndicator={false}
         renderItem={({ item, index }) => (
           <ProductCard
@@ -28,7 +29,7 @@ const StoreProductsScreen = () => {
             discountPrice={item.salePrice}
             imgSrc={item.img}
             isFavorite={false}
-            style={gridItemStyle(index)}
+            style={gridStyles.card}
           />
         )}
       />

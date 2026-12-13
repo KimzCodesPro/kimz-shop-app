@@ -1,4 +1,4 @@
-import { HotDealsScreen } from "@/features/home";
+import { HotDealsScreen } from "@/features/products";
 
 const HotDeals = () => {
   return <HotDealsScreen />;

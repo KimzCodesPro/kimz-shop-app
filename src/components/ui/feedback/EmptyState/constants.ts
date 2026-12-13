@@ -8,5 +8,6 @@ export const EMPTY_STATE_ICON: Record<EmptyStateType, IconName> = {
   ordersHistory: "history",
   notifications: "bell",
   storesFollow: "shopping-bag",
+  products: "shopping-bag",
   search: "search",
 };
