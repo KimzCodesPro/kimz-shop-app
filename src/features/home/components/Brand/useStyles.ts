@@ -9,6 +9,7 @@ const useStyles = () => {
 
   const styles = StyleSheet.create({
     container: {
+      width: HS(90),
       gap: spacing.space8.height,
       alignItems: "center",
     },

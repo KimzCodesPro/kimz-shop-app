@@ -21,6 +21,7 @@ const Brand = ({ name, logo, onPress }: BrandProps) => {
       <Typography
         variant="xsmallRegular"
         textTransform="capitalize"
+        textAlign="center"
         color={colors.foreground.primary}
       >
         {name}
