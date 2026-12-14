@@ -1,5 +1,5 @@
 import { spacing } from "@/constants";
-import { VS } from "@/utils";
+import { VS } from "@/utils/scaling";
 
 // Space between the top bar and the content. Lives here rather than on the
 // bar so every renderTopBar gets it, and a screen can sit flush by omitting

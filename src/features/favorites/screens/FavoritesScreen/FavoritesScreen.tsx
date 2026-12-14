@@ -4,10 +4,10 @@ import { EmptyState } from "@/components/ui/feedback";
 import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
+import { gridStyles } from "@/styles";
 import { usePathname, useRouter } from "expo-router";
 import { FlatList } from "react-native";
 import { FAVORITES_LIST, HAS_FAVORITES } from "./data";
-import { gridStyles } from "@/styles";
 
 const FavoritesScreen = () => {
   const { t } = useTranslation();
@@ -39,18 +39,19 @@ const FavoritesScreen = () => {
           showsVerticalScrollIndicator={false}
           renderItem={({ item, index }) => (
             <ProductCard
+              style={gridStyles.card}
+              imageHeight="large"
+              productName={item.productName}
+              brand={item.brand}
+              price={item.price}
+              imgSrc={productSample}
+              isFavorite
               onPress={() =>
                 router.push({
                   pathname: "/product",
                   params: { itemId: index + 1, from: pathname },
                 })
               }
-              productName={item.productName}
-              brand={item.brand}
-              price={item.price}
-              imgSrc={productSample}
-              isFavorite
-              style={gridStyles.card}
             />
           )}
         />

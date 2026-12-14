@@ -1,1 +1,1 @@
-export { default as gridStyles, ROW_WIDTH } from "./gridStyles";
+export { default as gridStyles } from "./gridStyles";

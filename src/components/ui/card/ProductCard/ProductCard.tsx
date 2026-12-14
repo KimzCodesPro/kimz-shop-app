@@ -18,9 +18,10 @@ const ProductCard = ({
   imgSrc,
   isFavorite = true,
   onPress,
+  imageHeight = "small",
   style,
 }: ProductCardProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useStyles(imageHeight);
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
 

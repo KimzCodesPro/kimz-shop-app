@@ -47,6 +47,7 @@ const NewArrivalScreen = () => {
               imgSrc={item.img}
               isFavorite={false}
               style={gridStyles.card}
+              imageHeight="large"
             />
           )}
         />

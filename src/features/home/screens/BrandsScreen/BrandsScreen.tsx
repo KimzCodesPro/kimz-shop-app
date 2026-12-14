@@ -2,9 +2,9 @@ import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
 import { useRouter } from "expo-router";
+import { FlatList } from "react-native";
 import { Brand } from "../../components";
 import { BRANDS_LIST } from "../../data";
-import { FlatList } from "react-native";
 import styles, { COLUMNS } from "./brandsScreenStyles";
 
 const BrandsScreen = () => {
@@ -23,7 +23,6 @@ const BrandsScreen = () => {
         renderItem={({ item }) => (
           <Brand
             style={styles.brand}
-            logoStyle={styles.logo}
             name={item.name}
             logo={item.logo}
             onPress={() =>
