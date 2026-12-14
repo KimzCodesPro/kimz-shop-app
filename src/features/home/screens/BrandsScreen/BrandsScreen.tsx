@@ -1,11 +1,14 @@
 import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
+import { createGridStyles } from "@/styles";
 import { useRouter } from "expo-router";
 import { FlatList } from "react-native";
 import { Brand } from "../../components";
 import { BRANDS_LIST } from "../../data";
-import styles, { COLUMNS } from "./brandsScreenStyles";
+
+const COLUMNS = 3;
+const gridStyles = createGridStyles(COLUMNS);
 
 const BrandsScreen = () => {
   const { t } = useTranslation();
@@ -18,11 +21,11 @@ const BrandsScreen = () => {
       <FlatList
         data={BRANDS_LIST}
         numColumns={COLUMNS}
-        columnWrapperStyle={styles.row}
+        columnWrapperStyle={gridStyles.row}
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => (
           <Brand
-            style={styles.brand}
+            style={gridStyles.item}
             name={item.name}
             logo={item.logo}
             onPress={() =>

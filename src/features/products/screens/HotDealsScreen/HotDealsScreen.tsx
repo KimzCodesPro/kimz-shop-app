@@ -3,10 +3,13 @@ import { EmptyState } from "@/components/ui/feedback";
 import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { Typography } from "@/components/ui/typography";
-import { gridStyles } from "@/styles";
+import { createGridStyles } from "@/styles";
 import { FlatList } from "react-native";
 import styles from "./hotDealsScreenStyles";
 import useHotDealsScreen from "./useHotDealsScreen";
+
+const COLUMNS = 2;
+const gridStyles = createGridStyles(COLUMNS);
 
 const HotDealsScreen = () => {
   const { t, colors, products, openProductHandler } = useHotDealsScreen();
@@ -46,7 +49,7 @@ const HotDealsScreen = () => {
               discountPrice={item.salePrice}
               imgSrc={item.img}
               isFavorite={false}
-              style={gridStyles.card}
+              style={gridStyles.item}
               imageHeight="large"
             />
           )}

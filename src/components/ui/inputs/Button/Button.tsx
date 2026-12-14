@@ -1,6 +1,7 @@
 import Icon from "@/components/icons";
 import { Typography } from "@/components/ui/typography";
 import { ActivityIndicator, Pressable } from "react-native";
+import { BUTTON_TYPOGRAPHY_VARIANT } from "./constants";
 import { ButtonProps } from "./types";
 import useStyles from "./useStyles";
 
@@ -20,8 +21,6 @@ const Button = ({
 
   const { styles, typographyColor } = useStyles(size, variant, isDisabled);
 
-  const typographySizeVariant = size === "sm" ? "smallBold" : "normalBold";
-
   return (
     <Pressable
       onPress={onPress}
@@ -35,7 +34,10 @@ const Button = ({
           <Icon name={icon} size="md" color={typographyColor} />
         )
       )}
-      <Typography variant={typographySizeVariant} color={typographyColor}>
+      <Typography
+        variant={BUTTON_TYPOGRAPHY_VARIANT[size]}
+        color={typographyColor}
+      >
         {(isLoading && loadingText) || title}
       </Typography>
     </Pressable>

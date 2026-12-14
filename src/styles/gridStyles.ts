@@ -1,32 +1,25 @@
-import { CONTENT_PADDING_HORIZONTAL } from "@/components/ui/layout/ScreenLayout/constants";
 import { spacing } from "@/constants";
-import { Dimensions, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
+import { getColumnWidth } from "./grid";
 
-// How the card's width is calculated (example on the 375px design):
-//   row width = screen - side padding * 2            = 375 - 24 * 2       = 327
-//   gaps      = COLUMNS - 1                          = 2 - 1              = 1
-//   card      = (row width - SPACE * gaps) / COLUMNS = (327 - 16 * 1) / 2 = 155.5 -> round down to 155
-// The code below does this with the real screen width, so it fits every phone.
-const COLUMNS = 2;
-const SPACE = spacing.space16.width;
+// Styles for a grid, used with <FlatList numColumns={columns}> (2+ columns).
+// Call it outside the component, so it runs once and not on every render.
+const createGridStyles = (
+  columns: number,
+  gap: number = spacing.space16.width,
+) =>
+  StyleSheet.create({
+    // each row -> columnWrapperStyle
+    row: {
+      gap,
+      marginBottom: spacing.space16.height,
+    },
+    // each item in the row -> style
+    item: {
+      width: getColumnWidth(columns, gap),
+    },
+  });
 
-// space left for a row inside ScreenLayout's side padding
-const ROW_WIDTH =
-  Dimensions.get("window").width - CONTENT_PADDING_HORIZONTAL * 2;
+// 2-column product grid, shared by the product screens.
 
-const CARD_WIDTH = Math.floor((ROW_WIDTH - SPACE) / COLUMNS);
-console.log("CARD_WIDTH:", CARD_WIDTH);
-// 2-column product grid, used with <FlatList numColumns={2}>.
-const gridStyles = StyleSheet.create({
-  // each row of 2 cards -> columnWrapperStyle
-  row: {
-    gap: SPACE,
-    marginBottom: SPACE,
-  },
-  // each card -> style
-  card: {
-    width: CARD_WIDTH,
-  },
-});
-
-export default gridStyles;
+export default createGridStyles;

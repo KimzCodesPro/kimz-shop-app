@@ -4,11 +4,12 @@ import { EmptyState } from "@/components/ui/feedback";
 import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
-import { gridStyles } from "@/styles";
+import createGridStyles from "@/styles/gridStyles";
 import { usePathname, useRouter } from "expo-router";
 import { FlatList } from "react-native";
 import { FAVORITES_LIST, HAS_FAVORITES } from "./data";
 
+const gridStyles = createGridStyles(2);
 const FavoritesScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
@@ -39,7 +40,7 @@ const FavoritesScreen = () => {
           showsVerticalScrollIndicator={false}
           renderItem={({ item, index }) => (
             <ProductCard
-              style={gridStyles.card}
+              style={gridStyles.item}
               imageHeight="large"
               productName={item.productName}
               brand={item.brand}

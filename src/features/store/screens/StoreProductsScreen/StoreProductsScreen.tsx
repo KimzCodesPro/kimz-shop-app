@@ -1,9 +1,12 @@
 import { ProductCard } from "@/components/ui/card";
 import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
+import { createGridStyles } from "@/styles";
 import { FlatList } from "react-native";
 import useStoreProductsScreen from "./useStoreProductsScreen";
-import { gridStyles } from "@/styles";
+
+const COLUMNS = 2;
+const gridStyles = createGridStyles(COLUMNS);
 
 const StoreProductsScreen = () => {
   const { t, products, openProductHandler } = useStoreProductsScreen();
@@ -29,7 +32,7 @@ const StoreProductsScreen = () => {
             discountPrice={item.salePrice}
             imgSrc={item.img}
             isFavorite={false}
-            style={gridStyles.card}
+            style={gridStyles.item}
           />
         )}
       />

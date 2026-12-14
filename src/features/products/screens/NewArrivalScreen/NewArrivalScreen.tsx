@@ -3,10 +3,13 @@ import { EmptyState } from "@/components/ui/feedback";
 import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { Typography } from "@/components/ui/typography";
-import { gridStyles } from "@/styles";
+import { createGridStyles } from "@/styles";
 import { FlatList } from "react-native";
 import styles from "./newArrivalScreenStyles";
 import useNewArrivalScreen from "./useNewArrivalScreen";
+
+const COLUMNS = 2;
+const gridStyles = createGridStyles(COLUMNS);
 
 const NewArrivalScreen = () => {
   const { t, colors, products, openProductHandler } = useNewArrivalScreen();
@@ -46,7 +49,7 @@ const NewArrivalScreen = () => {
               discountPrice={item.salePrice}
               imgSrc={item.img}
               isFavorite={false}
-              style={gridStyles.card}
+              style={gridStyles.item}
               imageHeight="large"
             />
           )}

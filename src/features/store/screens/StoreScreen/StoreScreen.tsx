@@ -2,10 +2,13 @@ import { ProductCard, PromoBannerCard, StoreCard } from "@/components/ui/card";
 import { Carousel } from "@/components/ui/display";
 import { ScreenLayout, SectionTitle } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
-import { gridStyles } from "@/styles";
+import { createGridStyles } from "@/styles";
 import { FlatList, View } from "react-native";
 import styles from "./storeScreenStyles";
 import useStoreScreen from "./useStoreScreen";
+
+const COLUMNS = 2;
+const gridStyles = createGridStyles(COLUMNS);
 
 const StoreScreen = () => {
   const {
@@ -77,7 +80,7 @@ const StoreScreen = () => {
             discountPrice={item.salePrice}
             imgSrc={item.img}
             isFavorite={false}
-            style={gridStyles.card}
+            style={gridStyles.item}
           />
         )}
       />
