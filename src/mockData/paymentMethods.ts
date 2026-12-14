@@ -1,4 +1,4 @@
-import { PaymentMethodItemInfo } from "./components/PaymentMethodsList/types";
+import { PaymentMethodItemInfo } from "@/features/account/screens/PaymentMethodsScreen/components/PaymentMethodsList/types";
 
 const paymentMethodsList: PaymentMethodItemInfo[] = [
   {

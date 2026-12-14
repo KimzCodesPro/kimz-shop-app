@@ -1,8 +1,8 @@
 import { BottomSheetRef } from "@/components/ui/overlay";
 import { useTranslation } from "@/hooks";
+import paymentMethodsList from "@/mockData/paymentMethods";
 import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
-import paymentMethodsList from "./data";
 
 const usePaymentMethodsScreen = () => {
   const { t } = useTranslation();

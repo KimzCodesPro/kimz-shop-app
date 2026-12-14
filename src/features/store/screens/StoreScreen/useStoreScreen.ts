@@ -1,7 +1,7 @@
 import { useTranslation } from "@/hooks";
+import { STORE, STORE_PRODUCTS, STORE_SLIDES } from "@/mockData/stores";
 import { usePathname, useRouter } from "expo-router";
 import { useState } from "react";
-import { STORE, STORE_PRODUCTS, STORE_SLIDES } from "../../data";
 
 const useStoreScreen = () => {
   const { t } = useTranslation();

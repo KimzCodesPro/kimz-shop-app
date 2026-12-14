@@ -1,4 +1,4 @@
-import { AddressItemInfo } from "./components/AddressesList/types";
+import { AddressItemInfo } from "@/features/account/screens/AddressesScreen/components/AddressesList/types";
 
 const addressesList: AddressItemInfo[] = [
   {

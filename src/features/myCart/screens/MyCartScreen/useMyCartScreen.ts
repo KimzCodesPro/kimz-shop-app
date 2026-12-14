@@ -1,8 +1,8 @@
 import { BottomSheetRef } from "@/components/ui/overlay";
 import { useTranslation } from "@/hooks";
+import { CART_ITEMS, CART_SHIPPING, HAS_CART_ITEMS } from "@/mockData/cart";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useRef, useState } from "react";
-import { CART_ITEMS, CART_SHIPPING, HAS_CART_ITEMS } from "./data";
 
 const useMyCartScreen = () => {
   const { t } = useTranslation();

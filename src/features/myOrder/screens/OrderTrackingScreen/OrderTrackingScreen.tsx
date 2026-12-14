@@ -1,8 +1,8 @@
 import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
+import { ACTIVE_STAGE, TRACKING_STEPS } from "@/mockData/orders";
 import { ETABanner, ItemCard, TrackingTimeline } from "./components";
-import { ACTIVE_STAGE, TRACKING_STEPS } from "./data";
 import styles from "./orderTrackingScreenStyles";
 
 const OrderTrackingScreen = () => {

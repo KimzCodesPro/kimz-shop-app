@@ -1,14 +1,14 @@
 import { useTheme, useTranslation } from "@/hooks";
-import { calculateDiscountPercentage } from "@/utils";
-import { Href, useLocalSearchParams, useRouter } from "expo-router";
-import { useState } from "react";
 import {
   PRODUCT_COLORS,
   PRODUCT_IMAGES,
   PRODUCT_ORIGINAL_PRICE,
   PRODUCT_PRICE,
   PRODUCT_STORE,
-} from "./data";
+} from "@/mockData/products";
+import { calculateDiscountPercentage } from "@/utils";
+import { Href, useLocalSearchParams, useRouter } from "expo-router";
+import { useState } from "react";
 
 const useProductScreen = () => {
   const colors = useTheme();

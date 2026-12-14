@@ -1,8 +1,8 @@
 import { BottomSheetRef } from "@/components/ui/overlay";
 import { useTranslation } from "@/hooks";
+import addressesList from "@/mockData/addresses";
 import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
-import addressesList from "./data";
 
 const useAddressesScreen = () => {
   const router = useRouter();

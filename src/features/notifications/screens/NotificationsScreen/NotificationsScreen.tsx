@@ -2,9 +2,12 @@ import { EmptyState } from "@/components/ui/feedback";
 import { Divider, ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
+import {
+  HAS_NOTIFICATIONS,
+  NOTIFICATIONS_LIST,
+} from "@/mockData/notifications";
 import { FlashList } from "@shopify/flash-list";
 import { NotificationItem } from "./components";
-import { HAS_NOTIFICATIONS, NOTIFICATIONS_LIST } from "./data";
 
 const NotificationsScreen = () => {
   const { t } = useTranslation();

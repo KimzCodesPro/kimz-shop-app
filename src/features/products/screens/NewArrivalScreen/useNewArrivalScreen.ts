@@ -1,5 +1,5 @@
-import { PRODUCTS_LIST } from "@/features/home/data";
 import { useTheme, useTranslation } from "@/hooks";
+import { PRODUCTS_LIST } from "@/mockData/products";
 import { usePathname, useRouter } from "expo-router";
 
 const useNewArrivalScreen = () => {

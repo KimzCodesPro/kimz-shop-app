@@ -3,10 +3,10 @@ import { Button } from "@/components/ui/inputs";
 import { ScreenLayout, SectionTitle } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { BottomSheet } from "@/components/ui/overlay";
+import { CHECKOUT_ITEMS, CHECKOUT_PRICES } from "@/mockData/cart";
 import { View } from "react-native";
 import styles from "./checkoutScreenStyles";
 import { OrderSummaryList, PriceInfo } from "./components";
-import { CHECKOUT_ITEMS, CHECKOUT_PRICES } from "./data";
 import useCheckoutScreen from "./useCheckoutScreen";
 
 const CheckoutScreen = () => {

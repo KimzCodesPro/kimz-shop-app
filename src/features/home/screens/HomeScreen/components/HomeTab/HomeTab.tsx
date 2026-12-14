@@ -1,7 +1,6 @@
 import { ProductCard, PromoBannerCard } from "@/components/ui/card";
-import { Carousel } from "@/components/ui/display";
+import { Brand, Carousel } from "@/components/ui/display";
 import { Gutter } from "@/components/ui/layout";
-import { Brand } from "@/features/home/components";
 import { useTranslation } from "@/hooks";
 import { usePathname, useRouter } from "expo-router";
 import { View } from "react-native";

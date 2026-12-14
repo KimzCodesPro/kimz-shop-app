@@ -4,10 +4,10 @@ import { EmptyState } from "@/components/ui/feedback";
 import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
+import { FAVORITES_LIST, HAS_FAVORITES } from "@/mockData/favorites";
 import createGridStyles from "@/styles/gridStyles";
 import { usePathname, useRouter } from "expo-router";
 import { FlatList } from "react-native";
-import { FAVORITES_LIST, HAS_FAVORITES } from "./data";
 
 const gridStyles = createGridStyles(2);
 const FavoritesScreen = () => {

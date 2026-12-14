@@ -2,13 +2,10 @@ import { userSample } from "@/assets/images";
 import { TextInput } from "@/components/ui/inputs";
 import { Gutter, ScreenLayout } from "@/components/ui/layout";
 import { Tabs } from "@/components/ui/display";
-import {
-  BRANDS_LIST,
-  CATEGORIES_LIST,
-  PRODUCTS_LIST,
-  PRODUCTS_SLIDES,
-} from "@/features/home/data";
 import { useTranslation } from "@/hooks";
+import { BRANDS_LIST } from "@/mockData/brands";
+import { CATEGORIES_LIST } from "@/mockData/categories";
+import { PRODUCTS_LIST, PRODUCTS_SLIDES } from "@/mockData/products";
 import { useRouter } from "expo-router";
 import { Pressable } from "react-native";
 import { CategoryTab, Header, HomeTab } from "./components";

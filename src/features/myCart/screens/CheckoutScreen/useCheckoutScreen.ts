@@ -1,8 +1,8 @@
 import { BottomSheetRef } from "@/components/ui/overlay";
 import { useTranslation } from "@/hooks";
+import { CHECKOUT_ADDRESSES, CHECKOUT_PAYMENTS } from "@/mockData/cart";
 import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
-import { CHECKOUT_ADDRESSES, CHECKOUT_PAYMENTS } from "./data";
 
 const useCheckoutScreen = () => {
   const { t } = useTranslation();

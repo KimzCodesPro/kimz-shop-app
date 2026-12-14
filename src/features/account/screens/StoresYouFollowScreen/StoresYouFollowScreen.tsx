@@ -3,9 +3,9 @@ import { EmptyState } from "@/components/ui/feedback";
 import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
+import { HAS_STORES, STORES_LIST } from "@/mockData/stores";
 import { FlashList } from "@shopify/flash-list";
 import { useRouter } from "expo-router";
-import { HAS_STORES, STORES_LIST } from "./data";
 import styles from "./storesYouFollowScreenStyles";
 
 const StoresYouFollowScreen = () => {

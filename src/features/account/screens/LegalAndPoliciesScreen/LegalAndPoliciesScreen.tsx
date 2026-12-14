@@ -2,8 +2,8 @@ import { RenderHtml } from "@/components/ui/display";
 import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
+import { LEGAL_BODY_TEXT } from "@/mockData/legal";
 import useStyles from "./useStyles";
-import { LEGAL_BODY_TEXT } from "./data";
 
 const LegalAndPoliciesScreen = () => {
   const { t } = useTranslation();
