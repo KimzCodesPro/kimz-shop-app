@@ -1,12 +1,18 @@
 import { Typography } from "@/components/ui/typography";
 import {
   BottomSheetBackdrop,
-  BottomSheetFlatList,
   BottomSheetModal,
   BottomSheetScrollView,
 } from "@gorhom/bottom-sheet";
-import { ComponentProps, useEffect, useMemo, useRef } from "react";
-import { BackHandler, View } from "react-native";
+import { FlashList, FlashListProps } from "@shopify/flash-list";
+import {
+  ComponentProps,
+  ComponentType,
+  useEffect,
+  useMemo,
+  useRef,
+} from "react";
+import { BackHandler, ScrollViewProps, View } from "react-native";
 import { AppBottomSheetProps } from "./types";
 import useStyles from "./useStyles";
 
@@ -96,14 +102,18 @@ const Scroll = ({
   );
 };
 
-const List = ({
+const List = <T,>({
   style,
   contentContainerStyle,
   ...rest
-}: ComponentProps<typeof BottomSheetFlatList>) => {
+}: FlashListProps<T>) => {
   const { styles } = useStyles();
   return (
-    <BottomSheetFlatList
+    // BottomSheetScrollView as the scroller keeps scrolling in sync with the sheet's gestures
+    <FlashList
+      renderScrollComponent={
+        BottomSheetScrollView as ComponentType<ScrollViewProps>
+      }
       style={[styles.content, style]}
       contentContainerStyle={[styles.contentContainer, contentContainerStyle]}
       {...rest}

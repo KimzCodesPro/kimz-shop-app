@@ -8,7 +8,7 @@ const useStyles = () => {
   const styles = StyleSheet.create({
     container: {
       paddingVertical: spacing.space16.height,
-      gap: spacing.space12.height,
+      gap: spacing.space12.width,
       flexDirection: "row",
     },
     iconWrapper: {

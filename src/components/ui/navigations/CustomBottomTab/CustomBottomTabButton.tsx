@@ -1,8 +1,8 @@
 import Icon from "@/components/icons";
 import Typography from "@/components/ui/typography/Typography/Typography";
 import { Pressable, View } from "react-native";
-import { CustomBottomTabButtonProps } from "./types";
 import { MAX_BADGE_COUNT } from "./constants";
+import { CustomBottomTabButtonProps } from "./types";
 import useStyles from "./useStyles";
 
 /**
@@ -32,10 +32,11 @@ const CustomBottomTabButton = ({
   return (
     <Pressable
       {...rest}
-      style={styles.tabButton}
       role="tab"
       aria-selected={isFocused}
       aria-label={badgeLabel}
+      accessibilityLabel={badgeLabel}
+      style={styles.tabButton}
     >
       <View style={styles.tabItem}>
         <View style={styles.iconWrapper}>

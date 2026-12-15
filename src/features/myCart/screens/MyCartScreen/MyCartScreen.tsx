@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/inputs";
 import { Divider, ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { BottomSheet } from "@/components/ui/overlay";
-import { FlatList } from "react-native";
+import { FlashList } from "@shopify/flash-list";
 import { CartItem, PriceInfo } from "./components";
 import styles from "./myCartScreenStyles";
 import useMyCartScreen from "./useMyCartScreen";
@@ -61,11 +61,11 @@ const MyCartScreen = () => {
           />
         ) : (
           <>
-            <FlatList
+            <FlashList
               data={cartItems}
               keyExtractor={(item) => item.id}
               showsVerticalScrollIndicator={false}
-              ItemSeparatorComponent={<Divider space="lg" />}
+              ItemSeparatorComponent={() => <Divider space="lg" />}
               renderItem={({ item }) => (
                 <CartItem
                   itemId={item.id}

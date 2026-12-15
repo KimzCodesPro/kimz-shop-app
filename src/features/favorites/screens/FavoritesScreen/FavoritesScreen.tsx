@@ -5,11 +5,10 @@ import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
 import { FAVORITES_LIST, HAS_FAVORITES } from "@/mockData/favorites";
-import createGridStyles from "@/styles/gridStyles";
 import { usePathname, useRouter } from "expo-router";
-import { FlatList } from "react-native";
+import { FlashList } from "@shopify/flash-list";
+import styles from "./favoritesScreenStyles";
 
-const gridStyles = createGridStyles(2);
 const FavoritesScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
@@ -33,14 +32,14 @@ const FavoritesScreen = () => {
           }}
         />
       ) : (
-        <FlatList
+        <FlashList
           data={FAVORITES_LIST}
+          keyExtractor={(item) => item.id.toString()}
           numColumns={2}
-          columnWrapperStyle={gridStyles.row}
           showsVerticalScrollIndicator={false}
           renderItem={({ item, index }) => (
             <ProductCard
-              style={gridStyles.item}
+              style={index % 2 === 0 ? styles.cardStart : styles.cardEnd}
               imageHeight="large"
               productName={item.productName}
               brand={item.brand}

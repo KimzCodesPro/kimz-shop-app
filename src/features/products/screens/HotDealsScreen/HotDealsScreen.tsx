@@ -3,13 +3,9 @@ import { EmptyState } from "@/components/ui/feedback";
 import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { Typography } from "@/components/ui/typography";
-import { createGridStyles } from "@/styles";
-import { FlatList } from "react-native";
+import { FlashList } from "@shopify/flash-list";
 import styles from "./hotDealsScreenStyles";
 import useHotDealsScreen from "./useHotDealsScreen";
-
-const COLUMNS = 2;
-const gridStyles = createGridStyles(COLUMNS);
 
 const HotDealsScreen = () => {
   const { t, colors, products, openProductHandler } = useHotDealsScreen();
@@ -26,10 +22,10 @@ const HotDealsScreen = () => {
           description={t("products_emptyDesc")}
         />
       ) : (
-        <FlatList
+        <FlashList
           data={products}
+          keyExtractor={(item) => item.id.toString()}
           numColumns={2}
-          columnWrapperStyle={gridStyles.row}
           showsVerticalScrollIndicator={false}
           ListHeaderComponent={
             <Typography
@@ -40,7 +36,7 @@ const HotDealsScreen = () => {
             </Typography>
           }
           ListHeaderComponentStyle={styles.listHeader}
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
             <ProductCard
               onPress={() => openProductHandler(item.id)}
               productName={item.productName}
@@ -49,7 +45,7 @@ const HotDealsScreen = () => {
               discountPrice={item.salePrice}
               imgSrc={item.img}
               isFavorite={false}
-              style={gridStyles.item}
+              style={index % 2 === 0 ? styles.cardStart : styles.cardEnd}
               imageHeight="large"
             />
           )}

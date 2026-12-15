@@ -2,13 +2,10 @@ import { ProductCard, PromoBannerCard, StoreCard } from "@/components/ui/card";
 import { Carousel } from "@/components/ui/display";
 import { ScreenLayout, SectionTitle } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
-import { createGridStyles } from "@/styles";
-import { FlatList, View } from "react-native";
+import { FlashList } from "@shopify/flash-list";
+import { View } from "react-native";
 import styles from "./storeScreenStyles";
 import useStoreScreen from "./useStoreScreen";
-
-const COLUMNS = 2;
-const gridStyles = createGridStyles(COLUMNS);
 
 const StoreScreen = () => {
   const {
@@ -23,12 +20,12 @@ const StoreScreen = () => {
   } = useStoreScreen();
 
   return (
-    // Not scrollable: FlatList is the scroller (header included). Nesting it in a
+    // Not scrollable: FlashList is the scroller (header included). Nesting it in a
     // ScrollView would hand it unbounded height and render every item at once.
     <ScreenLayout
       renderTopBar={() => <TopBar title={t("store_title")} goBack />}
     >
-      <FlatList
+      <FlashList
         ListHeaderComponent={
           <View style={styles.header}>
             <StoreCard
@@ -68,8 +65,8 @@ const StoreScreen = () => {
           </View>
         }
         data={products}
+        keyExtractor={(item) => item.id.toString()}
         numColumns={2}
-        columnWrapperStyle={gridStyles.row}
         showsVerticalScrollIndicator={false}
         renderItem={({ item, index }) => (
           <ProductCard
@@ -80,7 +77,7 @@ const StoreScreen = () => {
             discountPrice={item.salePrice}
             imgSrc={item.img}
             isFavorite={false}
-            style={gridStyles.item}
+            style={index % 2 === 0 ? styles.cardStart : styles.cardEnd}
           />
         )}
       />

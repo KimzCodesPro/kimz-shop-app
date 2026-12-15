@@ -18,6 +18,7 @@ const NotificationItem = ({
     <View style={styles.container}>
       <View style={styles.iconWrapper}>
         <Icon
+          size="lg"
           name={NOTIFICATION_ICON[type]}
           color={colors.foreground.secondary}
         />

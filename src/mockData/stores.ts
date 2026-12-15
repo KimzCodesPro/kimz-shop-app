@@ -21,4 +21,4 @@ const STORES_LIST = [
 // Toggle to preview the screen with or without followed stores.
 const HAS_STORES: boolean = true;
 
-export { HAS_STORES, STORE, STORES_LIST, STORE_PRODUCTS, STORE_SLIDES };
+export { HAS_STORES, STORE, STORE_PRODUCTS, STORE_SLIDES, STORES_LIST };

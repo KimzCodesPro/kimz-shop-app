@@ -3,13 +3,9 @@ import { EmptyState } from "@/components/ui/feedback";
 import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { Typography } from "@/components/ui/typography";
-import { createGridStyles } from "@/styles";
-import { FlatList } from "react-native";
+import { FlashList } from "@shopify/flash-list";
 import styles from "./newArrivalScreenStyles";
 import useNewArrivalScreen from "./useNewArrivalScreen";
-
-const COLUMNS = 2;
-const gridStyles = createGridStyles(COLUMNS);
 
 const NewArrivalScreen = () => {
   const { t, colors, products, openProductHandler } = useNewArrivalScreen();
@@ -26,10 +22,9 @@ const NewArrivalScreen = () => {
           description={t("products_emptyDesc")}
         />
       ) : (
-        <FlatList
+        <FlashList
           data={products}
           numColumns={2}
-          columnWrapperStyle={gridStyles.row}
           showsVerticalScrollIndicator={false}
           ListHeaderComponent={
             <Typography
@@ -40,7 +35,7 @@ const NewArrivalScreen = () => {
             </Typography>
           }
           ListHeaderComponentStyle={styles.listHeader}
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
             <ProductCard
               onPress={() => openProductHandler(item.id)}
               productName={item.productName}
@@ -49,10 +44,11 @@ const NewArrivalScreen = () => {
               discountPrice={item.salePrice}
               imgSrc={item.img}
               isFavorite={false}
-              style={gridStyles.item}
+              style={index % 2 === 0 ? styles.cardStart : styles.cardEnd}
               imageHeight="large"
             />
           )}
+          keyExtractor={(item) => item.id.toString()}
         />
       )}
     </ScreenLayout>

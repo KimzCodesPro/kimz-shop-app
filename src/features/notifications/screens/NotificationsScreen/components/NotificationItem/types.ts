@@ -1,13 +1,7 @@
+import { NOTIFICATION_ICON } from "./constants";
+
 export type NotificationItemProps = {
-  type:
-    | "purchase-completed"
-    | "flash-sale"
-    | "package-sent"
-    | "payment-successful"
-    | "rate-purchase"
-    | "refund-processed"
-    | "security-alert"
-    | "share-your-feedback";
+  type: keyof typeof NOTIFICATION_ICON;
   title: string;
   description: string;
   timeAgo: string;
