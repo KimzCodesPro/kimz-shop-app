@@ -32,6 +32,7 @@ const HomeTab = ({ slides, products, brands }: HomeTabProps) => {
               onPress={() => {
                 router.push({
                   pathname: "/products",
+                  params: { filterBy: "tag", filterValue: item.tag },
                 });
               }}
             />

@@ -11,18 +11,21 @@ const PRODUCTS_SLIDES = [
   {
     id: 1,
     title: "Summer Sale 50% Off",
+    tag: "summer",
     shopName: "Shop Now",
     img: productSample,
   },
   {
     id: 2,
     title: "Winter Sale 30% Off",
+    tag: "winter",
     shopName: "Shop Now",
     img: productSample,
   },
   {
     id: 3,
     title: "Spring Sale 20% Off",
+    tag: "spring",
     shopName: "Shop Now",
     img: productSample,
   },

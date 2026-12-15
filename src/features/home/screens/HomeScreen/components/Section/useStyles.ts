@@ -10,6 +10,7 @@ const useStyles = (itemHorizontalSpace?: ItemHorizontalSpace) => {
     },
     content: {
       gap: ITEM_HORIZONTAL_SPACE[itemHorizontalSpace || "small"],
+      paddingEnd: spacing.space16.width,
     },
   });
 };

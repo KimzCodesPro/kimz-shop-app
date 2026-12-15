@@ -1,6 +1,4 @@
-import { PaymentMethodItemInfo } from "@/features/account/screens/PaymentMethodsScreen/components/PaymentMethodsList/types";
-
-const paymentMethodsList: PaymentMethodItemInfo[] = [
+const paymentMethodsList = [
   {
     id: "1",
     cardNumber: "4242",
@@ -22,6 +20,6 @@ const paymentMethodsList: PaymentMethodItemInfo[] = [
     expiryDate: "03/29",
     cardHolderName: "Kareem Nour",
   },
-];
+] as const;
 
 export default paymentMethodsList;

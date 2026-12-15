@@ -2,6 +2,7 @@ type ProductSlide = {
   id: number;
   title: string;
   shopName: string;
+  tag: string;
   img: string;
 };
 
