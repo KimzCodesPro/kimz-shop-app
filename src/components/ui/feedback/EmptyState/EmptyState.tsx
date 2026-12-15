@@ -16,11 +16,10 @@ const EmptyState = ({
   style,
 }: EmptyStateProps) => {
   const { styles, colors } = useStyles();
-  const iconBasedOnType = EMPTY_STATE_ICON[type]
 
   return (
     <View style={[styles.container, style]}>
-      <StatusHalo variant={variant} icon={iconBasedOnType} />
+      <StatusHalo variant={variant} icon={EMPTY_STATE_ICON[type]} />
       <View style={styles.textContainer}>
         <Typography
           variant="largeBold"
@@ -37,7 +36,6 @@ const EmptyState = ({
         >
           {description}
         </Typography>
-
       </View>
       {action?.onPress && action.title && (
         <Button
