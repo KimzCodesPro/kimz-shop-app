@@ -15,9 +15,6 @@ const useStyles = () => {
       marginVertical: spacing.space24.height,
       gap: spacing.space12.height,
     },
-    action: {
-
-    },
   });
 
   return { styles, colors };

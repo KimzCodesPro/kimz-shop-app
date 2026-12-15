@@ -54,7 +54,7 @@ const MyCartScreen = () => {
             variant="info"
             title={t("myCart_emptyTitle")}
             description={t("myCart_emptyDesc")}
-            action={{
+            actionBtn={{
               title: t("common_startShopping"),
               onPress: startShoppingHandler,
             }}

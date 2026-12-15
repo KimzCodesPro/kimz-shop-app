@@ -22,7 +22,7 @@ const StoresYouFollowScreen = () => {
           variant="secondary"
           title={t("stores_emptyTitle")}
           description={t("stores_emptyDesc")}
-          action={{
+          actionBtn={{
             title: t("stores_browseButton"),
             onPress: () => {
               router.replace("/");

@@ -24,7 +24,7 @@ const FavoritesScreen = () => {
           variant="danger"
           title={t("favorite_emptyTitle")}
           description={t("favorite_emptyDesc")}
-          action={{
+          actionBtn={{
             title: t("favorite_exploreButton"),
             onPress: () => {
               router.replace("/");

@@ -4,7 +4,7 @@ import { EMPTY_STATE_ICON } from "./constants";
 
 export type EmptyStateType = keyof typeof EMPTY_STATE_ICON;
 
-export type EmptyStateAction = {
+type EmptyStateAction = {
   title: string;
   onPress: () => void;
 };
@@ -14,6 +14,6 @@ export type EmptyStateProps = {
   title: string;
   description: string;
   variant: StatusVariant;
-  action?: EmptyStateAction;
+  actionBtn?: EmptyStateAction;
   style?: StyleProp<ViewStyle>;
 };

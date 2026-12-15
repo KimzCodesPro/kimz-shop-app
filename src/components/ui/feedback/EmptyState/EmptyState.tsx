@@ -12,7 +12,7 @@ const EmptyState = ({
   title,
   description,
   variant = "secondary",
-  action,
+  actionBtn,
   style,
 }: EmptyStateProps) => {
   const { styles, colors } = useStyles();
@@ -37,12 +37,11 @@ const EmptyState = ({
           {description}
         </Typography>
       </View>
-      {action?.onPress && action.title && (
+      {actionBtn?.onPress && actionBtn.title && (
         <Button
           variant="primary"
-          title={action.title}
-          onPress={action.onPress}
-          style={styles.action}
+          title={actionBtn.title}
+          onPress={actionBtn.onPress}
         />
       )}
     </View>
