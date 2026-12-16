@@ -21,14 +21,14 @@ const PaymentCard = ({
     <InfoCard onPress={onPress} style={style} isSelected={isSelected}>
       <InfoCard.Leading
         title={formattedCardNumber}
-        description={`${cardType} · ${t("paymentMethods_paymentExpires", { date: expiryDate })}`}
+        description={`${cardType} · ${t("account_paymentExpires", { date: expiryDate })}`}
       />
       <InfoCard.Trailing>
         <IconBadge icon="credit-card" variant={variant} />
         {isDefault && (
           <StatusBill
             icon="check"
-            label={t("paymentMethods_paymentDefault")}
+            label={t("account_paymentDefault")}
             color={variant}
           />
         )}

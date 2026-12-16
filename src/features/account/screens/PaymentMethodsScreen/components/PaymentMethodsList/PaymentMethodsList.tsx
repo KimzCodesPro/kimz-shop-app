@@ -1,6 +1,6 @@
 import { PaymentCard } from "@/components/ui/card";
 import { useTranslation } from "@/hooks";
-import styles from "../../paymentMethodsScreenStyles";
+import { View } from "react-native";
 import { CARD_TYPE_CONFIG } from "./constants";
 import { PaymentMethodsListProps } from "./types";
 
@@ -8,27 +8,31 @@ const PaymentMethodsList = ({
   items,
   selectedItem,
   onPress,
+  style,
 }: PaymentMethodsListProps) => {
   const { t } = useTranslation();
 
-  return items.map((item) => {
-    const { color, label } = CARD_TYPE_CONFIG[item.cardType];
-    const isDefault = selectedItem === item.id;
+  return (
+    <View style={style}>
+      {items.map((item) => {
+        const { color, label } = CARD_TYPE_CONFIG[item.cardType];
+        const isDefault = selectedItem === item.id;
 
-    return (
-      <PaymentCard
-        key={item.id}
-        cardNumber={item.cardNumber}
-        cardType={t(label)}
-        expiryDate={item.expiryDate}
-        variant={color}
-        isDefault={isDefault}
-        isSelected={isDefault}
-        onPress={() => onPress(item.id)}
-        style={styles.list}
-      />
-    );
-  });
+        return (
+          <PaymentCard
+            key={item.id}
+            cardNumber={item.cardNumber}
+            cardType={t(label)}
+            expiryDate={item.expiryDate}
+            variant={color}
+            isDefault={isDefault}
+            isSelected={isDefault}
+            onPress={() => onPress(item.id)}
+          />
+        );
+      })}
+    </View>
+  );
 };
 
 export default PaymentMethodsList;

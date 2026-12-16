@@ -12,22 +12,20 @@ const usePaymentMethodsScreen = () => {
 
   // first card is the default when the screen opens
   const [selectedItemId, setSelectedItemId] = useState<string>("1");
-  const [currentOpenedCard, setCurrentOpenedCard] = useState<string | null>(
-    null,
-  );
+  const [currentOpenedCardId, setCurrentOpenedCardId] = useState<string | null>(null);
 
   const selectedCardInfo =
-    paymentMethodsList.find((item) => item.id === currentOpenedCard) ??
+    paymentMethodsList.find((item) => item.id === currentOpenedCardId) ??
     paymentMethodsList[0];
 
   const cardOpenFullInfoHandler = (id: string) => {
-    setCurrentOpenedCard(id);
+    setCurrentOpenedCardId(id);
     paymentBottomSheetRef.current?.present();
   };
 
   const setCardAsDefaultHandler = () => {
-    if (currentOpenedCard) {
-      setSelectedItemId(currentOpenedCard);
+    if (currentOpenedCardId) {
+      setSelectedItemId(currentOpenedCardId);
       paymentBottomSheetRef.current?.dismiss();
     }
   };

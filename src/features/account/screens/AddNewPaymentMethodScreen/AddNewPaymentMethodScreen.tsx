@@ -23,23 +23,23 @@ const AddNewPaymentMethodScreen = () => {
     >
       <View style={styles.form}>
         <TextInput
-          label={t("addCard_number")}
-          placeholder={t("addCard_placeholderNumber")}
+          label={t("account_addCardNumber")}
+          placeholder={t("account_addCardPlaceholderNumber")}
           icon="credit-card"
           value=""
           maxLength={19}
           keyboardType="number-pad"
         />
         <TextInput
-          label={t("addCard_name")}
-          placeholder={t("addCard_placeholderName")}
+          label={t("account_addCardName")}
+          placeholder={t("account_addCardPlaceholderName")}
           icon="user"
           value=""
           maxLength={26}
         />
         <TextInput
-          label={t("addCard_expiry")}
-          placeholder={t("addCard_placeholderExpiry")}
+          label={t("account_addCardExpiry")}
+          placeholder={t("account_addCardPlaceholderExpiry")}
           icon="history"
           value={expiryDate}
           onChangeText={expiryDateChangeHandler}
@@ -47,8 +47,8 @@ const AddNewPaymentMethodScreen = () => {
           keyboardType="number-pad"
         />
         <TextInput
-          label={t("addCard_cvv")}
-          placeholder={t("addCard_placeholderCvv")}
+          label={t("account_addCardCvv")}
+          placeholder={t("account_addCardPlaceholderCvv")}
           icon="lock"
           value=""
           maxLength={3}
@@ -58,13 +58,13 @@ const AddNewPaymentMethodScreen = () => {
         <Pressable style={styles.setDefault} onPress={toggleDefaultHandler}>
           <CheckBox isChecked={isDefault} />
           <Typography variant="smallRegular" color={colors.foreground.primary}>
-            {t("addCard_setDefault")}
+            {t("account_addCardSetDefault")}
           </Typography>
         </Pressable>
       </View>
 
       <Button
-        title={t("addCard_save")}
+        title={t("account_addCardSave")}
         onPress={() => {}}
         style={styles.submitButton}
       />

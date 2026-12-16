@@ -40,7 +40,7 @@ const PaymentDetails = ({
         <View style={styles.cardInfoSlot}>
           <Icon name="history" size="md" color={colors.foreground.tertiary} />
           <Typography color={colors.foreground.tertiary} variant="smallRegular">
-            {t("paymentMethods_paymentExpires", { date: expiryDate })}
+            {t("account_paymentExpires", { date: expiryDate })}
           </Typography>
         </View>
         <View style={styles.cardInfoSlot}>

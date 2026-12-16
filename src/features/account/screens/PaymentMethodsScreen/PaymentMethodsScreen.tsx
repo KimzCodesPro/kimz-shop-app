@@ -3,6 +3,7 @@ import { ScreenLayout, VerticalScrollView } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { BottomSheet } from "@/components/ui/overlay";
 import { PaymentDetails, PaymentMethodsList } from "./components";
+import styles from "./paymentMethodsScreenStyles";
 import usePaymentMethodsScreen from "./usePaymentMethodsScreen";
 
 const PaymentMethodsScreen = () => {
@@ -28,6 +29,7 @@ const PaymentMethodsScreen = () => {
             items={paymentMethodsList}
             selectedItem={selectedItemId}
             onPress={cardOpenFullInfoHandler}
+            style={styles.list}
           />
         </VerticalScrollView>
 
@@ -40,7 +42,7 @@ const PaymentMethodsScreen = () => {
       <BottomSheet
         ref={paymentBottomSheetRef}
         bottomSheetProps={{ snapPoints: ["42%"] }}
-        title={t("paymentMethods_paymentDetailTitle")}
+        title={t("account_paymentDetailTitle")}
       >
         <BottomSheet.Content>
           <PaymentDetails
