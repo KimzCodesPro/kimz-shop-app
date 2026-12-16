@@ -1,6 +1,6 @@
 import { CardType } from "../PaymentMethodsList/types";
 
-export type PaymentDetailsProps = {
+export type PaymentMethodDetailsProps = {
   cardType: CardType;
   cardNumber: string;
   expiryDate: string;

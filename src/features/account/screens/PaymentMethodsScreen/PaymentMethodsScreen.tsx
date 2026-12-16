@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/inputs";
 import { ScreenLayout, VerticalScrollView } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { BottomSheet } from "@/components/ui/overlay";
-import { PaymentDetails, PaymentMethodsList } from "./components";
+import { PaymentMethodDetails, PaymentMethodsList } from "./components";
 import styles from "./paymentMethodsScreenStyles";
 import usePaymentMethodsScreen from "./usePaymentMethodsScreen";
 
@@ -45,7 +45,7 @@ const PaymentMethodsScreen = () => {
         title={t("account_paymentDetailTitle")}
       >
         <BottomSheet.Content>
-          <PaymentDetails
+          <PaymentMethodDetails
             cardType={selectedCardInfo.cardType}
             cardNumber={selectedCardInfo.cardNumber}
             expiryDate={selectedCardInfo.expiryDate}

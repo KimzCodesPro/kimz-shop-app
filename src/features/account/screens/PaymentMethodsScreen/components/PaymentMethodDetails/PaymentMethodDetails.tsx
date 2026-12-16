@@ -6,17 +6,17 @@ import { Typography } from "@/components/ui/typography";
 import { useTheme, useTranslation } from "@/hooks";
 import { Pressable, View } from "react-native";
 import { CARD_TYPE_CONFIG } from "../PaymentMethodsList/constants";
-import styles from "./paymentDetailsStyles";
-import { PaymentDetailsProps } from "./types";
+import styles from "./paymentMethodDetailsStyles";
+import { PaymentMethodDetailsProps } from "./types";
 
-const PaymentDetails = ({
+const PaymentMethodDetails = ({
   cardType,
   cardNumber,
   expiryDate,
   cardHolderName,
   setAsDefaultHandler,
   deleteHandler,
-}: PaymentDetailsProps) => {
+}: PaymentMethodDetailsProps) => {
   const colors = useTheme();
   const { t } = useTranslation();
   const { color, label } = CARD_TYPE_CONFIG[cardType];
@@ -62,4 +62,4 @@ const PaymentDetails = ({
   );
 };
 
-export default PaymentDetails;
+export default PaymentMethodDetails;

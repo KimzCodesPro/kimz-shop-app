@@ -13,16 +13,15 @@ import { TextInputProps } from "./types";
 
 const TextInput = ({
   label,
-  placeholder,
   icon,
   type,
   value,
   errorMessage,
-  onChangeText,
-  maxLength,
-  keyboardType,
   clearInput,
   style,
+  onFocus,
+  onBlur,
+  ...rest
 }: TextInputProps) => {
   const [isFocused, setIsFocused] = useState(false);
   const [passwordVisible, setPasswordVisible] = useState(false);
@@ -54,15 +53,18 @@ const TextInput = ({
       style={style}
     >
       <Input
+        {...rest}
         style={styles.textInput}
         value={value}
-        onChangeText={onChangeText}
-        maxLength={maxLength}
-        keyboardType={keyboardType}
-        placeholder={placeholder}
         placeholderTextColor={colors.foreground.tertiary}
-        onFocus={() => setIsFocused(true)}
-        onBlur={() => setIsFocused(false)}
+        onFocus={(event) => {
+          setIsFocused(true);
+          onFocus?.(event);
+        }}
+        onBlur={(event) => {
+          setIsFocused(false);
+          onBlur?.(event);
+        }}
         secureTextEntry={type === "password" && !passwordVisible}
       />
       {type === "password" && value && (
@@ -77,11 +79,7 @@ const TextInput = ({
 
       {type !== "password" && clearInput && value && (
         <Pressable onPress={clearInput}>
-          <Icon
-            name="close"
-            size="md"
-            color={colors.foreground.tertiary}
-          />
+          <Icon name="close" size="md" color={colors.foreground.tertiary} />
         </Pressable>
       )}
     </FieldWrapper>
