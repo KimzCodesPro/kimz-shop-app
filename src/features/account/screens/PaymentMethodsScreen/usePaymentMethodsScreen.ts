@@ -5,7 +5,7 @@ import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
 
 const usePaymentMethodsScreen = () => {
-  const { t } = useTranslation();
+  const { t, direction } = useTranslation();
   const router = useRouter();
 
   const paymentBottomSheetRef = useRef<BottomSheetRef | null>(null);
@@ -44,6 +44,7 @@ const usePaymentMethodsScreen = () => {
 
   return {
     t,
+    direction,
     paymentMethodsList,
     defaultPaymentMethodId,
     selectedPaymentMethodId,

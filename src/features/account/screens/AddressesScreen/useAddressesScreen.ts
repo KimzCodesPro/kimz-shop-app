@@ -42,10 +42,11 @@ const useAddressesScreen = () => {
     addressBottomSheetRef.current?.dismiss();
   };
 
-  const { t } = useTranslation();
+  const { t, direction } = useTranslation();
 
   return {
     t,
+    direction,
     addressesList,
     router,
     defaultAddressId,
