@@ -11,13 +11,14 @@ const AddressesScreen = () => {
     t,
     router,
     addressesList,
-    defaultItemId,
+    defaultAddressId,
     addressBottomSheetRef,
     AddressOpenFullInfoHandler,
     addressSheetDismissHandler,
     selectedAddressInfo,
     deleteAddressHandler,
     editAddressHandler,
+    selectedAddressId,
     setAddressAsDefaultHandler,
   } = useAddressesScreen();
 
@@ -29,7 +30,8 @@ const AddressesScreen = () => {
         <VerticalScrollView>
           <AddressesList
             items={addressesList}
-            defaultItemId={defaultItemId}
+            defaultAddressId={defaultAddressId}
+            selectedAddressId={selectedAddressId}
             onPress={AddressOpenFullInfoHandler}
           />
         </VerticalScrollView>
@@ -49,18 +51,20 @@ const AddressesScreen = () => {
         title={t("account_addressDetailTitle")}
       >
         <BottomSheet.Content>
-          <AddressDetails
-            type={selectedAddressInfo.type}
-            governorate={selectedAddressInfo.governorate}
-            streetName={selectedAddressInfo.streetName}
-            buildingNum={selectedAddressInfo.buildingNum}
-            city={selectedAddressInfo.city}
-            floorNum={selectedAddressInfo.floorNum}
-            landMark={selectedAddressInfo.landMark}
-            editHandler={editAddressHandler}
-            deleteHandler={deleteAddressHandler}
-            setAsDefaultHandler={setAddressAsDefaultHandler}
-          />
+          {selectedAddressInfo && (
+            <AddressDetails
+              type={selectedAddressInfo.type}
+              governorate={selectedAddressInfo.governorate}
+              streetName={selectedAddressInfo.streetName}
+              buildingNum={selectedAddressInfo.buildingNum}
+              city={selectedAddressInfo.city}
+              floorNum={selectedAddressInfo.floorNum}
+              landMark={selectedAddressInfo.landMark}
+              editHandler={editAddressHandler}
+              deleteHandler={deleteAddressHandler}
+              setAsDefaultHandler={setAddressAsDefaultHandler}
+            />
+          )}
         </BottomSheet.Content>
       </BottomSheet>
     </>

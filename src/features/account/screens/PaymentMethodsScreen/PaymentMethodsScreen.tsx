@@ -10,13 +10,15 @@ const PaymentMethodsScreen = () => {
   const {
     t,
     paymentMethodsList,
-    defaultItemId,
+    defaultPaymentMethodId,
+    selectedPaymentMethodId,
     paymentBottomSheetRef,
-    cardOpenFullInfoHandler,
-    selectedCardInfo,
-    setCardAsDefaultHandler,
-    deleteCardHandler,
-    addNewCardHandler,
+    paymentMethodOpenFullInfoHandler,
+    paymentMethodSheetDismissHandler,
+    selectedPaymentMethodInfo,
+    setPaymentMethodAsDefaultHandler,
+    deletePaymentMethodHandler,
+    addNewPaymentMethodHandler,
   } = usePaymentMethodsScreen();
 
   return (
@@ -27,32 +29,38 @@ const PaymentMethodsScreen = () => {
         <VerticalScrollView>
           <PaymentMethodsList
             items={paymentMethodsList}
-            defaultItemId={defaultItemId}
-            onPress={cardOpenFullInfoHandler}
+            defaultPaymentMethodId={defaultPaymentMethodId}
+            selectedPaymentMethodId={selectedPaymentMethodId}
+            onPress={paymentMethodOpenFullInfoHandler}
             style={styles.list}
           />
         </VerticalScrollView>
 
         <Button
           title={t("common_addNewCard")}
-          onPress={addNewCardHandler}
+          onPress={addNewPaymentMethodHandler}
         />
       </ScreenLayout>
       {/* details of the card the user tapped */}
       <BottomSheet
         ref={paymentBottomSheetRef}
-        bottomSheetProps={{ snapPoints: ["42%"] }}
+        bottomSheetProps={{
+          snapPoints: ["42%"],
+          onDismiss: paymentMethodSheetDismissHandler,
+        }}
         title={t("account_paymentDetailTitle")}
       >
         <BottomSheet.Content>
-          <PaymentMethodDetails
-            cardType={selectedCardInfo.cardType}
-            cardNumber={selectedCardInfo.cardNumber}
-            expiryDate={selectedCardInfo.expiryDate}
-            cardHolderName={selectedCardInfo.cardHolderName}
-            setAsDefaultHandler={setCardAsDefaultHandler}
-            deleteHandler={deleteCardHandler}
-          />
+          {selectedPaymentMethodInfo && (
+            <PaymentMethodDetails
+              cardType={selectedPaymentMethodInfo.cardType}
+              cardNumber={selectedPaymentMethodInfo.cardNumber}
+              expiryDate={selectedPaymentMethodInfo.expiryDate}
+              cardHolderName={selectedPaymentMethodInfo.cardHolderName}
+              setAsDefaultHandler={setPaymentMethodAsDefaultHandler}
+              deleteHandler={deletePaymentMethodHandler}
+            />
+          )}
         </BottomSheet.Content>
       </BottomSheet>
     </>

@@ -2,8 +2,16 @@ import { AddressCard } from "@/components/ui/card";
 import styles from "../../addressesScreenStyles";
 import { AddressListProps } from "./types";
 
-const AddressesList = ({ items, defaultItemId, onPress }: AddressListProps) => {
+const AddressesList = ({
+  items,
+  defaultAddressId,
+  selectedAddressId,
+  onPress,
+}: AddressListProps) => {
   return items.map((item) => {
+    const isDefault = defaultAddressId === item.id;
+    const isSelected = selectedAddressId === item.id;
+
     return (
       <AddressCard
         key={item.id}
@@ -11,7 +19,8 @@ const AddressesList = ({ items, defaultItemId, onPress }: AddressListProps) => {
         address={`${item.buildingNum} ${item.streetName}, ${item.city}`}
         type={item.type}
         style={styles.list}
-        isSelected={defaultItemId === item.id}
+        isDefault={isDefault}
+        isSelected={isSelected}
         onPress={() => onPress(item.id)}
       />
     );

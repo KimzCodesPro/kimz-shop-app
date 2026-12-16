@@ -10,44 +10,50 @@ const usePaymentMethodsScreen = () => {
 
   const paymentBottomSheetRef = useRef<BottomSheetRef | null>(null);
 
-  // first card is the default when the screen opens
-  const [defaultItemId, setDefaultItemId] = useState<string>("1");
-  const [currentOpenedCardId, setCurrentOpenedCardId] = useState<string | null>(null);
+  // first payment method is the default when the screen opens
+  const [defaultPaymentMethodId, setDefaultPaymentMethodId] = useState<string>("1");
+  const [selectedPaymentMethodId, setSelectedPaymentMethodId] = useState<string | null>(null);
 
-  const selectedCardInfo =
-    paymentMethodsList.find((item) => item.id === currentOpenedCardId) ??
-    paymentMethodsList[0];
+  const selectedPaymentMethodInfo = paymentMethodsList.find(
+    (item) => item.id === selectedPaymentMethodId,
+  );
 
-  const cardOpenFullInfoHandler = (id: string) => {
-    setCurrentOpenedCardId(id);
+  const paymentMethodOpenFullInfoHandler = (id: string) => {
+    setSelectedPaymentMethodId(id);
     paymentBottomSheetRef.current?.present();
   };
 
-  const setCardAsDefaultHandler = () => {
-    if (currentOpenedCardId) {
-      setDefaultItemId(currentOpenedCardId);
+  const paymentMethodSheetDismissHandler = () => {
+    setSelectedPaymentMethodId(null);
+  };
+
+  const setPaymentMethodAsDefaultHandler = () => {
+    if (selectedPaymentMethodId) {
+      setDefaultPaymentMethodId(selectedPaymentMethodId);
       paymentBottomSheetRef.current?.dismiss();
     }
   };
 
-  const deleteCardHandler = () => {
+  const deletePaymentMethodHandler = () => {
     paymentBottomSheetRef.current?.dismiss();
   };
 
-  const addNewCardHandler = () => {
+  const addNewPaymentMethodHandler = () => {
     router.push("/account/addNewPaymentMethod");
   };
 
   return {
     t,
     paymentMethodsList,
-    defaultItemId,
+    defaultPaymentMethodId,
+    selectedPaymentMethodId,
     paymentBottomSheetRef,
-    cardOpenFullInfoHandler,
-    selectedCardInfo,
-    setCardAsDefaultHandler,
-    deleteCardHandler,
-    addNewCardHandler,
+    paymentMethodOpenFullInfoHandler,
+    paymentMethodSheetDismissHandler,
+    selectedPaymentMethodInfo,
+    setPaymentMethodAsDefaultHandler,
+    deletePaymentMethodHandler,
+    addNewPaymentMethodHandler,
   };
 };
 
