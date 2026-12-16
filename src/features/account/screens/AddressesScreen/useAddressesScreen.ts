@@ -9,7 +9,7 @@ const useAddressesScreen = () => {
 
   const addressBottomSheetRef = useRef<BottomSheetRef | null>(null);
 
-  const [selectedItemId, seSelectedItemId] = useState<string>("1");
+  const [defaultItemId, setDefaultItemId] = useState<string>("1");
   const [currentOpenedAddress, setCurrentOpenedAddress] = useState<
     string | null
   >(null);
@@ -23,9 +23,13 @@ const useAddressesScreen = () => {
     addressBottomSheetRef.current?.present();
   };
 
+  const addressSheetDismissHandler = () => {
+    setCurrentOpenedAddress(null);
+  };
+
   const setAddressAsDefaultHandler = () => {
     if (currentOpenedAddress) {
-      seSelectedItemId(currentOpenedAddress);
+      setDefaultItemId(currentOpenedAddress);
       addressBottomSheetRef.current?.dismiss();
     }
   };
@@ -44,9 +48,10 @@ const useAddressesScreen = () => {
     t,
     addressesList,
     router,
-    selectedItemId,
+    defaultItemId,
     addressBottomSheetRef,
     AddressOpenFullInfoHandler,
+    addressSheetDismissHandler,
     selectedAddressInfo,
     deleteAddressHandler,
     editAddressHandler,

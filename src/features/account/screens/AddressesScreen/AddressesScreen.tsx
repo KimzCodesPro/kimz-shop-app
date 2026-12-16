@@ -11,9 +11,10 @@ const AddressesScreen = () => {
     t,
     router,
     addressesList,
-    selectedItemId,
+    defaultItemId,
     addressBottomSheetRef,
     AddressOpenFullInfoHandler,
+    addressSheetDismissHandler,
     selectedAddressInfo,
     deleteAddressHandler,
     editAddressHandler,
@@ -28,7 +29,7 @@ const AddressesScreen = () => {
         <VerticalScrollView>
           <AddressesList
             items={addressesList}
-            selectedItem={selectedItemId}
+            defaultItemId={defaultItemId}
             onPress={AddressOpenFullInfoHandler}
           />
         </VerticalScrollView>
@@ -41,7 +42,10 @@ const AddressesScreen = () => {
       {/* details of the address the user tapped */}
       <BottomSheet
         ref={addressBottomSheetRef}
-        bottomSheetProps={{ snapPoints: ["59%"] }}
+        bottomSheetProps={{
+          snapPoints: ["59%"],
+          onDismiss: addressSheetDismissHandler,
+        }}
         title={t("account_addressDetailTitle")}
       >
         <BottomSheet.Content>

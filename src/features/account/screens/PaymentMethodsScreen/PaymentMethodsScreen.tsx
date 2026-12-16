@@ -10,7 +10,7 @@ const PaymentMethodsScreen = () => {
   const {
     t,
     paymentMethodsList,
-    selectedItemId,
+    defaultItemId,
     paymentBottomSheetRef,
     cardOpenFullInfoHandler,
     selectedCardInfo,
@@ -27,7 +27,7 @@ const PaymentMethodsScreen = () => {
         <VerticalScrollView>
           <PaymentMethodsList
             items={paymentMethodsList}
-            selectedItem={selectedItemId}
+            defaultItemId={defaultItemId}
             onPress={cardOpenFullInfoHandler}
             style={styles.list}
           />

@@ -11,7 +11,7 @@ const usePaymentMethodsScreen = () => {
   const paymentBottomSheetRef = useRef<BottomSheetRef | null>(null);
 
   // first card is the default when the screen opens
-  const [selectedItemId, setSelectedItemId] = useState<string>("1");
+  const [defaultItemId, setDefaultItemId] = useState<string>("1");
   const [currentOpenedCardId, setCurrentOpenedCardId] = useState<string | null>(null);
 
   const selectedCardInfo =
@@ -25,7 +25,7 @@ const usePaymentMethodsScreen = () => {
 
   const setCardAsDefaultHandler = () => {
     if (currentOpenedCardId) {
-      setSelectedItemId(currentOpenedCardId);
+      setDefaultItemId(currentOpenedCardId);
       paymentBottomSheetRef.current?.dismiss();
     }
   };
@@ -41,7 +41,7 @@ const usePaymentMethodsScreen = () => {
   return {
     t,
     paymentMethodsList,
-    selectedItemId,
+    defaultItemId,
     paymentBottomSheetRef,
     cardOpenFullInfoHandler,
     selectedCardInfo,
