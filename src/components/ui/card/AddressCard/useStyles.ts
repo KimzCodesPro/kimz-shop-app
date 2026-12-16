@@ -1,6 +1,6 @@
 import { radius } from "@/constants";
 import { useTheme } from "@/hooks";
-import { HS } from "@/utils/scaling";
+import { HS, VS } from "@/utils/scaling";
 import { StyleSheet } from "react-native";
 
 const useStyles = () => {
@@ -9,10 +9,10 @@ const useStyles = () => {
   const styles = StyleSheet.create({
     defaultIndecator: {
       position: "absolute",
-      top: 8,
-      left: 8,
-      width: HS(10),
-      height: HS(10),
+      top: VS(5),
+      left: HS(5),
+      width: HS(17),
+      height: VS(17),
       backgroundColor: colors.primary.base,
       alignItems: "center",
       justifyContent: "center",
@@ -20,7 +20,7 @@ const useStyles = () => {
     },
   });
 
-  return { styles };
+  return { styles, colors };
 };
 
 export default useStyles;

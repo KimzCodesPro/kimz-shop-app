@@ -1,3 +1,4 @@
+import Icon from "@/components/icons/Icon";
 import { useTranslation } from "@/hooks";
 import { View } from "react-native";
 import IconBadge from "../../display/IconBadge/IconBadge";
@@ -17,12 +18,21 @@ const AddressCard = ({
   style,
 }: AddressCardProps) => {
   const { t } = useTranslation();
-  const { styles } = useStyles();
+  const { styles, colors } = useStyles();
   const { color, icon, label } = ADDRESS_TYPE_CONFIG[type];
 
   return (
     <InfoCard onPress={onPress} style={style} isSelected={isSelected}>
-      {isDefault && <View style={styles.defaultIndecator} />}
+      {isDefault && (
+        <View style={styles.defaultIndecator}>
+          <Icon
+            name="check"
+            color={colors.foreground.contrast}
+            size="xs"
+            strokeWidth={2}
+          />
+        </View>
+      )}
 
       <InfoCard.Leading title={city} description={address} />
       <InfoCard.Trailing>
