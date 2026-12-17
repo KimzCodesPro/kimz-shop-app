@@ -6,7 +6,7 @@ import { BottomSheet } from "@/components/ui/overlay";
 import { CHECKOUT_ITEMS, CHECKOUT_PRICES } from "@/mockData/cart";
 import { View } from "react-native";
 import styles from "./CheckoutScreen.styles";
-import { OrderSummaryList, PriceInfo } from "./components";
+import { OrderSummaryList, CheckoutPriceInfo } from "./components";
 import useCheckoutScreen from "./useCheckoutScreen";
 
 const CheckoutScreen = () => {
@@ -74,7 +74,7 @@ const CheckoutScreen = () => {
             <OrderSummaryList items={CHECKOUT_ITEMS} />
           </View>
           {/* price info */}
-          <PriceInfo
+          <CheckoutPriceInfo
             subtotal={CHECKOUT_PRICES.subtotal}
             shipping={CHECKOUT_PRICES.shipping}
             tax={CHECKOUT_PRICES.tax}

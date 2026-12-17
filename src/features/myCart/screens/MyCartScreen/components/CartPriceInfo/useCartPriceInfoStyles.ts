@@ -2,17 +2,19 @@ import { spacing } from "@/constants";
 import { useTheme } from "@/hooks";
 import { StyleSheet } from "react-native";
 
-const useHeaderStyles = () => {
+const useCartPriceInfoStyles = () => {
   const colors = useTheme();
 
   const styles = StyleSheet.create({
-    header: {
-      marginBottom: spacing.space32.height,
-      gap: spacing.space8.height,
+    row: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      marginVertical: spacing.space4.height,
     },
   });
 
   return { styles, colors };
 };
 
-export default useHeaderStyles;
+export default useCartPriceInfoStyles;

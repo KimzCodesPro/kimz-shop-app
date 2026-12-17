@@ -4,7 +4,7 @@ import { Typography } from "@/components/ui/typography";
 import { useTheme, useTranslation } from "@/hooks";
 import { router } from "expo-router";
 import { View } from "react-native";
-import { Header } from "../../components";
+import { AuthHeader } from "../../components";
 import styles from "./CreateAccountScreen.styles";
 
 const CreateAccountScreen = () => {
@@ -14,7 +14,7 @@ const CreateAccountScreen = () => {
   return (
     <ScreenLayout dismissKeyboardOnTap contentContainerStyle={styles.container}>
       <LanguageSwitcher style={styles.languageSwitcher} />
-      <Header
+      <AuthHeader
         title={t("auth_createAccountTitle")}
         subtitle={t("auth_createAccountSubtitle")}
       />

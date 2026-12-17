@@ -2,19 +2,21 @@ import { spacing } from "@/constants";
 import { useTheme } from "@/hooks";
 import { StyleSheet } from "react-native";
 
-const usePriceInfoStyles = () => {
+const useCheckoutPriceInfoStyles = () => {
   const colors = useTheme();
 
   const styles = StyleSheet.create({
+    container: {
+      gap: spacing.space8.height,
+    },
     row: {
       flexDirection: "row",
       justifyContent: "space-between",
       alignItems: "center",
-      marginVertical: spacing.space4.height,
     },
   });
 
   return { styles, colors };
 };
 
-export default usePriceInfoStyles;
+export default useCheckoutPriceInfoStyles;

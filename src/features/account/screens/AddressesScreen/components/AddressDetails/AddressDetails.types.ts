@@ -1,7 +1,7 @@
-import { AddressTypes } from "@/components/ui/card/AddressCard/AddressCard.types";
+import { AddressType } from "@/components/ui/card/AddressCard/AddressCard.types";
 
 export type AddressDetailsProps = {
-  type: AddressTypes;
+  type: AddressType;
   governorate: string;
   streetName: string;
   buildingNum: string;

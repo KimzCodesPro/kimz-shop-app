@@ -4,7 +4,7 @@ import { Divider, ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { BottomSheet } from "@/components/ui/overlay";
 import { FlashList } from "@shopify/flash-list";
-import { CartItem, PriceInfo } from "./components";
+import { CartItem, CartPriceInfo } from "./components";
 import styles from "./MyCartScreen.styles";
 import useMyCartScreen from "./useMyCartScreen";
 
@@ -97,7 +97,11 @@ const MyCartScreen = () => {
         }}
       >
         <BottomSheet.Content>
-          <PriceInfo subtotal={subtotal} shipping={shipping} total={total} />
+          <CartPriceInfo
+            subtotal={subtotal}
+            shipping={shipping}
+            total={total}
+          />
           <Button
             style={styles.checkOutButton}
             title={t("myCart_checkout")}

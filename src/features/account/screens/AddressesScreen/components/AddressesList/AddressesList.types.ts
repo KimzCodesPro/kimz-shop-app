@@ -1,4 +1,4 @@
-import { AddressTypes } from "@/components/ui/card/AddressCard/AddressCard.types";
+import { AddressType } from "@/components/ui/card/AddressCard/AddressCard.types";
 
 export type AddressItemInfo = {
   id: string;
@@ -8,7 +8,7 @@ export type AddressItemInfo = {
   city: string;
   floorNum: string;
   landMark: string;
-  type: AddressTypes;
+  type: AddressType;
 };
 
 export type AddressListProps = {

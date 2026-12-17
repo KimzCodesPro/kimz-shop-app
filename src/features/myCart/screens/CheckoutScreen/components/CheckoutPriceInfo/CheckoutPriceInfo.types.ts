@@ -1,4 +1,4 @@
-export type PriceInfoProps = {
+export type CheckoutPriceInfoProps = {
   subtotal: number;
   shipping: number;
   tax: number;

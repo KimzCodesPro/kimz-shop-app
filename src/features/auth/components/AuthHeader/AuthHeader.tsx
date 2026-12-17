@@ -1,10 +1,10 @@
 import { Typography } from "@/components/ui/typography";
 import { View } from "react-native";
-import { HeaderProps } from "./Header.types";
-import useHeaderStyles from "./useHeaderStyles";
+import { AuthHeaderProps } from "./AuthHeader.types";
+import useAuthHeaderStyles from "./useAuthHeaderStyles";
 
-const Header = ({ title, subtitle }: HeaderProps) => {
-  const { styles, colors } = useHeaderStyles();
+const AuthHeader = ({ title, subtitle }: AuthHeaderProps) => {
+  const { styles, colors } = useAuthHeaderStyles();
 
   return (
     <View style={styles.header}>
@@ -18,4 +18,4 @@ const Header = ({ title, subtitle }: HeaderProps) => {
   );
 };
 
-export default Header;
+export default AuthHeader;

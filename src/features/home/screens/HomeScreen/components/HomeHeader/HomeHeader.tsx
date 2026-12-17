@@ -1,10 +1,10 @@
 import Icon from "@/components/icons";
 import { UserGreeting } from "@/components/ui/display";
 import { Pressable, View } from "react-native";
-import { HeaderProps } from "./Header.types";
-import useHeaderStyles from "./useHeaderStyles";
+import { HomeHeaderProps } from "./HomeHeader.types";
+import useHomeHeaderStyles from "./useHomeHeaderStyles";
 
-const Header = ({
+const HomeHeader = ({
   userName,
   meta,
   imgSrc,
@@ -13,8 +13,8 @@ const Header = ({
   onFavoritePress,
   onNotificationPress,
   style,
-}: HeaderProps) => {
-  const { styles, colors } = useHeaderStyles();
+}: HomeHeaderProps) => {
+  const { styles, colors } = useHomeHeaderStyles();
   return (
     <View style={[styles.container, style]}>
       <Pressable onPress={onUserPress}>
@@ -40,4 +40,4 @@ const Header = ({
   );
 };
 
-export default Header;
+export default HomeHeader;

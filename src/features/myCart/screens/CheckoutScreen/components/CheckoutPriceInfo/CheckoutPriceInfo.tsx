@@ -2,12 +2,17 @@ import { Divider } from "@/components/ui/layout";
 import { Typography } from "@/components/ui/typography";
 import { useTranslation } from "@/hooks";
 import { View } from "react-native";
-import { PriceInfoProps } from "./PriceInfo.types";
-import usePriceInfoStyles from "./usePriceInfoStyles";
+import { CheckoutPriceInfoProps } from "./CheckoutPriceInfo.types";
+import useCheckoutPriceInfoStyles from "./useCheckoutPriceInfoStyles";
 
-const PriceInfo = ({ subtotal, shipping, tax, total }: PriceInfoProps) => {
+const CheckoutPriceInfo = ({
+  subtotal,
+  shipping,
+  tax,
+  total,
+}: CheckoutPriceInfoProps) => {
   const { t } = useTranslation();
-  const { styles, colors } = usePriceInfoStyles();
+  const { styles, colors } = useCheckoutPriceInfoStyles();
 
   return (
     <View style={styles.container}>
@@ -53,4 +58,4 @@ const PriceInfo = ({ subtotal, shipping, tax, total }: PriceInfoProps) => {
   );
 };
 
-export default PriceInfo;
+export default CheckoutPriceInfo;

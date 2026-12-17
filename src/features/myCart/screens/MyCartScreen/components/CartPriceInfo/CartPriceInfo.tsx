@@ -2,12 +2,12 @@ import { Divider } from "@/components/ui/layout";
 import { Typography } from "@/components/ui/typography";
 import { useTranslation } from "@/hooks";
 import { View } from "react-native";
-import { PriceInfoProps } from "./PriceInfo.types";
-import usePriceInfoStyles from "./usePriceInfoStyles";
+import { CartPriceInfoProps } from "./CartPriceInfo.types";
+import useCartPriceInfoStyles from "./useCartPriceInfoStyles";
 
-const PriceInfo = ({ subtotal, shipping, total }: PriceInfoProps) => {
+const CartPriceInfo = ({ subtotal, shipping, total }: CartPriceInfoProps) => {
   const { t } = useTranslation();
-  const { styles, colors } = usePriceInfoStyles();
+  const { styles, colors } = useCartPriceInfoStyles();
 
   return (
     <>
@@ -43,4 +43,4 @@ const PriceInfo = ({ subtotal, shipping, total }: PriceInfoProps) => {
   );
 };
 
-export default PriceInfo;
+export default CartPriceInfo;
