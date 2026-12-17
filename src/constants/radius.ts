@@ -1,4 +1,4 @@
-import { HS } from "@/utils";
+import { HS } from "@/utils/scaling";
 
 const radius = {
   xs: HS(4),

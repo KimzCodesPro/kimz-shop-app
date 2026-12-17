@@ -3,24 +3,23 @@ import Button from "../../inputs/Button/Button";
 import Typography from "../../typography/Typography/Typography";
 import StatusHalo from "../StatusHalo/StatusHalo";
 
-import { EMPTY_STATE_ICON } from "./constants";
-import { EmptyStateProps } from "./types";
-import useStyles from "./useStyles";
+import { EMPTY_STATE_ICON } from "./EmptyState.constants";
+import { EmptyStateProps } from "./EmptyState.types";
+import useEmptyStateStyles from "./useEmptyStateStyles";
 
 const EmptyState = ({
   type,
   title,
   description,
   variant = "secondary",
-  action,
+  actionBtn,
   style,
 }: EmptyStateProps) => {
-  const { styles, colors } = useStyles();
-  const iconBasedOnType = EMPTY_STATE_ICON[type]
+  const { styles, colors } = useEmptyStateStyles();
 
   return (
     <View style={[styles.container, style]}>
-      <StatusHalo variant={variant} icon={iconBasedOnType} />
+      <StatusHalo variant={variant} icon={EMPTY_STATE_ICON[type]} />
       <View style={styles.textContainer}>
         <Typography
           variant="largeBold"
@@ -37,14 +36,12 @@ const EmptyState = ({
         >
           {description}
         </Typography>
-
       </View>
-      {action?.onPress && action.title && (
+      {actionBtn?.onPress && actionBtn.title && (
         <Button
           variant="primary"
-          title={action.title}
-          onPress={action.onPress}
-          style={styles.action}
+          title={actionBtn.title}
+          onPress={actionBtn.onPress}
         />
       )}
     </View>

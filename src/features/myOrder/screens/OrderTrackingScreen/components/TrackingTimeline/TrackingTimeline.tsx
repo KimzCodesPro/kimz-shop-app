@@ -3,16 +3,16 @@ import { Typography } from "@/components/ui/typography";
 import useTranslation from "@/hooks/useTranslation";
 import { View } from "react-native";
 import CurrentPill from "../CurrentPill/CurrentPill";
-import { TRACKING_STAGE_LABEL } from "./constants";
-import { TrackingTimelineProps } from "./types";
-import useStyles from "./useStyles";
+import { TRACKING_STAGE_LABEL } from "./TrackingTimeline.constants";
+import { TrackingTimelineProps } from "./TrackingTimeline.types";
+import useTrackingTimelineStyles from "./useTrackingTimelineStyles";
 
 const TrackingTimeline = ({
   steps,
   activeStage,
   style,
 }: TrackingTimelineProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useTrackingTimelineStyles();
   const { t } = useTranslation();
   const currentStageIndex = steps.findIndex(
     (step) => step.stage === activeStage,

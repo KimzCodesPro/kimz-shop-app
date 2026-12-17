@@ -3,10 +3,10 @@ import { Button } from "@/components/ui/inputs";
 import { ScreenLayout, SectionTitle } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { BottomSheet } from "@/components/ui/overlay";
+import { CHECKOUT_ITEMS, CHECKOUT_PRICES } from "@/mockData/cart";
 import { View } from "react-native";
-import styles from "./checkoutScreenStyles";
-import { OrderSummaryList, PriceInfo } from "./components";
-import { CHECKOUT_ITEMS, CHECKOUT_PRICES } from "./data";
+import styles from "./CheckoutScreen.styles";
+import { OrderSummaryList, CheckoutPriceInfo } from "./components";
 import useCheckoutScreen from "./useCheckoutScreen";
 
 const CheckoutScreen = () => {
@@ -39,8 +39,10 @@ const CheckoutScreen = () => {
           <View style={styles.section}>
             <SectionTitle
               title={t("common_shippingAddress")}
-              actionText={t("checkout_change")}
-              onActionPress={openAddressSheetHandler}
+              actionBtn={{
+                text: t("checkout_change"),
+                onPress: openAddressSheetHandler,
+              }}
             />
             <AddressCard
               city={selectedAddress.city}
@@ -53,8 +55,10 @@ const CheckoutScreen = () => {
           <View style={styles.section}>
             <SectionTitle
               title={t("checkout_paymentMethod")}
-              actionText={t("checkout_change")}
-              onActionPress={openPaymentSheetHandler}
+              actionBtn={{
+                text: t("checkout_change"),
+                onPress: openPaymentSheetHandler,
+              }}
             />
             <PaymentCard
               cardNumber={selectedPayment.cardNumber}
@@ -70,7 +74,7 @@ const CheckoutScreen = () => {
             <OrderSummaryList items={CHECKOUT_ITEMS} />
           </View>
           {/* price info */}
-          <PriceInfo
+          <CheckoutPriceInfo
             subtotal={CHECKOUT_PRICES.subtotal}
             shipping={CHECKOUT_PRICES.shipping}
             tax={CHECKOUT_PRICES.tax}

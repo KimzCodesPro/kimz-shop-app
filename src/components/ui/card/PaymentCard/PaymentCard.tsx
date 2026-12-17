@@ -1,8 +1,8 @@
 import { useTranslation } from "@/hooks";
 import IconBadge from "../../display/IconBadge/IconBadge";
-import StatusBill from "../../feedback/StatusBill/StatusBill";
+import StatusPill from "../../feedback/StatusPill/StatusPill";
 import InfoCard from "../InfoCard/InfoCard";
-import { PaymentCardProps } from "./types";
+import { PaymentCardProps } from "./PaymentCard.types";
 
 const PaymentCard = ({
   cardNumber,
@@ -21,16 +21,12 @@ const PaymentCard = ({
     <InfoCard onPress={onPress} style={style} isSelected={isSelected}>
       <InfoCard.Leading
         title={formattedCardNumber}
-        description={`${cardType} · ${t("paymentMethods_paymentExpires", { date: expiryDate })}`}
+        description={`${cardType} · ${t("common_paymentExpires", { date: expiryDate })}`}
       />
       <InfoCard.Trailing>
         <IconBadge icon="credit-card" variant={variant} />
         {isDefault && (
-          <StatusBill
-            icon="check"
-            label={t("paymentMethods_paymentDefault")}
-            color={variant}
-          />
+          <StatusPill icon="check" label={t("common_default")} color="info" />
         )}
       </InfoCard.Trailing>
     </InfoCard>

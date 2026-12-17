@@ -1,55 +1,63 @@
 import { BottomSheetRef } from "@/components/ui/overlay";
 import { useTranslation } from "@/hooks";
+import paymentMethodsList from "@/mockData/paymentMethods";
 import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
-import paymentMethodsList from "./data";
 
 const usePaymentMethodsScreen = () => {
-  const { t } = useTranslation();
+  const { t, direction } = useTranslation();
   const router = useRouter();
 
   const paymentBottomSheetRef = useRef<BottomSheetRef | null>(null);
 
-  // first card is the default when the screen opens
-  const [selectedItemId, setSelectedItemId] = useState<string>("1");
-  const [currentOpenedCard, setCurrentOpenedCard] = useState<string | null>(
-    null,
+  // first payment method is the default when the screen opens
+  const [defaultPaymentMethodId, setDefaultPaymentMethodId] =
+    useState<string>("1");
+  const [selectedPaymentMethodId, setSelectedPaymentMethodId] = useState<
+    string | null
+  >(null);
+
+  const selectedPaymentMethodInfo = paymentMethodsList.find(
+    (item) => item.id === selectedPaymentMethodId,
   );
 
-  const selectedCardInfo =
-    paymentMethodsList.find((item) => item.id === currentOpenedCard) ??
-    paymentMethodsList[0];
-
-  const cardOpenFullInfoHandler = (id: string) => {
-    setCurrentOpenedCard(id);
+  const paymentMethodOpenFullInfoHandler = (id: string) => {
+    setSelectedPaymentMethodId(id);
     paymentBottomSheetRef.current?.present();
   };
 
-  const setCardAsDefaultHandler = () => {
-    if (currentOpenedCard) {
-      setSelectedItemId(currentOpenedCard);
+  const paymentMethodSheetDismissHandler = () => {
+    setSelectedPaymentMethodId(null);
+  };
+
+  const setPaymentMethodAsDefaultHandler = () => {
+    if (selectedPaymentMethodId) {
+      setDefaultPaymentMethodId(selectedPaymentMethodId);
       paymentBottomSheetRef.current?.dismiss();
     }
   };
 
-  const deleteCardHandler = () => {
+  const deletePaymentMethodHandler = () => {
     paymentBottomSheetRef.current?.dismiss();
   };
 
-  const addNewCardHandler = () => {
+  const addNewPaymentMethodHandler = () => {
     router.push("/account/addNewPaymentMethod");
   };
 
   return {
     t,
+    direction,
     paymentMethodsList,
-    selectedItemId,
+    defaultPaymentMethodId,
+    selectedPaymentMethodId,
     paymentBottomSheetRef,
-    cardOpenFullInfoHandler,
-    selectedCardInfo,
-    setCardAsDefaultHandler,
-    deleteCardHandler,
-    addNewCardHandler,
+    paymentMethodOpenFullInfoHandler,
+    paymentMethodSheetDismissHandler,
+    selectedPaymentMethodInfo,
+    setPaymentMethodAsDefaultHandler,
+    deletePaymentMethodHandler,
+    addNewPaymentMethodHandler,
   };
 };
 

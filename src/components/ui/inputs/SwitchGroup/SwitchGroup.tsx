@@ -2,11 +2,11 @@ import { Pressable, View } from "react-native";
 
 import { Typography } from "../../typography";
 import Switch from "../Switch/Switch";
-import { SwitchGroupProps } from "./types";
-import useStyles from "./useStyles";
+import { SwitchGroupProps } from "./SwitchGroup.types";
+import useSwitchGroupStyles from "./useSwitchGroupStyles";
 
 const SwitchGroup = ({ options, onValueChange }: SwitchGroupProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useSwitchGroupStyles();
 
   return (
     <View style={styles.container}>

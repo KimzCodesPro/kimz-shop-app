@@ -1,4 +1,4 @@
-import { HS, VS } from "../utils/";
+import { HS, VS } from "@/utils/scaling";
 
 const spacing = {
   space4: {

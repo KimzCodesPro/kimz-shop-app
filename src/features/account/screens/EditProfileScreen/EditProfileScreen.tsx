@@ -1,11 +1,11 @@
-import { avatarSample } from "@/assets/images";
+import { userSample } from "@/assets/images";
 import { Avatar } from "@/components/ui/display";
 import { Button, TextInput } from "@/components/ui/inputs";
 import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
 import { View } from "react-native";
-import styles from "./editProfileScreenStyles";
+import styles from "./EditProfileScreen.styles";
 
 const EditProfileScreen = () => {
   const { t } = useTranslation();
@@ -18,7 +18,7 @@ const EditProfileScreen = () => {
       <Avatar
         size="lg"
         enableUploader
-        imgSrc={avatarSample}
+        imgSrc={userSample}
         style={styles.avatar}
       />
       <View style={styles.form}>
@@ -49,7 +49,7 @@ const EditProfileScreen = () => {
       </View>
       <Button
         title={t("common_save")}
-        onPress={() => { }}
+        onPress={() => {}}
         style={styles.submitButton}
       />
     </ScreenLayout>

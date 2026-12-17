@@ -1,6 +1,7 @@
 import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
+import { ORDER, ORDER_ITEMS, ORDER_SUMMARY } from "@/mockData/orders";
 import {
   ItemList,
   OrderInfo,
@@ -9,7 +10,6 @@ import {
   SectionHead,
   ShippingAddress,
 } from "./components";
-import { ORDER, ORDER_ITEMS, ORDER_SUMMARY } from "./data";
 
 const OrderDetailsScreen = () => {
   const { t } = useTranslation();

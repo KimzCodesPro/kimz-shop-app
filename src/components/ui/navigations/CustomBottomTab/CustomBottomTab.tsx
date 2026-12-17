@@ -1,5 +1,5 @@
 import { View, ViewProps } from "react-native";
-import useStyles from "./useStyles";
+import useCustomBottomTabStyles from "./useCustomBottomTabStyles";
 
 /**
  * Bar that holds the tab buttons. Rendered through `<TabList asChild />`,
@@ -9,7 +9,7 @@ import useStyles from "./useStyles";
  * exact height the design asks for.
  */
 const CustomBottomTab = ({ style, ...rest }: ViewProps) => {
-  const { styles } = useStyles();
+  const { styles } = useCustomBottomTabStyles();
 
   return (
     <View style={styles.safeArea}>

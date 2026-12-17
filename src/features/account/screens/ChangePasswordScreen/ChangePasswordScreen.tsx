@@ -3,7 +3,7 @@ import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
 import { View } from "react-native";
-import styles from "./changePasswordScreenStyles";
+import styles from "./ChangePasswordScreen.styles";
 
 const ChangePasswordScreen = () => {
   const { t } = useTranslation();
@@ -11,9 +11,7 @@ const ChangePasswordScreen = () => {
   return (
     <ScreenLayout
       dismissKeyboardOnTap
-      renderTopBar={() => (
-        <TopBar title={t("common_changePassword")} goBack />
-      )}
+      renderTopBar={() => <TopBar title={t("common_changePassword")} goBack />}
     >
       <View style={styles.form}>
         <TextInput

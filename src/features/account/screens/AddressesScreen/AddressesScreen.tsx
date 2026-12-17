@@ -9,14 +9,17 @@ import useAddressesScreen from "./useAddressesScreen";
 const AddressesScreen = () => {
   const {
     t,
+    direction,
     router,
     addressesList,
-    selectedItemId,
+    defaultAddressId,
     addressBottomSheetRef,
     AddressOpenFullInfoHandler,
+    addressSheetDismissHandler,
     selectedAddressInfo,
     deleteAddressHandler,
     editAddressHandler,
+    selectedAddressId,
     setAddressAsDefaultHandler,
   } = useAddressesScreen();
 
@@ -28,7 +31,8 @@ const AddressesScreen = () => {
         <VerticalScrollView>
           <AddressesList
             items={addressesList}
-            selectedItem={selectedItemId}
+            defaultAddressId={defaultAddressId}
+            selectedAddressId={selectedAddressId}
             onPress={AddressOpenFullInfoHandler}
           />
         </VerticalScrollView>
@@ -41,22 +45,27 @@ const AddressesScreen = () => {
       {/* details of the address the user tapped */}
       <BottomSheet
         ref={addressBottomSheetRef}
-        bottomSheetProps={{ snapPoints: ["59%"] }}
+        bottomSheetProps={{
+          snapPoints: [direction === "rtl" ? "65%" : "59%"],
+          onDismiss: addressSheetDismissHandler,
+        }}
         title={t("account_addressDetailTitle")}
       >
         <BottomSheet.Content>
-          <AddressDetails
-            type={selectedAddressInfo.type}
-            governorate={selectedAddressInfo.governorate}
-            streetName={selectedAddressInfo.streetName}
-            buildingNum={selectedAddressInfo.buildingNum}
-            city={selectedAddressInfo.city}
-            floorNum={selectedAddressInfo.floorNum}
-            landMark={selectedAddressInfo.landMark}
-            editHandler={editAddressHandler}
-            deleteHandler={deleteAddressHandler}
-            setAsDefaultHandler={setAddressAsDefaultHandler}
-          />
+          {selectedAddressInfo && (
+            <AddressDetails
+              type={selectedAddressInfo.type}
+              governorate={selectedAddressInfo.governorate}
+              streetName={selectedAddressInfo.streetName}
+              buildingNum={selectedAddressInfo.buildingNum}
+              city={selectedAddressInfo.city}
+              floorNum={selectedAddressInfo.floorNum}
+              landMark={selectedAddressInfo.landMark}
+              editHandler={editAddressHandler}
+              deleteHandler={deleteAddressHandler}
+              setAsDefaultHandler={setAddressAsDefaultHandler}
+            />
+          )}
         </BottomSheet.Content>
       </BottomSheet>
     </>

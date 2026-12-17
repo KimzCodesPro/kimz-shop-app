@@ -1,5 +1,5 @@
 import { ProductLineItemCard } from "@/components/ui/card";
-import { OrderSummaryListProps } from "./types";
+import { OrderSummaryListProps } from "./OrderSummaryList.types";
 
 const OrderSummaryList = ({ items }: OrderSummaryListProps) => {
   return items.map((item) => <ProductLineItemCard key={item.id} item={item} />);

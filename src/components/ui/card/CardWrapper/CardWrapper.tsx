@@ -1,9 +1,9 @@
 import { View } from "react-native";
-import { CardWrapperProps } from "./types";
-import useStyles from "./useStyles";
+import { CardWrapperProps } from "./CardWrapper.types";
+import useCardWrapperStyles from "./useCardWrapperStyles";
 
 const CardWrapper = ({ children, style }: CardWrapperProps) => {
-  const { styles } = useStyles();
+  const { styles } = useCardWrapperStyles();
 
   return <View style={[styles.container, style]}>{children}</View>;
 };

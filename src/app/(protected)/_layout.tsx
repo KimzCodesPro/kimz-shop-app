@@ -11,6 +11,7 @@ const ProtectedLayout = () => {
       <Stack.Screen name="favorites" />
       <Stack.Screen name="search" />
       <Stack.Screen name="store" />
+      <Stack.Screen name="products" />
       <Stack.Screen name="product" />
     </Stack>
   );

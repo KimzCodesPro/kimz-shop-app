@@ -2,13 +2,13 @@ import { brandPlaceholder } from "@/assets/images";
 import { Typography } from "@/components/ui/typography";
 import { Image } from "expo-image";
 import { Pressable } from "react-native";
-import { BrandProps } from "./types";
-import useStyles from "./useStyles";
-const Brand = ({ name, logo, onPress }: BrandProps) => {
-  const { styles, colors } = useStyles();
+import { BrandProps } from "./Brand.types";
+import useBrandStyles from "./useBrandStyles";
+const Brand = ({ name, logo, onPress, style }: BrandProps) => {
+  const { styles, colors } = useBrandStyles();
 
   return (
-    <Pressable style={styles.container} onPress={onPress}>
+    <Pressable style={[styles.container, style]} onPress={onPress}>
       <Image
         source={logo}
         style={styles.logo}
@@ -21,6 +21,7 @@ const Brand = ({ name, logo, onPress }: BrandProps) => {
       <Typography
         variant="xsmallRegular"
         textTransform="capitalize"
+        textAlign="center"
         color={colors.foreground.primary}
       >
         {name}

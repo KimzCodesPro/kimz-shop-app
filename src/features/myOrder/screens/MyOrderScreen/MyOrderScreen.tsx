@@ -1,14 +1,15 @@
+import { Tabs } from "@/components/ui/display";
 import { EmptyState } from "@/components/ui/feedback";
 import { ScreenLayout } from "@/components/ui/layout";
-import { Tabs, TopBar } from "@/components/ui/navigations";
+import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
-import { OrderList } from "./components";
 import {
   HAS_HISTORY_ORDERS,
   HAS_MY_ORDERS,
   HISTORY_ORDERS_LIST,
   MY_ORDERS_LIST,
-} from "./data";
+} from "@/mockData/orders";
+import { OrderList } from "./components";
 
 const MyOrderScreen = () => {
   const { t } = useTranslation();

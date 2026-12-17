@@ -1,12 +1,14 @@
 import { useTheme, useTranslation } from "@/hooks";
-import { Href, useLocalSearchParams, useRouter } from "expo-router";
-import { useState } from "react";
 import {
   PRODUCT_COLORS,
   PRODUCT_IMAGES,
+  PRODUCT_ORIGINAL_PRICE,
   PRODUCT_PRICE,
   PRODUCT_STORE,
-} from "./data";
+} from "@/mockData/products";
+import { calculateDiscountPercentage } from "@/utils";
+import { Href, useLocalSearchParams, useRouter } from "expo-router";
+import { useState } from "react";
 
 const useProductScreen = () => {
   const colors = useTheme();
@@ -25,6 +27,14 @@ const useProductScreen = () => {
   const [quantity, setQuantity] = useState(1);
   const [isFollowingStore, setIsFollowingStore] = useState(false);
   const totalPrice = PRODUCT_PRICE * quantity;
+  // pre-discount total, shown crossed out; undefined when there is no discount
+  const originalTotalPrice = PRODUCT_ORIGINAL_PRICE
+    ? PRODUCT_ORIGINAL_PRICE * quantity
+    : undefined;
+  // e.g. "-20%", or "" when there is no discount
+  const discountPercentage = PRODUCT_ORIGINAL_PRICE
+    ? calculateDiscountPercentage(PRODUCT_ORIGINAL_PRICE, PRODUCT_PRICE)
+    : "";
 
   const addToCartHandler = () => {
     // TODO: add { productId, selectedColor, quantity } to the cart
@@ -41,7 +51,8 @@ const useProductScreen = () => {
   const openCartHandler = () => {
     router.push({
       pathname: "/myCart",
-      params: { productId },
+      // the cart sends `from` back, so this screen's back button keeps working
+      params: { productId, from },
     });
   };
 
@@ -59,6 +70,8 @@ const useProductScreen = () => {
     quantityChangeHandler: setQuantity,
     unitPrice: PRODUCT_PRICE,
     totalPrice,
+    originalTotalPrice,
+    discountPercentage,
     addToCartHandler,
     isFollowingStore,
     toggleFollowStoreHandler,

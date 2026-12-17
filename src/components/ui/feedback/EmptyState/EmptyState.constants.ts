@@ -1,0 +1,10 @@
+export const EMPTY_STATE_ICON = {
+  cart: "shopping-cart",
+  favorite: "heart",
+  ordersActive: "truck",
+  ordersHistory: "history",
+  notifications: "bell",
+  storesFollow: "shopping-bag",
+  products: "shopping-bag",
+  search: "search",
+} as const;

@@ -1,32 +1,33 @@
 import { Gutter, SectionTitle } from "@/components/ui/layout";
-import { View } from "react-native";
-import SectionScroll from "./SectionScroll/SectionScroll";
-import styles from "./sectionStyles";
-import { SectionProps } from "./types";
+import { Fragment } from "react";
+import { ScrollView, View } from "react-native";
+import { SectionProps } from "./Section.types";
+import useSectionStyles from "./useSectionStyles";
 
 const Section = <T,>({
   title,
-  actionText,
-  onActionPress,
-  data,
+  actionBtn,
+  items,
   renderItem,
   itemHorizontalSpace,
 }: SectionProps<T>) => {
+  const styles = useSectionStyles(itemHorizontalSpace);
+
   return (
     <View style={styles.container}>
       <Gutter>
-        <SectionTitle
-          title={title}
-          actionText={actionText}
-          onActionPress={onActionPress}
-        />
+        <SectionTitle title={title} actionBtn={actionBtn} />
       </Gutter>
       <Gutter paddingSides="start">
-        <SectionScroll
-          data={data}
-          renderItem={renderItem}
-          itemHorizontalSpace={itemHorizontalSpace}
-        />
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.content}
+        >
+          {items.map((item, index) => (
+            <Fragment key={index}>{renderItem(item, index)}</Fragment>
+          ))}
+        </ScrollView>
       </Gutter>
     </View>
   );

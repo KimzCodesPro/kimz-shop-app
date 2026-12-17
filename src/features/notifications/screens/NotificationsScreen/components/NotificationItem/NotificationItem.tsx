@@ -1,10 +1,10 @@
 import Icon from "@/components/icons";
 import { Typography } from "@/components/ui/typography";
 import { View } from "react-native";
-import { NOTIFICATION_ICON } from "./constants";
-import useStyles from "./useStyles";
+import { NOTIFICATION_ICON } from "./NotificationItem.constants";
+import useNotificationItemStyles from "./useNotificationItemStyles";
 
-import type { NotificationItemProps } from "./types";
+import type { NotificationItemProps } from "./NotificationItem.types";
 
 const NotificationItem = ({
   type,
@@ -12,12 +12,13 @@ const NotificationItem = ({
   description,
   timeAgo,
 }: NotificationItemProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useNotificationItemStyles();
 
   return (
     <View style={styles.container}>
       <View style={styles.iconWrapper}>
         <Icon
+          size="lg"
           name={NOTIFICATION_ICON[type]}
           color={colors.foreground.secondary}
         />

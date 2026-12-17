@@ -1,14 +1,17 @@
 import { EmptyState } from "@/components/ui/feedback";
-import { ScreenLayout } from "@/components/ui/layout";
+import { Divider, ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
+import {
+  HAS_NOTIFICATIONS,
+  NOTIFICATIONS_LIST,
+} from "@/mockData/notifications";
 import { FlashList } from "@shopify/flash-list";
 import { NotificationItem } from "./components";
-import { HAS_NOTIFICATIONS, NOTIFICATIONS_LIST } from "./data";
 
 const NotificationsScreen = () => {
   const { t } = useTranslation();
-  
+
   return (
     <ScreenLayout
       renderTopBar={() => <TopBar title={t("notification_title")} goBack />}
@@ -24,6 +27,8 @@ const NotificationsScreen = () => {
         <FlashList
           data={NOTIFICATIONS_LIST}
           showsVerticalScrollIndicator={false}
+          // the item's own vertical padding already spaces it from the line
+          ItemSeparatorComponent={() => <Divider />}
           renderItem={({ item }) => (
             <NotificationItem
               type={item.type}

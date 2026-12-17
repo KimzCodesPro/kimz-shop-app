@@ -1,12 +1,13 @@
 import { CardWrapper } from "@/components/ui/card";
 import { Typography } from "@/components/ui/typography";
 import { useTranslation } from "@/hooks";
+import { formatPrice } from "@/utils";
 import { View } from "react-native";
-import { OrderSummaryProps } from "./types";
-import useStyles from "./useStyles";
+import { OrderSummaryProps } from "./OrderSummary.types";
+import useOrderSummaryStyles from "./useOrderSummaryStyles";
 
 const OrderSummary = ({ summary, style }: OrderSummaryProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useOrderSummaryStyles();
   const { t } = useTranslation();
 
   return (
@@ -16,7 +17,7 @@ const OrderSummary = ({ summary, style }: OrderSummaryProps) => {
           {t("common_subtotal")}
         </Typography>
         <Typography variant="smallBold" color={colors.foreground.primary}>
-          $ {summary.subtotal.toFixed(2)}
+          {formatPrice(summary.subtotal)}
         </Typography>
       </View>
       <View style={styles.info}>
@@ -24,7 +25,7 @@ const OrderSummary = ({ summary, style }: OrderSummaryProps) => {
           {t("common_shipping")}
         </Typography>
         <Typography variant="smallBold" color={colors.foreground.primary}>
-          $ {summary.shipping.toFixed(2)}
+          {formatPrice(summary.shipping)}
         </Typography>
       </View>
       <View style={styles.sum}>
@@ -32,7 +33,7 @@ const OrderSummary = ({ summary, style }: OrderSummaryProps) => {
           {t("common_total")}
         </Typography>
         <Typography variant="largeBold" color={colors.primary.base}>
-          $ {summary.total.toFixed(2)}
+          {formatPrice(summary.total)}
         </Typography>
       </View>
     </CardWrapper>

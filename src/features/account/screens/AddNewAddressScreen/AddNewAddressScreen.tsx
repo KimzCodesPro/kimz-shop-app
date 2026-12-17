@@ -2,8 +2,8 @@ import { Button, Dropdown, TextInput } from "@/components/ui/inputs";
 import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { View } from "react-native";
-import styles from "./addNewAddressScreenStyles";
-import { GOVERNORATE_OPTIONS } from "./constants";
+import styles from "./AddNewAddressScreen.styles";
+import { GOVERNORATE_OPTIONS } from "./AddNewAddressScreen.constants";
 import useAddNewAddressScreen from "./useAddNewAddressScreen";
 
 const AddNewAddressScreen = () => {
@@ -12,7 +12,9 @@ const AddNewAddressScreen = () => {
   return (
     <ScreenLayout
       scrollable
-      renderTopBar={() => <TopBar title={t("account_addAddressTitle")} goBack />}
+      renderTopBar={() => (
+        <TopBar title={t("account_addAddressTitle")} goBack />
+      )}
     >
       <View style={styles.form}>
         <Dropdown

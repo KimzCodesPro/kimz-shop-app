@@ -8,8 +8,8 @@ import { ScreenLayout } from "@/components/ui/layout";
 import { BottomSheet } from "@/components/ui/overlay";
 import { Typography } from "@/components/ui/typography";
 import { View } from "react-native";
-import { Header } from "../../components";
-import styles from "./loginScreenStyles";
+import { AuthHeader } from "../../components";
+import styles from "./LoginScreen.styles";
 import useLoginScreen from "./useLoginScreen";
 
 const LoginScreen = () => {
@@ -30,7 +30,10 @@ const LoginScreen = () => {
       >
         <LanguageSwitcher style={styles.languageSwitcher} />
 
-        <Header title={t("auth_loginTitle")} subtitle={t("auth_loginSub")} />
+        <AuthHeader
+          title={t("auth_loginTitle")}
+          subtitle={t("auth_loginSub")}
+        />
 
         <View style={styles.formContainer}>
           <TextInput

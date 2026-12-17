@@ -1,6 +1,6 @@
 import { HS, VS } from "@/utils";
 import Svg, { Path } from "react-native-svg";
-import { IconBase } from "../types";
+import { IconBase } from "../Icon.types";
 
 function AlertTriangle({
   size = 24,

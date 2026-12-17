@@ -2,8 +2,8 @@ import { ProductCard } from "@/components/ui/card";
 import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { FlashList } from "@shopify/flash-list";
-import styles from "./storeProductsScreenStyles";
 import useStoreProductsScreen from "./useStoreProductsScreen";
+import styles from "./StoreProductsScreen.styles";
 
 const StoreProductsScreen = () => {
   const { t, products, openProductHandler } = useStoreProductsScreen();
@@ -17,6 +17,7 @@ const StoreProductsScreen = () => {
     >
       <FlashList
         data={products}
+        keyExtractor={(item) => item.id.toString()}
         numColumns={2}
         showsVerticalScrollIndicator={false}
         renderItem={({ item, index }) => (

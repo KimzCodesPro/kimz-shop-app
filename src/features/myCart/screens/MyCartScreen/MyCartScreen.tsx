@@ -3,15 +3,16 @@ import { Button } from "@/components/ui/inputs";
 import { Divider, ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { BottomSheet } from "@/components/ui/overlay";
-import { FlatList } from "react-native";
-import { CartItem, PriceInfo } from "./components";
-import styles from "./myCartScreenStyles";
+import { FlashList } from "@shopify/flash-list";
+import { CartItem, CartPriceInfo } from "./components";
+import styles from "./MyCartScreen.styles";
 import useMyCartScreen from "./useMyCartScreen";
 
 const MyCartScreen = () => {
   const {
     t,
     productId,
+    from,
     hasCartItems,
     cartItems,
     checkoutBottomSheetRef,
@@ -39,7 +40,7 @@ const MyCartScreen = () => {
               goBack
               forceBack={{
                 pathname: "/product",
-                params: { itemId: productId },
+                params: { itemId: productId, from },
               }}
             />
           ) : (
@@ -53,18 +54,18 @@ const MyCartScreen = () => {
             variant="info"
             title={t("myCart_emptyTitle")}
             description={t("myCart_emptyDesc")}
-            action={{
+            actionBtn={{
               title: t("common_startShopping"),
               onPress: startShoppingHandler,
             }}
           />
         ) : (
           <>
-            <FlatList
+            <FlashList
               data={cartItems}
               keyExtractor={(item) => item.id}
               showsVerticalScrollIndicator={false}
-              ItemSeparatorComponent={<Divider space="lg" />}
+              ItemSeparatorComponent={() => <Divider space="lg" />}
               renderItem={({ item }) => (
                 <CartItem
                   itemId={item.id}
@@ -96,7 +97,11 @@ const MyCartScreen = () => {
         }}
       >
         <BottomSheet.Content>
-          <PriceInfo subtotal={subtotal} shipping={shipping} total={total} />
+          <CartPriceInfo
+            subtotal={subtotal}
+            shipping={shipping}
+            total={total}
+          />
           <Button
             style={styles.checkOutButton}
             title={t("myCart_checkout")}

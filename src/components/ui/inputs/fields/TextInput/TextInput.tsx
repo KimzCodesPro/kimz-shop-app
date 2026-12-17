@@ -6,23 +6,22 @@ import {
 import { useState } from "react";
 import { Pressable, TextInput as RNTextInput } from "react-native";
 import FieldWrapper from "../shared/FieldWrapper";
-import { fieldCurrentStatus } from "../shared/helpers";
-import { StatusType } from "../shared/types";
+import { fieldCurrentStatus } from "../shared/shared.helpers";
+import { FieldStatus } from "../shared/shared.types";
 import useSharedStyles from "../shared/useSharedStyles";
-import { TextInputProps } from "./types";
+import { TextInputProps } from "./TextInput.types";
 
 const TextInput = ({
   label,
-  placeholder,
   icon,
   type,
   value,
   errorMessage,
-  onChangeText,
-  maxLength,
-  keyboardType,
   clearInput,
   style,
+  onFocus,
+  onBlur,
+  ...rest
 }: TextInputProps) => {
   const [isFocused, setIsFocused] = useState(false);
   const [passwordVisible, setPasswordVisible] = useState(false);
@@ -35,7 +34,7 @@ const TextInput = ({
   const isInsideBottomSheet = !!useBottomSheetInternal(true);
   const Input = isInsideBottomSheet ? BottomSheetTextInput : RNTextInput;
 
-  const currentStatus: StatusType = fieldCurrentStatus(
+  const currentStatus: FieldStatus = fieldCurrentStatus(
     errorMessage,
     isFocused,
     value,
@@ -54,15 +53,18 @@ const TextInput = ({
       style={style}
     >
       <Input
+        {...rest}
         style={styles.textInput}
         value={value}
-        onChangeText={onChangeText}
-        maxLength={maxLength}
-        keyboardType={keyboardType}
-        placeholder={placeholder}
         placeholderTextColor={colors.foreground.tertiary}
-        onFocus={() => setIsFocused(true)}
-        onBlur={() => setIsFocused(false)}
+        onFocus={(event) => {
+          setIsFocused(true);
+          onFocus?.(event);
+        }}
+        onBlur={(event) => {
+          setIsFocused(false);
+          onBlur?.(event);
+        }}
         secureTextEntry={type === "password" && !passwordVisible}
       />
       {type === "password" && value && (
@@ -77,11 +79,7 @@ const TextInput = ({
 
       {type !== "password" && clearInput && value && (
         <Pressable onPress={clearInput}>
-          <Icon
-            name="close"
-            size="md"
-            color={colors.foreground.tertiary}
-          />
+          <Icon name="close" size="md" color={colors.foreground.tertiary} />
         </Pressable>
       )}
     </FieldWrapper>

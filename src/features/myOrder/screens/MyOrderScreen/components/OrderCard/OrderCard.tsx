@@ -1,13 +1,14 @@
-import { StatusBill } from "@/components/ui/feedback";
+import { StatusPill } from "@/components/ui/feedback";
 import { Button } from "@/components/ui/inputs";
 import { Typography } from "@/components/ui/typography";
 import { useTranslation } from "@/hooks";
 import { CardWrapper } from "@/components/ui/card";
 import { ORDER_STATUS_CONFIG } from "@/features/myOrder/constants";
+import { formatPrice } from "@/utils";
 import { Image } from "expo-image";
 import { View } from "react-native";
-import { OrderCardProps } from "./types";
-import useStyles from "./useStyles";
+import { OrderCardProps } from "./OrderCard.types";
+import useOrderCardStyles from "./useOrderCardStyles";
 
 const OrderCard = ({
   orderNumber,
@@ -19,7 +20,7 @@ const OrderCard = ({
   style,
 }: OrderCardProps) => {
   const { t } = useTranslation();
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useOrderCardStyles();
 
   const extraProductsCount = products.length - 1;
 
@@ -42,7 +43,7 @@ const OrderCard = ({
             {orderNumber}
           </Typography>
         </View>
-        <StatusBill
+        <StatusPill
           variant="outlined"
           label={t(ORDER_STATUS_CONFIG[status].label)}
           color={ORDER_STATUS_CONFIG[status].color}
@@ -89,7 +90,7 @@ const OrderCard = ({
           {t("common_total")}
         </Typography>
         <Typography variant="mediumBold" color={colors.primary.base}>
-          ${total}
+          {formatPrice(total)}
         </Typography>
       </View>
 

@@ -6,9 +6,9 @@ import { showToast } from "@/store/toast/toastSlice";
 import { Image } from "expo-image";
 import { Pressable, View } from "react-native";
 import { Typography } from "../../typography";
-import { calculateDiscountPercentage } from "./helpers";
-import { ProductCardProps } from "./types";
-import useStyles from "./useStyles";
+import { calculateDiscountPercentage, formatPrice } from "@/utils";
+import { ProductCardProps } from "./ProductCard.types";
+import useProductCardStyles from "./useProductCardStyles";
 
 const ProductCard = ({
   productName,
@@ -18,9 +18,10 @@ const ProductCard = ({
   imgSrc,
   isFavorite = true,
   onPress,
+  imageHeight = "small",
   style,
 }: ProductCardProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useProductCardStyles(imageHeight);
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
 
@@ -88,7 +89,7 @@ const ProductCard = ({
             variant="smallBold"
             color={colors.foreground.primary}
           >
-            ${discountPrice ? discountPrice : price}
+            {formatPrice(discountPrice ? discountPrice : price)}
           </Typography>
           {discountPrice && (
             <Typography
@@ -97,7 +98,7 @@ const ProductCard = ({
               variant="xsmallRegular"
               color={colors.foreground.tertiary}
             >
-              ${price}
+              {formatPrice(price)}
             </Typography>
           )}
         </View>

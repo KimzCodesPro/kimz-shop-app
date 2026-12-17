@@ -1,19 +1,25 @@
 import { Typography } from "@/components/ui/typography";
 import {
   BottomSheetBackdrop,
-  BottomSheetFlatList,
   BottomSheetModal,
   BottomSheetScrollView,
 } from "@gorhom/bottom-sheet";
-import { ComponentProps, useEffect, useMemo, useRef } from "react";
-import { BackHandler, View } from "react-native";
-import { AppBottomSheetProps } from "./types";
-import useStyles from "./useStyles";
+import { FlashList, FlashListProps } from "@shopify/flash-list";
+import {
+  ComponentProps,
+  ComponentType,
+  useEffect,
+  useMemo,
+  useRef,
+} from "react";
+import { BackHandler, ScrollViewProps, View } from "react-native";
+import { AppBottomSheetProps } from "./AppBottomSheet.types";
+import useAppBottomSheetStyles from "./useAppBottomSheetStyles";
 
 const AppBottomSheet = (props: AppBottomSheetProps) => {
   const { title, description, children, bottomSheetProps, ref } = props;
 
-  const { styles } = useStyles();
+  const { styles } = useAppBottomSheetStyles();
 
   const snapPoints = useMemo(() => ["25%", "50%"], []);
 
@@ -84,7 +90,7 @@ const Scroll = ({
   children,
   ...rest
 }: ComponentProps<typeof BottomSheetScrollView>) => {
-  const { styles } = useStyles();
+  const { styles } = useAppBottomSheetStyles();
   return (
     <BottomSheetScrollView
       style={[styles.content, style]}
@@ -96,14 +102,18 @@ const Scroll = ({
   );
 };
 
-const List = ({
+const List = <T,>({
   style,
   contentContainerStyle,
   ...rest
-}: ComponentProps<typeof BottomSheetFlatList>) => {
-  const { styles } = useStyles();
+}: FlashListProps<T>) => {
+  const { styles } = useAppBottomSheetStyles();
   return (
-    <BottomSheetFlatList
+    // BottomSheetScrollView as the scroller keeps scrolling in sync with the sheet's gestures
+    <FlashList
+      renderScrollComponent={
+        BottomSheetScrollView as ComponentType<ScrollViewProps>
+      }
       style={[styles.content, style]}
       contentContainerStyle={[styles.contentContainer, contentContainerStyle]}
       {...rest}
@@ -112,7 +122,7 @@ const List = ({
 };
 
 const Content = ({ style, children, ...rest }: ComponentProps<typeof View>) => {
-  const { styles } = useStyles();
+  const { styles } = useAppBottomSheetStyles();
   return (
     <View style={[styles.content, styles.contentContainer, style]} {...rest}>
       {children}

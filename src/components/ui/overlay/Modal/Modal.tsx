@@ -1,8 +1,8 @@
 import Icon from "@/components/icons";
 import { Typography } from "@/components/ui/typography";
 import { Pressable, Modal as RNModal, View } from "react-native";
-import { ModalProps } from "./types";
-import useStyles from "./useStyles";
+import { ModalProps } from "./Modal.types";
+import useModalStyles from "./useModalStyles";
 
 const Modal = ({
   title,
@@ -11,7 +11,7 @@ const Modal = ({
   visible = false,
   children,
 }: ModalProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useModalStyles();
   if (!visible) return null;
   return (
     <RNModal visible={visible} animationType="fade" transparent={true}>
@@ -19,11 +19,7 @@ const Modal = ({
         <View style={styles.content}>
           {closeModal && (
             <Pressable style={styles.contentCloseBTN} onPress={closeModal}>
-              <Icon
-                name="close"
-                size="md"
-                color={colors.foreground.primary}
-              />
+              <Icon name="close" size="md" color={colors.foreground.primary} />
             </Pressable>
           )}
           <View style={styles.contentHeader}>

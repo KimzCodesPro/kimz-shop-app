@@ -3,11 +3,11 @@ import { Typography } from "@/components/ui/typography";
 import { CardWrapper } from "@/components/ui/card";
 import { Image } from "expo-image";
 import { View } from "react-native";
-import type { ItemCardProps } from "./types";
-import useStyles from "./useStyles";
+import type { ItemCardProps } from "./ItemCard.types";
+import useItemCardStyles from "./useItemCardStyles";
 
 const ItemCard = ({ style }: ItemCardProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useItemCardStyles();
 
   return (
     <CardWrapper style={[styles.container, style]}>

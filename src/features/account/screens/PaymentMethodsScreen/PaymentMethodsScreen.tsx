@@ -2,55 +2,68 @@ import { Button } from "@/components/ui/inputs";
 import { ScreenLayout, VerticalScrollView } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { BottomSheet } from "@/components/ui/overlay";
-import { PaymentDetails, PaymentMethodsList } from "./components";
+import { PaymentMethodDetails, PaymentMethodsList } from "./components";
+import styles from "./PaymentMethodsScreen.styles";
 import usePaymentMethodsScreen from "./usePaymentMethodsScreen";
 
 const PaymentMethodsScreen = () => {
   const {
     t,
+    direction,
     paymentMethodsList,
-    selectedItemId,
+    defaultPaymentMethodId,
+    selectedPaymentMethodId,
     paymentBottomSheetRef,
-    cardOpenFullInfoHandler,
-    selectedCardInfo,
-    setCardAsDefaultHandler,
-    deleteCardHandler,
-    addNewCardHandler,
+    paymentMethodOpenFullInfoHandler,
+    paymentMethodSheetDismissHandler,
+    selectedPaymentMethodInfo,
+    setPaymentMethodAsDefaultHandler,
+    deletePaymentMethodHandler,
+    addNewPaymentMethodHandler,
   } = usePaymentMethodsScreen();
 
   return (
     <>
       <ScreenLayout
-        renderTopBar={() => <TopBar title={t("common_paymentMethods")} goBack />}
+        renderTopBar={() => (
+          <TopBar title={t("common_paymentMethods")} goBack />
+        )}
       >
         <VerticalScrollView>
           <PaymentMethodsList
             items={paymentMethodsList}
-            selectedItem={selectedItemId}
-            onPress={cardOpenFullInfoHandler}
+            defaultPaymentMethodId={defaultPaymentMethodId}
+            selectedPaymentMethodId={selectedPaymentMethodId}
+            onPress={paymentMethodOpenFullInfoHandler}
+            style={styles.list}
           />
         </VerticalScrollView>
 
         <Button
           title={t("common_addNewCard")}
-          onPress={addNewCardHandler}
+          onPress={addNewPaymentMethodHandler}
         />
       </ScreenLayout>
       {/* details of the card the user tapped */}
       <BottomSheet
         ref={paymentBottomSheetRef}
-        bottomSheetProps={{ snapPoints: ["42%"] }}
-        title={t("paymentMethods_paymentDetailTitle")}
+        bottomSheetProps={{
+          snapPoints: [direction === "rtl" ? "45%" : "42%"],
+          onDismiss: paymentMethodSheetDismissHandler,
+        }}
+        title={t("account_paymentDetailTitle")}
       >
         <BottomSheet.Content>
-          <PaymentDetails
-            cardType={selectedCardInfo.cardType}
-            cardNumber={selectedCardInfo.cardNumber}
-            expiryDate={selectedCardInfo.expiryDate}
-            cardHolderName={selectedCardInfo.cardHolderName}
-            setAsDefaultHandler={setCardAsDefaultHandler}
-            deleteHandler={deleteCardHandler}
-          />
+          {selectedPaymentMethodInfo && (
+            <PaymentMethodDetails
+              cardType={selectedPaymentMethodInfo.cardType}
+              cardNumber={selectedPaymentMethodInfo.cardNumber}
+              expiryDate={selectedPaymentMethodInfo.expiryDate}
+              cardHolderName={selectedPaymentMethodInfo.cardHolderName}
+              setAsDefaultHandler={setPaymentMethodAsDefaultHandler}
+              deleteHandler={deletePaymentMethodHandler}
+            />
+          )}
         </BottomSheet.Content>
       </BottomSheet>
     </>

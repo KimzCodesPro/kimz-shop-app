@@ -1,7 +1,7 @@
 import Icon from "@/components/icons";
 import { Pressable } from "react-native";
-import { IconButtonProps } from "./types";
-import useStyles from "./useStyles";
+import { IconButtonProps } from "./IconButton.types";
+import useIconButtonStyles from "./useIconButtonStyles";
 
 const IconButton = ({
   icon,
@@ -10,7 +10,7 @@ const IconButton = ({
   disabled = false,
   style,
 }: IconButtonProps) => {
-  const { styles, iconColor } = useStyles(variant, disabled);
+  const { styles, iconColor } = useIconButtonStyles(variant, disabled);
 
   return (
     <Pressable

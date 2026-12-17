@@ -1,8 +1,8 @@
 import { useWindowDimensions } from "react-native";
 import BaseRenderHtml from "@native-html/render";
 
-import { SYSTEM_FONTS } from "./constants";
-import { RenderHtmlProps } from "./types";
+import { SYSTEM_FONTS } from "./RenderHtml.constants";
+import { RenderHtmlProps } from "./RenderHtml.types";
 
 const RenderHtml = ({ source, tagsStyles }: RenderHtmlProps) => {
   const { width } = useWindowDimensions();

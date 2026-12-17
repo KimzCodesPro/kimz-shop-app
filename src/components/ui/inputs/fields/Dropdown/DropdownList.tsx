@@ -2,7 +2,7 @@ import Icon from "@/components/icons";
 import { useTheme } from "@/hooks";
 import { Pressable } from "react-native";
 import { Typography } from "../../../typography";
-import { DropdownListProps } from "./types";
+import { DropdownListProps } from "./Dropdown.types";
 
 const DropdownList = ({
   options,
@@ -32,12 +32,7 @@ const DropdownList = ({
             >
               {option.label}
             </Typography>
-            {isSelected && (
-              <Icon
-                name="check"
-                color={colors.primary.base}
-              />
-            )}
+            {isSelected && <Icon name="check" color={colors.primary.base} />}
           </Pressable>
         );
       })}

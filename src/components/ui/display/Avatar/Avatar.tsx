@@ -2,8 +2,8 @@ import { avatarPlaceholder } from "@/assets/images";
 import Icon from "@/components/icons";
 import { Image } from "expo-image";
 import { View } from "react-native";
-import { AvatarProps } from "./types";
-import useStyles from "./useStyles";
+import { AvatarProps } from "./Avatar.types";
+import useAvatarStyles from "./useAvatarStyles";
 
 const Avatar = ({
   size = "md",
@@ -11,7 +11,7 @@ const Avatar = ({
   imgSrc,
   style,
 }: AvatarProps) => {
-  const { styles, colors } = useStyles(size);
+  const { styles, colors } = useAvatarStyles(size);
   return (
     <View style={[styles.container, style]}>
       <Image
@@ -25,11 +25,7 @@ const Avatar = ({
       {enableUploader && size === "lg" && (
         <View style={styles.uploaderRing}>
           <View style={styles.uploader}>
-            <Icon
-              name="camera"
-              size="md"
-              color={colors.foreground.contrast}
-            />
+            <Icon name="camera" size="md" color={colors.foreground.contrast} />
           </View>
         </View>
       )}

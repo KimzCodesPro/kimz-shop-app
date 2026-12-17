@@ -7,12 +7,12 @@ import { Pressable } from "react-native";
 import { BottomSheet, BottomSheetRef } from "../../overlay";
 import Button from "../Button/Button";
 import RadioGroup from "../RadioGroup/RadioGroup";
-import { LANGUAGE_SWITCHER_LABEL } from "./constants";
-import { LanguageSwitcherProps } from "./types";
-import useStyles from "./useStyles";
+import { LANGUAGE_SWITCHER_LABEL } from "./LanguageSwitcher.constants";
+import { LanguageSwitcherProps } from "./LanguageSwitcher.types";
+import useLanguageSwitcherStyles from "./useLanguageSwitcherStyles";
 
 const LanguageSwitcher = ({ style }: LanguageSwitcherProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useLanguageSwitcherStyles();
   const { t } = useTranslation();
   const { language, setLanguage: setLanguagePreference } = useUserPreferences();
   const [pendingLanguage, setPendingLanguage] = useState(language);
@@ -38,11 +38,7 @@ const LanguageSwitcher = ({ style }: LanguageSwitcherProps) => {
         style={[styles.switcherContainer, style]}
         onPress={() => languageBottomSheetRef.current?.present()}
       >
-        <Icon
-          size="sm"
-          name="world"
-          color={colors.foreground.secondary}
-        />
+        <Icon size="sm" name="world" color={colors.foreground.secondary} />
         <Typography variant="smallBold" color={colors.foreground.secondary}>
           {t(LANGUAGE_SWITCHER_LABEL[language])}
         </Typography>

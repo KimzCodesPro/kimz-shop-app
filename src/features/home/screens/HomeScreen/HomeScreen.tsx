@@ -1,18 +1,15 @@
-import { avatarSample } from "@/assets/images";
+import { userSample } from "@/assets/images";
 import { TextInput } from "@/components/ui/inputs";
 import { Gutter, ScreenLayout } from "@/components/ui/layout";
-import { Tabs } from "@/components/ui/navigations";
-import {
-  BRANDS_LIST,
-  CATEGORIES_LIST,
-  PRODUCTS_LIST,
-  PRODUCTS_SLIDES,
-} from "@/features/home/data";
+import { Tabs } from "@/components/ui/display";
 import { useTranslation } from "@/hooks";
+import { BRANDS_LIST } from "@/mockData/brands";
+import { CATEGORIES_LIST } from "@/mockData/categories";
+import { PRODUCTS_LIST, PRODUCTS_SLIDES } from "@/mockData/products";
 import { useRouter } from "expo-router";
 import { Pressable } from "react-native";
-import { CategoryTab, Header, HomeTab } from "./components";
-import styles from "./homeScreenStyles";
+import { CategoryTab, HomeHeader, HomeTab } from "./components";
+import styles from "./HomeScreen.styles";
 
 const HomeScreen = () => {
   const { t } = useTranslation();
@@ -26,11 +23,11 @@ const HomeScreen = () => {
       contentContainerStyle={styles.container}
     >
       <Gutter>
-        <Header
+        <HomeHeader
           userName={t("home_greeting", { name: "Jonathan" })}
           meta={t("home_greetingSub")}
-          imgSrc={avatarSample}
-          unReadNotifications={true}
+          imgSrc={userSample}
+          notificationsBeenRead={true}
           onUserPress={() => router.navigate("/account")}
           onFavoritePress={() => router.push("/favorites")}
           onNotificationPress={() => router.push("/notifications")}
@@ -47,11 +44,12 @@ const HomeScreen = () => {
         </Pressable>
       </Gutter>
       <Tabs
+        withGutter
         defaultTab="home"
         items={[
           {
             tabPrefix: "home",
-            tabTitle: t("common_bottomTabHome"),
+            tabTitle: t("home_tabHome"),
             tabContent: (
               <HomeTab
                 slides={PRODUCTS_SLIDES}
@@ -62,7 +60,7 @@ const HomeScreen = () => {
           },
           {
             tabPrefix: "category",
-            tabTitle: t("common_bottomTabCategory"),
+            tabTitle: t("home_tabCategory"),
             tabContent: <CategoryTab categories={CATEGORIES_LIST} />,
           },
         ]}

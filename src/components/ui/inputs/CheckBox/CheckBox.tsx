@@ -1,12 +1,12 @@
 import Icon from "@/components/icons";
 import { View } from "react-native";
-import { CheckBoxProps } from "./types";
-import useStyles from "./useStyles";
+import { CheckBoxProps } from "./CheckBox.types";
+import useCheckBoxStyles from "./useCheckBoxStyles";
 
 // Presentational only — like Radio and Switch, the row that holds the box owns
 // the press target and the a11y role.
 const CheckBox = ({ isChecked, disabled, style }: CheckBoxProps) => {
-  const { styles, colors } = useStyles(isChecked, disabled);
+  const { styles, colors } = useCheckBoxStyles(isChecked, disabled);
 
   return (
     <View style={[styles.container, style]}>

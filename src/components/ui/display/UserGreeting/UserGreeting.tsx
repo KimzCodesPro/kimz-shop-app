@@ -1,8 +1,8 @@
 import { View } from "react-native";
 import Typography from "../../typography/Typography/Typography";
 import Avatar from "../Avatar/Avatar";
-import { UserGreetingProps } from "./types";
-import useStyles from "./useStyles";
+import { UserGreetingProps } from "./UserGreeting.types";
+import useUserGreetingStyles from "./useUserGreetingStyles";
 
 const UserGreeting = ({
   size,
@@ -11,7 +11,7 @@ const UserGreeting = ({
   meta,
   style,
 }: UserGreetingProps) => {
-  const { styles, typography } = useStyles(size);
+  const { styles, typography } = useUserGreetingStyles(size);
 
   const avatarSize = size === "lg" ? "md" : "sm";
 

@@ -1,8 +1,9 @@
 import Icon from "@/components/icons";
 import { Typography } from "@/components/ui/typography";
 import { ActivityIndicator, Pressable } from "react-native";
-import { ButtonProps } from "./types";
-import useStyles from "./useStyles";
+import { BUTTON_TYPOGRAPHY_VARIANT } from "./Button.constants";
+import { ButtonProps } from "./Button.types";
+import useButtonStyles from "./useButtonStyles";
 
 const Button = ({
   title,
@@ -18,9 +19,11 @@ const Button = ({
 
   const isDisabled = disabled || isLoading;
 
-  const { styles, typographyColor } = useStyles(size, variant, isDisabled);
-
-  const typographySizeVariant = size === "sm" ? "smallBold" : "normalBold";
+  const { styles, typographyColor } = useButtonStyles(
+    size,
+    variant,
+    isDisabled,
+  );
 
   return (
     <Pressable
@@ -31,11 +34,12 @@ const Button = ({
       {isLoading ? (
         <ActivityIndicator size="small" color={typographyColor} />
       ) : (
-        icon && (
-          <Icon name={icon} size="md" color={typographyColor} />
-        )
+        icon && <Icon name={icon} size="md" color={typographyColor} />
       )}
-      <Typography variant={typographySizeVariant} color={typographyColor}>
+      <Typography
+        variant={BUTTON_TYPOGRAPHY_VARIANT[size]}
+        color={typographyColor}
+      >
         {(isLoading && loadingText) || title}
       </Typography>
     </Pressable>

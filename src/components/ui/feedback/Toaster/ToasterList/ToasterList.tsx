@@ -2,10 +2,10 @@ import { View } from "react-native";
 
 import { useAppSelector } from "@/store/hooks";
 import Toaster from "../Toaster";
-import useStyles from "./useStyles";
+import useToasterListStyles from "./useToasterListStyles";
 
 const ToasterList = () => {
-  const { styles } = useStyles();
+  const { styles } = useToasterListStyles();
   const toasts = useAppSelector((state) => state.toast.toasts);
 
   return (

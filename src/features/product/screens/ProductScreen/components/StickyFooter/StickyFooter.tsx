@@ -2,20 +2,22 @@ import { Button, QuantityStepper } from "@/components/ui/inputs";
 import { Divider } from "@/components/ui/layout";
 import { Typography } from "@/components/ui/typography";
 import { useTranslation } from "@/hooks";
+import { formatPrice } from "@/utils";
 import { View } from "react-native";
-import { StickyFooterProps } from "./types";
-import useStyles from "./useStyles";
+import { StickyFooterProps } from "./StickyFooter.types";
+import useStickyFooterStyles from "./useStickyFooterStyles";
 
 const StickyFooter = ({
   quantity,
   onQuantityChange,
   unitPrice,
   totalPrice,
+  originalTotalPrice,
   onAddToCart,
   style,
 }: StickyFooterProps) => {
   const { t } = useTranslation();
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useStickyFooterStyles();
 
   return (
     <View style={[styles.container, style]}>
@@ -39,11 +41,23 @@ const StickyFooter = ({
               variant="smallRegular"
               color={colors.foreground.tertiary}
             >
-              {`${t("itemDetails_total")} ($${unitPrice.toFixed(2)} × ${quantity})`}
+              {`${t("itemDetails_total")} (${formatPrice(unitPrice)} × ${quantity})`}
             </Typography>
-            <Typography variant="largeBold" color={colors.foreground.primary}>
-              {`$ ${totalPrice.toFixed(2)}`}
-            </Typography>
+            {/* "$149.00" + crossed-out "$186.25" when discounted */}
+            <View style={styles.totalPriceRow}>
+              <Typography variant="largeBold" color={colors.foreground.primary}>
+                {formatPrice(totalPrice)}
+              </Typography>
+              {!!originalTotalPrice && (
+                <Typography
+                  variant="smallRegular"
+                  textDecorationLine="line-through"
+                  color={colors.foreground.tertiary}
+                >
+                  {formatPrice(originalTotalPrice)}
+                </Typography>
+              )}
+            </View>
           </View>
           <Button
             title={t("itemDetails_addToCartButton")}

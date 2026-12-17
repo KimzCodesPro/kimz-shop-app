@@ -6,7 +6,7 @@ import { BottomSheet } from "@/components/ui/overlay";
 import { Typography } from "@/components/ui/typography";
 import { View } from "react-native";
 import useVerificationScreen from "./useVerificationScreen";
-import styles from "./verificationScreenStyles";
+import styles from "./VerificationScreen.styles";
 
 const VerificationScreen = () => {
   const {

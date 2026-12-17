@@ -2,7 +2,7 @@ import { Accordion } from "@/components/ui/list";
 import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
-import { FAQS } from "./data";
+import { FAQS } from "@/mockData/faqs";
 
 const HelpAndSupportScreen = () => {
   const { t } = useTranslation();

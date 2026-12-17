@@ -2,8 +2,8 @@ import { FlashList } from "@shopify/flash-list";
 import { useRouter } from "expo-router";
 import { View } from "react-native";
 import OrderCard from "../OrderCard/OrderCard";
-import styles from "./orderListStyles";
-import { OrderListProps } from "./types";
+import styles from "./OrderList.styles";
+import { OrderListProps } from "./OrderList.types";
 
 const OrderList = ({ orders }: OrderListProps) => {
   const router = useRouter();

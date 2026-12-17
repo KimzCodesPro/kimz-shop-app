@@ -1,15 +1,10 @@
 import { Typography } from "@/components/ui/typography";
 import { View } from "react-native";
-import { SectionTitleProps } from "./types";
-import useStyles from "./useStyles";
+import { SectionTitleProps } from "./SectionTitle.types";
+import useSectionTitleStyles from "./useSectionTitleStyles";
 
-const SectionTitle = ({
-  title,
-  actionText,
-  onActionPress,
-  style,
-}: SectionTitleProps) => {
-  const { styles, colors } = useStyles();
+const SectionTitle = ({ title, actionBtn, style }: SectionTitleProps) => {
+  const { styles, colors } = useSectionTitleStyles();
 
   return (
     <View style={[style, styles.container]}>
@@ -17,13 +12,13 @@ const SectionTitle = ({
         {title}
       </Typography>
       {/* optional action, e.g. "See all" */}
-      {actionText && (
+      {actionBtn && (
         <Typography
           variant="smallBold"
           color={colors.primary.base}
-          onPress={onActionPress}
+          onPress={actionBtn.onPress}
         >
-          {actionText}
+          {actionBtn.text}
         </Typography>
       )}
     </View>

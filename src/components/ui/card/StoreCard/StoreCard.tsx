@@ -5,8 +5,8 @@ import { Pressable, View } from "react-native";
 import Button from "../../inputs/Button/Button";
 import Typography from "../../typography/Typography/Typography";
 import CardWrapper from "../CardWrapper/CardWrapper";
-import { StoreCardProps } from "./types";
-import useStyles from "./useStyles";
+import { StoreCardProps } from "./StoreCard.types";
+import useStoreCardStyles from "./useStoreCardStyles";
 
 const StoreCard = ({
   name,
@@ -18,7 +18,7 @@ const StoreCard = ({
   style,
 }: StoreCardProps) => {
   const { t } = useTranslation();
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useStoreCardStyles();
 
   return (
     // style goes on the Pressable so outside spacing (margins) still applies

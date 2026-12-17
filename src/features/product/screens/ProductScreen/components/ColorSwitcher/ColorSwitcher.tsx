@@ -2,8 +2,8 @@ import Icon from "@/components/icons";
 import { Typography } from "@/components/ui/typography";
 import { useTranslation } from "@/hooks";
 import { Pressable, View } from "react-native";
-import { ColorSwitcherProps } from "./types";
-import useStyles from "./useStyles";
+import { ColorSwitcherProps } from "./ColorSwitcher.types";
+import useColorSwitcherStyles from "./useColorSwitcherStyles";
 
 const ColorSwitcher = ({
   selectedColor,
@@ -12,7 +12,7 @@ const ColorSwitcher = ({
   style,
 }: ColorSwitcherProps) => {
   const { t } = useTranslation();
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useColorSwitcherStyles();
 
   return (
     <View style={[styles.container, style]}>

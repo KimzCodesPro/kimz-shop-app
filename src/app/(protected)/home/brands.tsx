@@ -1,4 +1,4 @@
-import { BrandsScreen } from "@/features/home";
+import { BrandsScreen } from "@/features/brands";
 
 const Brands = () => {
   return <BrandsScreen />;

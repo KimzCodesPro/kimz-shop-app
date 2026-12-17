@@ -2,7 +2,7 @@ import Icon from "@/components/icons";
 import { View } from "react-native";
 import FieldErrorMessage from "./FieldErrorMessage";
 import FieldLabel from "./FieldLabel";
-import { FieldWrapperProps } from "./types";
+import { FieldWrapperProps } from "./shared.types";
 import useSharedStyles from "./useSharedStyles";
 
 const FieldWrapper = ({
