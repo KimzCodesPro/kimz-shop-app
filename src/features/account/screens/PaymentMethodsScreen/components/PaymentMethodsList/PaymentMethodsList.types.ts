@@ -1,5 +1,5 @@
 import { StyleProp, ViewStyle } from "react-native";
-import { CARD_TYPE_CONFIG } from "./constants";
+import { CARD_TYPE_CONFIG } from "./PaymentMethodsList.constants";
 
 export type CardType = keyof typeof CARD_TYPE_CONFIG;
 

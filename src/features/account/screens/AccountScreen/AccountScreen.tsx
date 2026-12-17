@@ -5,7 +5,7 @@ import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { BottomSheet, Modal } from "@/components/ui/overlay";
 import { View } from "react-native";
-import styles from "./accountScreenStyles";
+import styles from "./AccountScreen.styles";
 import { NavigationList, ThemeSelector } from "./components";
 import useAccountScreen from "./useAccountScreen";
 

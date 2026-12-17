@@ -1,10 +1,10 @@
 import { Typography } from "@/components/ui/typography";
 import { View } from "react-native";
-import { DiscountBadgeProps } from "./types";
-import useStyles from "./useStyles";
+import { DiscountBadgeProps } from "./DiscountBadge.types";
+import useDiscountBadgeStyles from "./useDiscountBadgeStyles";
 
 const DiscountBadge = ({ discountPercentage, style }: DiscountBadgeProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useDiscountBadgeStyles();
 
   // no discount -> no badge
   if (!discountPercentage) return null;

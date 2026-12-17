@@ -3,7 +3,7 @@ import { ScreenLayout, VerticalScrollView } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { BottomSheet } from "@/components/ui/overlay";
 import { PaymentMethodDetails, PaymentMethodsList } from "./components";
-import styles from "./paymentMethodsScreenStyles";
+import styles from "./PaymentMethodsScreen.styles";
 import usePaymentMethodsScreen from "./usePaymentMethodsScreen";
 
 const PaymentMethodsScreen = () => {

@@ -3,7 +3,7 @@ import { useTheme } from "@/hooks";
 import { VS } from "@/utils";
 import { StyleSheet } from "react-native";
 
-const useStyles = () => {
+const useCategoryCardStyles = () => {
   const colors = useTheme();
 
   const styles = StyleSheet.create({
@@ -29,4 +29,4 @@ const useStyles = () => {
   return { styles, colors };
 };
 
-export default useStyles;
+export default useCategoryCardStyles;

@@ -1,6 +1,6 @@
 import { AddressCard } from "@/components/ui/card";
-import styles from "../../addressesScreenStyles";
-import { AddressListProps } from "./types";
+import styles from "../../AddressesScreen.styles";
+import { AddressListProps } from "./AddressesList.types";
 
 const AddressesList = ({
   items,

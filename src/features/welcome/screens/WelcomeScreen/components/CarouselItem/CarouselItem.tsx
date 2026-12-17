@@ -1,11 +1,11 @@
 import { Typography } from "@/components/ui/typography";
 import { Image } from "expo-image";
 import { View } from "react-native";
-import { CarouselItemProps } from "./types";
-import useStyles from "./useStyles";
+import { CarouselItemProps } from "./CarouselItem.types";
+import useCarouselItemStyles from "./useCarouselItemStyles";
 
 const CarouselItem = ({ img, title, description }: CarouselItemProps) => {
-  const { styles } = useStyles();
+  const { styles } = useCarouselItemStyles();
 
   return (
     <View style={styles.item}>

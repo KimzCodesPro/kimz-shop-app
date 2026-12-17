@@ -6,7 +6,7 @@ import { Language, Theme } from "@/types";
 import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
 import { ThemeSelectorOption } from "./components";
-import { PageNavigationSection } from "./components/NavigationList/types";
+import { PageNavigationSection } from "./components/NavigationList/NavigationList.types";
 
 const useAccountScreen = () => {
   const router = useRouter();

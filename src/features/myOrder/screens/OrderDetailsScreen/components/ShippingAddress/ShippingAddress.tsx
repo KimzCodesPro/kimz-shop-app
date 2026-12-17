@@ -3,8 +3,8 @@ import { ADDRESS_TYPE_CONFIG } from "@/components/ui/card/AddressCard/AddressCar
 import { IconBadge } from "@/components/ui/display";
 import { Typography } from "@/components/ui/typography";
 import { View } from "react-native";
-import { ShippingAddressProps } from "./types";
-import useStyles from "./useStyles";
+import { ShippingAddressProps } from "./ShippingAddress.types";
+import useShippingAddressStyles from "./useShippingAddressStyles";
 
 const ShippingAddress = ({
   style,
@@ -13,7 +13,7 @@ const ShippingAddress = ({
   address,
   phoneNumber,
 }: ShippingAddressProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useShippingAddressStyles();
   const colorSchema = ADDRESS_TYPE_CONFIG[type].color;
 
   return (

@@ -1,10 +1,10 @@
 import { Typography } from "@/components/ui/typography";
 import { View } from "react-native";
-import { HeaderProps } from "./types";
-import useStyles from "./useStyles";
+import { HeaderProps } from "./Header.types";
+import useHeaderStyles from "./useHeaderStyles";
 
 const Header = ({ title, subtitle }: HeaderProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useHeaderStyles();
 
   return (
     <View style={styles.header}>

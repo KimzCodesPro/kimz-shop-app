@@ -3,7 +3,7 @@ import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
 import { ACTIVE_STAGE, TRACKING_STEPS } from "@/mockData/orders";
 import { ETABanner, ItemCard, TrackingTimeline } from "./components";
-import styles from "./orderTrackingScreenStyles";
+import styles from "./OrderTrackingScreen.styles";
 
 const OrderTrackingScreen = () => {
   const { t } = useTranslation();

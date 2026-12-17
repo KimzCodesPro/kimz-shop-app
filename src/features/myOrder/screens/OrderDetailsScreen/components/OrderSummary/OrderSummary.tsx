@@ -2,11 +2,11 @@ import { CardWrapper } from "@/components/ui/card";
 import { Typography } from "@/components/ui/typography";
 import { useTranslation } from "@/hooks";
 import { View } from "react-native";
-import { OrderSummaryProps } from "./types";
-import useStyles from "./useStyles";
+import { OrderSummaryProps } from "./OrderSummary.types";
+import useOrderSummaryStyles from "./useOrderSummaryStyles";
 
 const OrderSummary = ({ summary, style }: OrderSummaryProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useOrderSummaryStyles();
   const { t } = useTranslation();
 
   return (

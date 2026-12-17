@@ -5,7 +5,7 @@ import { useTheme, useTranslation } from "@/hooks";
 import { router } from "expo-router";
 import { View } from "react-native";
 import { Header } from "../../components";
-import styles from "./createAccountScreenStyles";
+import styles from "./CreateAccountScreen.styles";
 
 const CreateAccountScreen = () => {
   const { t } = useTranslation();

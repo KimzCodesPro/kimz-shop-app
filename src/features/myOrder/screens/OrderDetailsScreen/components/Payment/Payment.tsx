@@ -2,11 +2,11 @@ import Icon from "@/components/icons";
 import { CardWrapper } from "@/components/ui/card";
 import { Typography } from "@/components/ui/typography";
 import { View } from "react-native";
-import { PaymentProps } from "./types";
-import useStyles from "./useStyles";
+import { PaymentProps } from "./Payment.types";
+import usePaymentStyles from "./usePaymentStyles";
 
 const Payment = ({ style, type, cardNumber }: PaymentProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = usePaymentStyles();
 
   return (
     <CardWrapper style={[styles.container, style]}>

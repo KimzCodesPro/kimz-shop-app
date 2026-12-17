@@ -1,9 +1,9 @@
 import { ThemePalette } from "@/types";
-import { StatusType } from "./shared.types";
+import { FieldStatus } from "./shared.types";
 
 // Built inside a function because the values come from the resolved theme,
 // so they can only be read once useTheme has run.
-export const getFieldColors = (colors: ThemePalette, status: StatusType) => {
+export const getFieldColors = (colors: ThemePalette, status: FieldStatus) => {
   const palette = {
     borderColor: {
       default: colors.border.default,
@@ -29,7 +29,7 @@ export const fieldCurrentStatus = (
   errorMessage: string | undefined,
   isFocused: boolean,
   value: string,
-): StatusType => {
+): FieldStatus => {
   return errorMessage
     ? "error"
     : isFocused

@@ -2,9 +2,9 @@ import radius from "@/constants/radius";
 import { useTheme } from "@/hooks";
 import { HS, VS } from "@/utils/scaling";
 import { StyleSheet } from "react-native";
-import { getFavoriteButtonColors } from "./helpers";
+import { getFavoriteButtonColors } from "./FavoriteButton.helpers";
 
-const useStyles = (isFavorite: boolean) => {
+const useFavoriteButtonStyles = (isFavorite: boolean) => {
   const colors = useTheme();
   const buttonColors = getFavoriteButtonColors(colors, isFavorite);
 
@@ -22,4 +22,4 @@ const useStyles = (isFavorite: boolean) => {
   return { styles, buttonColors };
 };
 
-export default useStyles;
+export default useFavoriteButtonStyles;

@@ -4,7 +4,7 @@ import { useTheme } from "@/hooks";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
 
-const useStyles = () => {
+const useHeaderStyles = () => {
   const colors = useTheme();
   const styles = StyleSheet.create({
     container: {
@@ -17,7 +17,7 @@ const useStyles = () => {
       flexDirection: "row",
       gap: spacing.space12.width,
     },
-    notifcationIndicator: {
+    notificationIndicator: {
       width: HS(6),
       height: VS(6),
       borderRadius: radius.full,
@@ -31,4 +31,4 @@ const useStyles = () => {
   return { styles, colors };
 };
 
-export default useStyles;
+export default useHeaderStyles;

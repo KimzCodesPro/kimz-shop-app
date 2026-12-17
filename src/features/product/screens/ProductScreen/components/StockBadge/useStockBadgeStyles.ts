@@ -2,10 +2,10 @@ import { radius, spacing } from "@/constants";
 import { useTheme } from "@/hooks";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
-import { getStockBadgeColors } from "./helpers";
-import { StockStatus } from "./types";
+import { getStockBadgeColors } from "./StockBadge.helpers";
+import { StockStatus } from "./StockBadge.types";
 
-const useStyles = (stockStatus: StockStatus) => {
+const useStockBadgeStyles = (stockStatus: StockStatus) => {
   const colors = useTheme();
   const badgeColors = getStockBadgeColors(colors, stockStatus);
 
@@ -30,4 +30,4 @@ const useStyles = (stockStatus: StockStatus) => {
   return { styles, badgeColors };
 };
 
-export default useStyles;
+export default useStockBadgeStyles;

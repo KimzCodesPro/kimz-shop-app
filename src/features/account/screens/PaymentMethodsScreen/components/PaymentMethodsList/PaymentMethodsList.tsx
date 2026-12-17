@@ -1,8 +1,8 @@
 import { PaymentCard } from "@/components/ui/card";
 import { useTranslation } from "@/hooks";
 import { View } from "react-native";
-import { CARD_TYPE_CONFIG } from "./constants";
-import { PaymentMethodsListProps } from "./types";
+import { CARD_TYPE_CONFIG } from "./PaymentMethodsList.constants";
+import { PaymentMethodsListProps } from "./PaymentMethodsList.types";
 
 const PaymentMethodsList = ({
   items,

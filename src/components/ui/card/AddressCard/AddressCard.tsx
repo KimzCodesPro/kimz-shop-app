@@ -2,7 +2,7 @@ import Icon from "@/components/icons/Icon";
 import { useTranslation } from "@/hooks";
 import { View } from "react-native";
 import IconBadge from "../../display/IconBadge/IconBadge";
-import StatusBill from "../../feedback/StatusBill/StatusBill";
+import StatusPill from "../../feedback/StatusPill/StatusPill";
 import InfoCard from "../InfoCard/InfoCard";
 import { ADDRESS_TYPE_CONFIG } from "./AddressCard.constants";
 import { AddressCardProps } from "./AddressCard.types";
@@ -24,7 +24,7 @@ const AddressCard = ({
   return (
     <InfoCard onPress={onPress} style={style} isSelected={isSelected}>
       {isDefault && (
-        <View style={styles.defaultIndecator}>
+        <View style={styles.defaultIndicator}>
           <Icon
             name="check"
             color={colors.foreground.contrast}
@@ -37,7 +37,7 @@ const AddressCard = ({
       <InfoCard.Leading title={city} description={address} />
       <InfoCard.Trailing>
         <IconBadge icon="map-pin" variant={color} />
-        <StatusBill icon={icon} label={t(label)} color={color} />
+        <StatusPill icon={icon} label={t(label)} color={color} />
       </InfoCard.Trailing>
     </InfoCard>
   );

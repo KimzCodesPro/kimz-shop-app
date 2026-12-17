@@ -3,7 +3,7 @@ import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { Typography } from "@/components/ui/typography";
 import { Pressable, View } from "react-native";
-import styles from "./addNewPaymentMethodScreenStyles";
+import styles from "./AddNewPaymentMethodScreen.styles";
 import useAddNewPaymentMethodScreen from "./useAddNewPaymentMethodScreen";
 
 const AddNewPaymentMethodScreen = () => {

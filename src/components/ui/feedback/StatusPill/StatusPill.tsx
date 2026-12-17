@@ -2,17 +2,17 @@ import Icon from "@/components/icons";
 import { View } from "react-native";
 import Typography from "../../typography/Typography/Typography";
 
-import { StatusBillProps } from "./StatusBill.types";
-import useStatusBillStyles from "./useStatusBillStyles";
+import { StatusPillProps } from "./StatusPill.types";
+import useStatusPillStyles from "./useStatusPillStyles";
 
-const StatusBill = ({
+const StatusPill = ({
   style,
   icon,
   variant = "filled",
   label,
   color,
-}: StatusBillProps) => {
-  const { styles, typographyColor } = useStatusBillStyles(color, variant);
+}: StatusPillProps) => {
+  const { styles, typographyColor } = useStatusPillStyles(color, variant);
   return (
     <View style={[styles.container, style]}>
       {icon && <Icon name={icon} size="xs" color={typographyColor} />}
@@ -27,4 +27,4 @@ const StatusBill = ({
   );
 };
 
-export default StatusBill;
+export default StatusPill;

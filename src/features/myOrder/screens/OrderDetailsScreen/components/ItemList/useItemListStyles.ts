@@ -1,7 +1,7 @@
 import { spacing } from "@/constants";
 import { StyleSheet } from "react-native";
 
-const useStyles = () => {
+const useItemListStyles = () => {
   const styles = StyleSheet.create({
     container: {
       gap: spacing.space12.height,
@@ -11,4 +11,4 @@ const useStyles = () => {
   return { styles };
 };
 
-export default useStyles;
+export default useItemListStyles;

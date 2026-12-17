@@ -4,7 +4,7 @@ import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { Typography } from "@/components/ui/typography";
 import { FlashList } from "@shopify/flash-list";
-import styles from "./newArrivalScreenStyles";
+import styles from "./NewArrivalScreen.styles";
 import useNewArrivalScreen from "./useNewArrivalScreen";
 
 const NewArrivalScreen = () => {

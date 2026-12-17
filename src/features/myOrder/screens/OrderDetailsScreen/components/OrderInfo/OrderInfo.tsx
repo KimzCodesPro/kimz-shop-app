@@ -1,14 +1,14 @@
 import { CardWrapper } from "@/components/ui/card";
-import { StatusBill } from "@/components/ui/feedback";
+import { StatusPill } from "@/components/ui/feedback";
 import { Typography } from "@/components/ui/typography";
 import { ORDER_STATUS_CONFIG } from "@/features/myOrder/constants";
 import { useTranslation } from "@/hooks";
 import { View } from "react-native";
-import { OrderInfoProps } from "./types";
-import useStyles from "./useStyles";
+import { OrderInfoProps } from "./OrderInfo.types";
+import useOrderInfoStyles from "./useOrderInfoStyles";
 
 const OrderInfo = ({ order, style }: OrderInfoProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useOrderInfoStyles();
   const { t } = useTranslation();
 
   return (
@@ -35,7 +35,7 @@ const OrderInfo = ({ order, style }: OrderInfoProps) => {
         <Typography variant="xsmallRegular" color={colors.foreground.tertiary}>
           {t("orders_detailsStatus")}
         </Typography>
-        <StatusBill
+        <StatusPill
           color={ORDER_STATUS_CONFIG[order.status].color}
           label={t(ORDER_STATUS_CONFIG[order.status].label)}
         />

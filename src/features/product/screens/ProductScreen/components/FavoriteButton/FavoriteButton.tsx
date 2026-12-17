@@ -1,10 +1,10 @@
 import Icon from "@/components/icons";
 import { Pressable } from "react-native";
-import { FavoriteButtonProps } from "./types";
-import useStyles from "./useStyles";
+import { FavoriteButtonProps } from "./FavoriteButton.types";
+import useFavoriteButtonStyles from "./useFavoriteButtonStyles";
 
 const FavoriteButton = ({ isFavorite, onPress }: FavoriteButtonProps) => {
-  const { styles, buttonColors } = useStyles(isFavorite);
+  const { styles, buttonColors } = useFavoriteButtonStyles(isFavorite);
 
   return (
     <Pressable onPress={onPress} style={styles.container}>

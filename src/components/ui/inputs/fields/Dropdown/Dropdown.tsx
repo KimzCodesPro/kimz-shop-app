@@ -5,7 +5,7 @@ import { BottomSheet, BottomSheetRef } from "../../../overlay";
 import { Typography } from "../../../typography";
 import FieldWrapper from "../shared/FieldWrapper";
 import { fieldCurrentStatus } from "../shared/shared.helpers";
-import { StatusType } from "../shared/shared.types";
+import { FieldStatus } from "../shared/shared.types";
 import useSharedStyles from "../shared/useSharedStyles";
 import DropdownList from "./DropdownList";
 import { DropdownProps } from "./Dropdown.types";
@@ -40,7 +40,7 @@ const Dropdown = ({
 
   // Status follows the resolved option, not the raw value: a value with no
   // matching option renders as the placeholder, so it must not read as filled.
-  const currentStatus: StatusType = fieldCurrentStatus(
+  const currentStatus: FieldStatus = fieldCurrentStatus(
     errorMessage,
     isOpen,
     selectedOption?.value ?? "",

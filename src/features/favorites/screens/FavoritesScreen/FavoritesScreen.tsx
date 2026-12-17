@@ -7,7 +7,7 @@ import { useTranslation } from "@/hooks";
 import { FAVORITES_LIST, HAS_FAVORITES } from "@/mockData/favorites";
 import { usePathname, useRouter } from "expo-router";
 import { FlashList } from "@shopify/flash-list";
-import styles from "./favoritesScreenStyles";
+import styles from "./FavoritesScreen.styles";
 
 const FavoritesScreen = () => {
   const { t } = useTranslation();

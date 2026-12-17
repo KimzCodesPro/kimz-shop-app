@@ -7,7 +7,7 @@ const useAddressCardStyles = () => {
   const colors = useTheme();
 
   const styles = StyleSheet.create({
-    defaultIndecator: {
+    defaultIndicator: {
       position: "absolute",
       top: VS(5),
       start: HS(5),

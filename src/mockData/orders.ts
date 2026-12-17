@@ -1,5 +1,5 @@
 import { productSample } from "@/assets/images";
-import { TrackingStep } from "@/features/myOrder/screens/OrderTrackingScreen/components/TrackingTimeline/types";
+import { TrackingStep } from "@/features/myOrder/screens/OrderTrackingScreen/components/TrackingTimeline/TrackingTimeline.types";
 
 const MY_ORDERS_LIST = [
   {

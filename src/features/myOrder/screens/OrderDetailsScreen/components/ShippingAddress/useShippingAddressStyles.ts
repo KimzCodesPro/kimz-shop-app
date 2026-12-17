@@ -4,7 +4,7 @@ import spacing from "@/constants/spacing";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
 
-const useStyles = () => {
+const useShippingAddressStyles = () => {
   const colors = useTheme();
 
   const styles = StyleSheet.create({
@@ -20,4 +20,4 @@ const useStyles = () => {
   return { styles, colors };
 };
 
-export default useStyles;
+export default useShippingAddressStyles;

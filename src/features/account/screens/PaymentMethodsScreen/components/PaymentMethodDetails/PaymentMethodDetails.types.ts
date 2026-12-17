@@ -1,4 +1,4 @@
-import { CardType } from "../PaymentMethodsList/types";
+import { CardType } from "../PaymentMethodsList/PaymentMethodsList.types";
 
 export type PaymentMethodDetailsProps = {
   cardType: CardType;

@@ -2,12 +2,12 @@ import { Divider } from "@/components/ui/layout";
 import { Typography } from "@/components/ui/typography";
 import { useTranslation } from "@/hooks";
 import { View } from "react-native";
-import { PriceInfoProps } from "./types";
-import useStyles from "./useStyles";
+import { PriceInfoProps } from "./PriceInfo.types";
+import usePriceInfoStyles from "./usePriceInfoStyles";
 
 const PriceInfo = ({ subtotal, shipping, total }: PriceInfoProps) => {
   const { t } = useTranslation();
-  const { styles, colors } = useStyles();
+  const { styles, colors } = usePriceInfoStyles();
 
   return (
     <>

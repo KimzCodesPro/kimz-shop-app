@@ -5,7 +5,7 @@ import { TopBar } from "@/components/ui/navigations";
 import { BottomSheet } from "@/components/ui/overlay";
 import { FlashList } from "@shopify/flash-list";
 import { CartItem, PriceInfo } from "./components";
-import styles from "./myCartScreenStyles";
+import styles from "./MyCartScreen.styles";
 import useMyCartScreen from "./useMyCartScreen";
 
 const MyCartScreen = () => {

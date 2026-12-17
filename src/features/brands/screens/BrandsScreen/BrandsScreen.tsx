@@ -5,7 +5,7 @@ import { useTranslation } from "@/hooks";
 import { BRANDS_LIST } from "@/mockData/brands";
 import { FlashList } from "@shopify/flash-list";
 import { useRouter } from "expo-router";
-import styles from "./brandsScreenStyles";
+import styles from "./BrandsScreen.styles";
 
 // where the brand sits in each of the 3 columns
 const COLUMN_ALIGN = ["flex-start", "center", "flex-end"] as const;

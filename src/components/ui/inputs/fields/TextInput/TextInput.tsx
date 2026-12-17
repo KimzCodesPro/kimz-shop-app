@@ -7,7 +7,7 @@ import { useState } from "react";
 import { Pressable, TextInput as RNTextInput } from "react-native";
 import FieldWrapper from "../shared/FieldWrapper";
 import { fieldCurrentStatus } from "../shared/shared.helpers";
-import { StatusType } from "../shared/shared.types";
+import { FieldStatus } from "../shared/shared.types";
 import useSharedStyles from "../shared/useSharedStyles";
 import { TextInputProps } from "./TextInput.types";
 
@@ -34,7 +34,7 @@ const TextInput = ({
   const isInsideBottomSheet = !!useBottomSheetInternal(true);
   const Input = isInsideBottomSheet ? BottomSheetTextInput : RNTextInput;
 
-  const currentStatus: StatusType = fieldCurrentStatus(
+  const currentStatus: FieldStatus = fieldCurrentStatus(
     errorMessage,
     isFocused,
     value,

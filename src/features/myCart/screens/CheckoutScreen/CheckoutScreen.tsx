@@ -5,7 +5,7 @@ import { TopBar } from "@/components/ui/navigations";
 import { BottomSheet } from "@/components/ui/overlay";
 import { CHECKOUT_ITEMS, CHECKOUT_PRICES } from "@/mockData/cart";
 import { View } from "react-native";
-import styles from "./checkoutScreenStyles";
+import styles from "./CheckoutScreen.styles";
 import { OrderSummaryList, PriceInfo } from "./components";
 import useCheckoutScreen from "./useCheckoutScreen";
 

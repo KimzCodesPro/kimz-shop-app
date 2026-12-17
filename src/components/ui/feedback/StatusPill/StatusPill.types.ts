@@ -2,11 +2,11 @@ import { IconName } from "@/components/icons";
 import { StatusVariant } from "@/types";
 import { StyleProp, ViewStyle } from "react-native";
 
-export type StatusBillVariant = "filled" | "outlined";
+export type StatusPillVariant = "filled" | "outlined";
 
-export type StatusBillProps = {
+export type StatusPillProps = {
   icon?: IconName;
-  variant?: StatusBillVariant;
+  variant?: StatusPillVariant;
   label: string;
   color: Exclude<StatusVariant, "secondary">;
   style?: StyleProp<ViewStyle>;

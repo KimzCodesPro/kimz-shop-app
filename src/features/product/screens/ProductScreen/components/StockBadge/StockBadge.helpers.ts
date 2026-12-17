@@ -1,5 +1,5 @@
 import { ThemePalette } from "@/types";
-import { StockStatus } from "./types";
+import { StockStatus } from "./StockBadge.types";
 
 // Returns the dot, background and text colors for one stock status.
 // dot + text use the strong shade, the background uses the light tint.

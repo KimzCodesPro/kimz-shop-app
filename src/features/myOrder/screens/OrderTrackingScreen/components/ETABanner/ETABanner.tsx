@@ -2,11 +2,11 @@ import Icon from "@/components/icons";
 import { Typography } from "@/components/ui/typography";
 import { CardWrapper } from "@/components/ui/card";
 import { View } from "react-native";
-import { ETABannerProps } from "./types";
-import useStyles from "./useStyles";
+import { ETABannerProps } from "./ETABanner.types";
+import useETABannerStyles from "./useETABannerStyles";
 
 const ETABanner = ({ title, subTitle, style }: ETABannerProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useETABannerStyles();
 
   return (
     <CardWrapper style={[styles.container, style]}>

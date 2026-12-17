@@ -6,7 +6,7 @@ import { router } from "expo-router";
 import { View } from "react-native";
 import { CarouselItem } from "./components";
 import { WELCOME_SLIDES } from "./data";
-import styles from "./WelcomeScreenStyle";
+import styles from "./WelcomeScreen.styles";
 
 const WelcomeScreen = () => {
   const { t } = useTranslation();

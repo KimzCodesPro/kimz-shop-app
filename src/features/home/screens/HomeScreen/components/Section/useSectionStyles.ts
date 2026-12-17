@@ -1,9 +1,9 @@
 import { spacing } from "@/constants";
 import { StyleSheet } from "react-native";
-import { ITEM_HORIZONTAL_SPACE } from "./constants";
-import { ItemHorizontalSpace } from "./types";
+import { ITEM_HORIZONTAL_SPACE } from "./Section.constants";
+import { ItemHorizontalSpace } from "./Section.types";
 
-const useStyles = (itemHorizontalSpace?: ItemHorizontalSpace) => {
+const useSectionStyles = (itemHorizontalSpace?: ItemHorizontalSpace) => {
   return StyleSheet.create({
     container: {
       gap: spacing.space16.height,
@@ -15,4 +15,4 @@ const useStyles = (itemHorizontalSpace?: ItemHorizontalSpace) => {
   });
 };
 
-export default useStyles;
+export default useSectionStyles;

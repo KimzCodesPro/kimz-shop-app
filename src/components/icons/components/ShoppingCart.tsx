@@ -2,7 +2,12 @@ import { HS, VS } from "@/utils";
 import Svg, { Path } from "react-native-svg";
 import { IconBase } from "../Icon.types";
 
-function ShopingCart({ size = 24, color, style, strokeWidth = 1.5 }: IconBase) {
+function ShoppingCart({
+  size = 24,
+  color,
+  style,
+  strokeWidth = 1.5,
+}: IconBase) {
   return (
     <Svg
       width={HS(size)}
@@ -23,4 +28,4 @@ function ShopingCart({ size = 24, color, style, strokeWidth = 1.5 }: IconBase) {
   );
 }
 
-export default ShopingCart;
+export default ShoppingCart;

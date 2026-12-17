@@ -3,7 +3,7 @@ import { radius, spacing } from "@/constants";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
 
-const useStyles = () => {
+const useItemCardStyles = () => {
   const colors = useTheme();
 
   const styles = StyleSheet.create({
@@ -27,4 +27,4 @@ const useStyles = () => {
   return { styles, colors };
 };
 
-export default useStyles;
+export default useItemCardStyles;

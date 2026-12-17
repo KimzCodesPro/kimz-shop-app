@@ -1,8 +1,8 @@
 import { Gutter, SectionTitle } from "@/components/ui/layout";
 import { Fragment } from "react";
 import { ScrollView, View } from "react-native";
-import { SectionProps } from "./types";
-import useStyles from "./useStyles";
+import { SectionProps } from "./Section.types";
+import useSectionStyles from "./useSectionStyles";
 
 const Section = <T,>({
   title,
@@ -11,7 +11,7 @@ const Section = <T,>({
   renderItem,
   itemHorizontalSpace,
 }: SectionProps<T>) => {
-  const styles = useStyles(itemHorizontalSpace);
+  const styles = useSectionStyles(itemHorizontalSpace);
 
   return (
     <View style={styles.container}>

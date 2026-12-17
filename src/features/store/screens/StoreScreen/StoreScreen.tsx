@@ -4,7 +4,7 @@ import { ScreenLayout, SectionTitle } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { FlashList } from "@shopify/flash-list";
 import { View } from "react-native";
-import styles from "./storeScreenStyles";
+import styles from "./StoreScreen.styles";
 import useStoreScreen from "./useStoreScreen";
 
 const StoreScreen = () => {

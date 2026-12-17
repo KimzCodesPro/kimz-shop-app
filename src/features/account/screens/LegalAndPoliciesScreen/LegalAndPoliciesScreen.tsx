@@ -3,11 +3,11 @@ import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
 import { LEGAL_BODY_TEXT } from "@/mockData/legal";
-import useStyles from "./useStyles";
+import useLegalAndPoliciesScreenStyles from "./useLegalAndPoliciesScreenStyles";
 
 const LegalAndPoliciesScreen = () => {
   const { t } = useTranslation();
-  const { styles } = useStyles();
+  const { styles } = useLegalAndPoliciesScreenStyles();
 
   const source = {
     html: `

@@ -1,6 +1,6 @@
 import { useTheme, useTranslation } from "@/hooks";
 import { useState } from "react";
-import { formatExpiryDate } from "./helpers";
+import { formatExpiryDate } from "./AddNewPaymentMethodScreen.helpers";
 
 const useAddNewPaymentMethodScreen = () => {
   const { t } = useTranslation();

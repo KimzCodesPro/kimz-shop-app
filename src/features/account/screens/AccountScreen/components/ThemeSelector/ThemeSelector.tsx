@@ -3,15 +3,15 @@ import { Pressable, View } from "react-native";
 
 import { Radio } from "@/components/ui/inputs";
 import { Typography } from "@/components/ui/typography";
-import { ThemeSelectorProps } from "./types";
-import useStyles from "./useStyles";
+import { ThemeSelectorProps } from "./ThemeSelector.types";
+import useThemeSelectorStyles from "./useThemeSelectorStyles";
 
 const ThemeSelector = ({
   options,
   selectedValue,
   onValueChange,
 }: ThemeSelectorProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useThemeSelectorStyles();
 
   return (
     <View style={styles.container}>

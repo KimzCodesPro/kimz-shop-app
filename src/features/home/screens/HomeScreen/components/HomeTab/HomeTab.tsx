@@ -5,8 +5,8 @@ import { useTranslation } from "@/hooks";
 import { usePathname, useRouter } from "expo-router";
 import { View } from "react-native";
 import Section from "../Section/Section";
-import styles from "./homeTabStyles";
-import { HomeTabProps } from "./types";
+import styles from "./HomeTab.styles";
+import { HomeTabProps } from "./HomeTab.types";
 
 const HomeTab = ({ slides, products, brands }: HomeTabProps) => {
   const { t } = useTranslation();

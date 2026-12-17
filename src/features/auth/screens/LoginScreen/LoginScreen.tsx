@@ -9,7 +9,7 @@ import { BottomSheet } from "@/components/ui/overlay";
 import { Typography } from "@/components/ui/typography";
 import { View } from "react-native";
 import { Header } from "../../components";
-import styles from "./loginScreenStyles";
+import styles from "./LoginScreen.styles";
 import useLoginScreen from "./useLoginScreen";
 
 const LoginScreen = () => {

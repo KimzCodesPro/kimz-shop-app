@@ -3,8 +3,8 @@ import { CheckBox, QuantityStepper } from "@/components/ui/inputs";
 import { Typography } from "@/components/ui/typography";
 import { Image } from "expo-image";
 import { Pressable, View } from "react-native";
-import type { CartItemProps } from "./types";
-import useStyles from "./useStyles";
+import type { CartItemProps } from "./CartItem.types";
+import useCartItemStyles from "./useCartItemStyles";
 
 const CartItem = ({
   itemId,
@@ -17,7 +17,7 @@ const CartItem = ({
   onItemSelected,
   onQuantityChange,
 }: CartItemProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useCartItemStyles();
 
   const checkBoxHandler = () => {
     onItemSelected(itemId);

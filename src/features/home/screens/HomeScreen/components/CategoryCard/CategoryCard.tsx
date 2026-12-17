@@ -3,8 +3,8 @@ import { Typography } from "@/components/ui/typography";
 import { useTranslation } from "@/hooks";
 import { Image } from "expo-image";
 import { Pressable, View } from "react-native";
-import { CategoryCardProps } from "./types";
-import useStyles from "./useStyles";
+import { CategoryCardProps } from "./CategoryCard.types";
+import useCategoryCardStyles from "./useCategoryCardStyles";
 
 const CategoryCard = ({
   categoryName,
@@ -13,7 +13,7 @@ const CategoryCard = ({
   onPress,
   style,
 }: CategoryCardProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useCategoryCardStyles();
   const { t } = useTranslation();
 
   return (

@@ -1,8 +1,8 @@
 import Icon from "@/components/icons";
 import { UserGreeting } from "@/components/ui/display";
 import { Pressable, View } from "react-native";
-import { HeaderProps } from "./types";
-import useStyles from "./useStyles";
+import { HeaderProps } from "./Header.types";
+import useHeaderStyles from "./useHeaderStyles";
 
 const Header = ({
   userName,
@@ -14,7 +14,7 @@ const Header = ({
   onNotificationPress,
   style,
 }: HeaderProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useHeaderStyles();
   return (
     <View style={[styles.container, style]}>
       <Pressable onPress={onUserPress}>
@@ -31,7 +31,7 @@ const Header = ({
         </Pressable>
         <Pressable onPress={onNotificationPress}>
           {!notificationsBeenRead && (
-            <View style={styles.notifcationIndicator} />
+            <View style={styles.notificationIndicator} />
           )}
           <Icon name="bell" color={colors.foreground.primary} />
         </Pressable>

@@ -3,8 +3,8 @@ import { Divider } from "@/components/ui/layout";
 import { Typography } from "@/components/ui/typography";
 import { useTranslation } from "@/hooks";
 import { View } from "react-native";
-import { StickyFooterProps } from "./types";
-import useStyles from "./useStyles";
+import { StickyFooterProps } from "./StickyFooter.types";
+import useStickyFooterStyles from "./useStickyFooterStyles";
 
 const StickyFooter = ({
   quantity,
@@ -16,7 +16,7 @@ const StickyFooter = ({
   style,
 }: StickyFooterProps) => {
   const { t } = useTranslation();
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useStickyFooterStyles();
 
   return (
     <View style={[styles.container, style]}>

@@ -17,7 +17,7 @@ import {
   StickyFooter,
   StockBadge,
 } from "./components";
-import styles from "./productScreenStyles";
+import styles from "./ProductScreen.styles";
 import useProductScreen from "./useProductScreen";
 
 const ProductScreen = () => {

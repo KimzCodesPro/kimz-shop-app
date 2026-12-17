@@ -1,10 +1,10 @@
 import { StatusVariant, ThemePalette } from "@/types";
-import { StatusBillVariant } from "./StatusBill.types";
+import { StatusPillVariant } from "./StatusPill.types";
 
 // Returns the border, background and text colors for one variant + color.
-export const getStatusBillColors = (
+export const getStatusPillColors = (
   colors: ThemePalette,
-  variant: StatusBillVariant,
+  variant: StatusPillVariant,
   selectedColor: Exclude<StatusVariant, "secondary">,
 ) => {
   const palette = {

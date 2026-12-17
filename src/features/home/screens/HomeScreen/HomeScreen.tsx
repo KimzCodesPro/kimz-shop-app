@@ -9,7 +9,7 @@ import { PRODUCTS_LIST, PRODUCTS_SLIDES } from "@/mockData/products";
 import { useRouter } from "expo-router";
 import { Pressable } from "react-native";
 import { CategoryTab, Header, HomeTab } from "./components";
-import styles from "./homeScreenStyles";
+import styles from "./HomeScreen.styles";
 
 const HomeScreen = () => {
   const { t } = useTranslation();

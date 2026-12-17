@@ -5,7 +5,7 @@ import {
   productSample3,
   productSample4,
 } from "@/assets/images";
-import { ColorOption } from "@/features/product/screens/ProductScreen/components/ColorSwitcher/types";
+import { ColorOption } from "@/features/product/screens/ProductScreen/components/ColorSwitcher/ColorSwitcher.types";
 
 const PRODUCTS_SLIDES = [
   {

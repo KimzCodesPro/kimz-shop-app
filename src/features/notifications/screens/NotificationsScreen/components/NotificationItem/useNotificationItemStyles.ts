@@ -3,7 +3,7 @@ import { useTheme } from "@/hooks";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
 
-const useStyles = () => {
+const useNotificationItemStyles = () => {
   const colors = useTheme();
   const styles = StyleSheet.create({
     container: {
@@ -34,4 +34,4 @@ const useStyles = () => {
   return { styles, colors };
 };
 
-export default useStyles;
+export default useNotificationItemStyles;

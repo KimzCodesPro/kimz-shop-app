@@ -3,7 +3,7 @@ import { useTheme } from "@/hooks";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
 
-const useStyles = () => {
+const useStickyFooterStyles = () => {
   const colors = useTheme();
 
   const styles = StyleSheet.create({
@@ -51,4 +51,4 @@ const useStyles = () => {
   return { styles, colors };
 };
 
-export default useStyles;
+export default useStickyFooterStyles;

@@ -3,11 +3,11 @@ import { useTheme } from "@/hooks";
 import { VS } from "@/utils";
 import { StyleSheet } from "react-native";
 import { getButtonColors } from "./Button.helpers";
-import { SizeType, VariantType } from "./Button.types";
+import { ButtonSize, ButtonVariant } from "./Button.types";
 
 const useButtonStyles = (
-  size: SizeType,
-  variant: VariantType,
+  size: ButtonSize,
+  variant: ButtonVariant,
   disabled?: boolean,
 ) => {
   const colors = useTheme();

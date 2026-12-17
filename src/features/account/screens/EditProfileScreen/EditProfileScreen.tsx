@@ -5,7 +5,7 @@ import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
 import { View } from "react-native";
-import styles from "./editProfileScreenStyles";
+import styles from "./EditProfileScreen.styles";
 
 const EditProfileScreen = () => {
   const { t } = useTranslation();

@@ -1,13 +1,13 @@
 import Icon from "@/components/icons";
 import { IconBadge } from "@/components/ui/display";
-import { StatusBill } from "@/components/ui/feedback";
+import { StatusPill } from "@/components/ui/feedback";
 import { Button } from "@/components/ui/inputs";
 import { Typography } from "@/components/ui/typography";
 import { useTheme, useTranslation } from "@/hooks";
 import { Pressable, View } from "react-native";
-import { CARD_TYPE_CONFIG } from "../PaymentMethodsList/constants";
-import styles from "./paymentMethodDetailsStyles";
-import { PaymentMethodDetailsProps } from "./types";
+import { CARD_TYPE_CONFIG } from "../PaymentMethodsList/PaymentMethodsList.constants";
+import styles from "./PaymentMethodDetails.styles";
+import { PaymentMethodDetailsProps } from "./PaymentMethodDetails.types";
 
 const PaymentMethodDetails = ({
   cardType,
@@ -24,7 +24,7 @@ const PaymentMethodDetails = ({
   return (
     <>
       <View style={styles.header}>
-        <StatusBill icon="credit-card" color={color} label={t(label)} />
+        <StatusPill icon="credit-card" color={color} label={t(label)} />
         <Pressable onPress={deleteHandler}>
           <IconBadge icon="trash" variant="danger" />
         </Pressable>

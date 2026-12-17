@@ -1,9 +1,12 @@
 import { ThemePalette } from "@/types";
-import { VariantType } from "./Button.types";
+import { ButtonVariant } from "./Button.types";
 
 // Built inside a function because the values come from the resolved theme,
 // so they can only be read once useTheme has run.
-export const getButtonColors = (colors: ThemePalette, variant: VariantType) => {
+export const getButtonColors = (
+  colors: ThemePalette,
+  variant: ButtonVariant,
+) => {
   const palette = {
     primary: {
       background: colors.primary.base,

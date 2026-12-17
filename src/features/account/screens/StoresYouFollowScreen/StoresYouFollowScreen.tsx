@@ -6,7 +6,7 @@ import { useTranslation } from "@/hooks";
 import { HAS_STORES, STORES_LIST } from "@/mockData/stores";
 import { FlashList } from "@shopify/flash-list";
 import { useRouter } from "expo-router";
-import styles from "./storesYouFollowScreenStyles";
+import styles from "./StoresYouFollowScreen.styles";
 
 const StoresYouFollowScreen = () => {
   const { t } = useTranslation();

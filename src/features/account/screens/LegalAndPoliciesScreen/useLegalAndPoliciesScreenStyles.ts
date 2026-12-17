@@ -2,7 +2,7 @@ import { spacing } from "@/constants";
 import { useFontStyles, useTheme } from "@/hooks";
 import { StyleSheet } from "react-native";
 
-const useStyles = () => {
+const useLegalAndPoliciesScreenStyles = () => {
   const colors = useTheme();
   const fonts = useFontStyles();
 
@@ -25,4 +25,4 @@ const useStyles = () => {
   return { styles };
 };
 
-export default useStyles;
+export default useLegalAndPoliciesScreenStyles;

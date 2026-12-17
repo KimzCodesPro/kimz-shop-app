@@ -2,12 +2,12 @@ import { ADDRESS_TYPE_CONFIG } from "@/components/ui/card/AddressCard/AddressCar
 import { useTheme, useTranslation } from "@/hooks";
 import Icon from "@/components/icons";
 import { IconBadge } from "@/components/ui/display";
-import { StatusBill } from "@/components/ui/feedback";
+import { StatusPill } from "@/components/ui/feedback";
 import { Typography } from "@/components/ui/typography";
 import { Button } from "@/components/ui/inputs";
 import { Pressable, View } from "react-native";
-import styles from "./addressDetailsStyles";
-import { AddressDetailsProps } from "./types";
+import styles from "./AddressDetails.styles";
+import { AddressDetailsProps } from "./AddressDetails.types";
 
 const AddressDetails = ({
   type,
@@ -28,7 +28,7 @@ const AddressDetails = ({
   return (
     <>
       <View style={styles.header}>
-        <StatusBill icon={icon} color={color} label={t(label)} />
+        <StatusPill icon={icon} color={color} label={t(label)} />
         <Pressable onPress={deleteHandler}>
           <IconBadge icon="trash" variant="danger" />
         </Pressable>

@@ -4,7 +4,7 @@ import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { Typography } from "@/components/ui/typography";
 import { FlashList } from "@shopify/flash-list";
-import styles from "./hotDealsScreenStyles";
+import styles from "./HotDealsScreen.styles";
 import useHotDealsScreen from "./useHotDealsScreen";
 
 const HotDealsScreen = () => {
