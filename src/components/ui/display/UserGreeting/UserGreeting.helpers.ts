@@ -1,5 +1,5 @@
 import { ThemePalette } from "@/types";
-import { UserGreetingProps } from "./types";
+import { UserGreetingProps } from "./UserGreeting.types";
 
 // A function rather than a plain object: the colors come from the resolved
 // theme, so they can only be read once useTheme has run. The `as const` keeps

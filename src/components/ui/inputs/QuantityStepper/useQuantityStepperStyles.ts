@@ -2,10 +2,10 @@ import { radius } from "@/constants";
 import { useTheme } from "@/hooks";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
-import { QUANTITY_STEPPER_SIZE } from "./constants";
-import { QuantityStepperSize } from "./types";
+import { QUANTITY_STEPPER_SIZE } from "./QuantityStepper.constants";
+import { QuantityStepperSize } from "./QuantityStepper.types";
 
-const useStyles = (size: QuantityStepperSize) => {
+const useQuantityStepperStyles = (size: QuantityStepperSize) => {
   const colors = useTheme();
 
   const currentSize = QUANTITY_STEPPER_SIZE[size];
@@ -46,4 +46,4 @@ const useStyles = (size: QuantityStepperSize) => {
   return { styles, colors, iconSize: currentSize.icon };
 };
 
-export default useStyles;
+export default useQuantityStepperStyles;

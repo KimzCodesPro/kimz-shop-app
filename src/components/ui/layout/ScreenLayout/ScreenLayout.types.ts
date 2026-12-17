@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { StyleProp, ViewStyle } from "react-native";
-import { VerticalScrollViewProps } from "../VerticalScrollView/types";
+import { VerticalScrollViewProps } from "../VerticalScrollView/VerticalScrollView.types";
 
 // Which sides carry the screen's horizontal padding. start/end rather than
 // left/right so the padding follows the writing direction under RTL.

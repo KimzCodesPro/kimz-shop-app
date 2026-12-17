@@ -1,6 +1,6 @@
 import useFontStyles from "@/hooks/useFontStyles";
 import { Text } from "react-native";
-import { TypographyProps } from "./types";
+import { TypographyProps } from "./Typography.types";
 
 const Typography = ({
   variant,

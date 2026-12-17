@@ -2,8 +2,8 @@ import Icon from "@/components/icons";
 import { View } from "react-native";
 import Typography from "../../typography/Typography/Typography";
 
-import { StatusBillProps } from "./types";
-import useStyles from "./useStyles";
+import { StatusBillProps } from "./StatusBill.types";
+import useStatusBillStyles from "./useStatusBillStyles";
 
 const StatusBill = ({
   style,
@@ -12,7 +12,7 @@ const StatusBill = ({
   label,
   color,
 }: StatusBillProps) => {
-  const { styles, typographyColor } = useStyles(color, variant);
+  const { styles, typographyColor } = useStatusBillStyles(color, variant);
   return (
     <View style={[styles.container, style]}>
       {icon && <Icon name={icon} size="xs" color={typographyColor} />}

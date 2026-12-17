@@ -1,6 +1,6 @@
 import { StatusVariant } from "@/types";
 import { StyleProp, ViewStyle } from "react-native";
-import { EMPTY_STATE_ICON } from "./constants";
+import { EMPTY_STATE_ICON } from "./EmptyState.constants";
 
 export type EmptyStateType = keyof typeof EMPTY_STATE_ICON;
 

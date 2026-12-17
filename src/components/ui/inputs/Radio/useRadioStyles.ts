@@ -3,7 +3,7 @@ import { useTheme } from "@/hooks";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
 
-const useStyle = (isSelected: boolean, disabled?: boolean) => {
+const useRadioStyles = (isSelected: boolean, disabled?: boolean) => {
   const colors = useTheme();
 
   const styles = StyleSheet.create({
@@ -34,4 +34,4 @@ const useStyle = (isSelected: boolean, disabled?: boolean) => {
   return { styles };
 };
 
-export default useStyle;
+export default useRadioStyles;

@@ -1,5 +1,5 @@
 import { productSample, productSample2, productSample3 } from "@/assets/images";
-import { ProductLineItem } from "@/components/ui/card/ProductLineItemCard/types";
+import { ProductLineItem } from "@/components/ui/card/ProductLineItemCard/ProductLineItemCard.types";
 
 const CART_SHIPPING = 4;
 

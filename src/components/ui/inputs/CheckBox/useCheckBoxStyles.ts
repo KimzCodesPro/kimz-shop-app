@@ -3,7 +3,7 @@ import { useTheme } from "@/hooks";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
 
-const useStyles = (isChecked: boolean, disabled?: boolean) => {
+const useCheckBoxStyles = (isChecked: boolean, disabled?: boolean) => {
   const colors = useTheme();
 
   const styles = StyleSheet.create({
@@ -26,4 +26,4 @@ const useStyles = (isChecked: boolean, disabled?: boolean) => {
   return { styles, colors };
 };
 
-export default useStyles;
+export default useCheckBoxStyles;

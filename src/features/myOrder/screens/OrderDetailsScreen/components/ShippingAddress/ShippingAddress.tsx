@@ -1,5 +1,5 @@
 import { CardWrapper } from "@/components/ui/card";
-import { ADDRESS_TYPE_CONFIG } from "@/components/ui/card/AddressCard/constants";
+import { ADDRESS_TYPE_CONFIG } from "@/components/ui/card/AddressCard/AddressCard.constants";
 import { IconBadge } from "@/components/ui/display";
 import { Typography } from "@/components/ui/typography";
 import { View } from "react-native";

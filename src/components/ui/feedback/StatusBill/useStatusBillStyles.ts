@@ -2,10 +2,10 @@ import { radius, spacing } from "@/constants";
 import { useTheme } from "@/hooks";
 import { StatusVariant } from "@/types";
 import { StyleSheet } from "react-native";
-import { getStatusBillColors } from "./helpers";
-import { StatusBillVariant } from "./types";
+import { getStatusBillColors } from "./StatusBill.helpers";
+import { StatusBillVariant } from "./StatusBill.types";
 
-const useStyles = (
+const useStatusBillStyles = (
   selectedColor: Exclude<StatusVariant, "secondary">,
   variant: StatusBillVariant,
 ) => {
@@ -35,4 +35,4 @@ const useStyles = (
   return { colors, styles, typographyColor: typography };
 };
 
-export default useStyles;
+export default useStatusBillStyles;

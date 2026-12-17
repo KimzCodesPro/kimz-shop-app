@@ -1,6 +1,6 @@
 import { ReactElement } from "react";
 import type { StyleProp, ViewStyle } from "react-native";
-import { PaginationDotType } from "./PaginationDot/types";
+import { PaginationDotType } from "./PaginationDot/PaginationDot.types";
 
 type CarouselBaseProps<T> = {
   data: T[];

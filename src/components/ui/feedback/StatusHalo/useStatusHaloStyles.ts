@@ -3,9 +3,9 @@ import { useTheme } from "@/hooks";
 import { StatusVariant } from "@/types";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
-import { getStatusHaloColors } from "./helpers";
+import { getStatusHaloColors } from "./StatusHalo.helpers";
 
-const useStyles = (variant: StatusVariant) => {
+const useStatusHaloStyles = (variant: StatusVariant) => {
   const colors = useTheme();
 
   const colorVariant = getStatusHaloColors(colors, variant);
@@ -31,4 +31,4 @@ const useStyles = (variant: StatusVariant) => {
   return { styles, colors };
 };
 
-export default useStyles;
+export default useStatusHaloStyles;

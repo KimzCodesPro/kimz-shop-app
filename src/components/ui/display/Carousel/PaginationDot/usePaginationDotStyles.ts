@@ -1,10 +1,10 @@
 import { radius } from "@/constants";
 import { useTheme } from "@/hooks";
 import { StyleSheet } from "react-native";
-import { DOT_DEFAULT_SIZE, DOT_SIZES } from "./constants";
-import { PaginationDotType } from "./types";
+import { DOT_DEFAULT_SIZE, DOT_SIZES } from "./PaginationDot.constants";
+import { PaginationDotType } from "./PaginationDot.types";
 
-const useStyles = (type: PaginationDotType) => {
+const usePaginationDotStyles = (type: PaginationDotType) => {
   const colors = useTheme();
 
   const styles = StyleSheet.create({
@@ -22,4 +22,4 @@ const useStyles = (type: PaginationDotType) => {
   return { styles, colors };
 };
 
-export default useStyles;
+export default usePaginationDotStyles;

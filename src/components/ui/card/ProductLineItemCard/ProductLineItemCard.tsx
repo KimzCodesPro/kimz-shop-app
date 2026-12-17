@@ -3,11 +3,11 @@ import { Image } from "expo-image";
 import { View } from "react-native";
 import Typography from "../../typography/Typography/Typography";
 import CardWrapper from "../CardWrapper/CardWrapper";
-import { ProductLineItemCardProps } from "./types";
-import useStyles from "./useStyles";
+import { ProductLineItemCardProps } from "./ProductLineItemCard.types";
+import useProductLineItemCardStyles from "./useProductLineItemCardStyles";
 
 const ProductLineItemCard = ({ item, style }: ProductLineItemCardProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useProductLineItemCardStyles();
   const { t } = useTranslation();
 
   return (

@@ -3,9 +3,9 @@ import { useTheme } from "@/hooks";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { GLYPH_INSET, ICON_SIZE } from "./constants";
+import { GLYPH_INSET, ICON_SIZE } from "./TopBar.constants";
 
-const useStyles = () => {
+const useTopBarStyles = () => {
   const colors = useTheme();
   const insets = useSafeAreaInsets();
 
@@ -37,4 +37,4 @@ const useStyles = () => {
   return { colors, styles };
 };
 
-export default useStyles;
+export default useTopBarStyles;

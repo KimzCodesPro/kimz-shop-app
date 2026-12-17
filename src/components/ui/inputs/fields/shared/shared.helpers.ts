@@ -1,5 +1,5 @@
 import { ThemePalette } from "@/types";
-import { StatusType } from "./types";
+import { StatusType } from "./shared.types";
 
 // Built inside a function because the values come from the resolved theme,
 // so they can only be read once useTheme has run.

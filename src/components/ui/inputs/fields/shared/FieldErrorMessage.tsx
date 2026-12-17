@@ -2,7 +2,7 @@ import { spacing } from "@/constants";
 import { useTheme } from "@/hooks";
 import { StyleSheet } from "react-native";
 import { Typography } from "../../../typography";
-import { FieldErrorMessageProps } from "./types";
+import { FieldErrorMessageProps } from "./shared.types";
 
 const FieldErrorMessage = ({ errorMessage }: FieldErrorMessageProps) => {
   const colors = useTheme();

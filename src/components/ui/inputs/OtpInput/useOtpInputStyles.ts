@@ -3,7 +3,7 @@ import { useFontStyles, useTheme } from "@/hooks";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
 
-const useStyles = (verifyFailed: boolean) => {
+const useOtpInputStyles = (verifyFailed: boolean) => {
   const colors = useTheme();
   const fontStyles = useFontStyles();
 
@@ -47,4 +47,4 @@ const useStyles = (verifyFailed: boolean) => {
   return { styles, colors };
 };
 
-export default useStyles;
+export default useOtpInputStyles;

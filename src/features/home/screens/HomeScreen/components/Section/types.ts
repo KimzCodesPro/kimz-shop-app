@@ -1,4 +1,4 @@
-import { SectionTitleProps } from "@/components/ui/layout/SectionTitle/types";
+import { SectionTitleProps } from "@/components/ui/layout/SectionTitle/SectionTitle.types";
 import { ReactNode } from "react";
 
 export type ItemHorizontalSpace = "small" | "large";

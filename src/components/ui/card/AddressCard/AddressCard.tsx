@@ -4,9 +4,9 @@ import { View } from "react-native";
 import IconBadge from "../../display/IconBadge/IconBadge";
 import StatusBill from "../../feedback/StatusBill/StatusBill";
 import InfoCard from "../InfoCard/InfoCard";
-import { ADDRESS_TYPE_CONFIG } from "./constants";
-import { AddressCardProps } from "./types";
-import useStyles from "./useStyles";
+import { ADDRESS_TYPE_CONFIG } from "./AddressCard.constants";
+import { AddressCardProps } from "./AddressCard.types";
+import useAddressCardStyles from "./useAddressCardStyles";
 
 const AddressCard = ({
   city,
@@ -18,7 +18,7 @@ const AddressCard = ({
   style,
 }: AddressCardProps) => {
   const { t } = useTranslation();
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useAddressCardStyles();
   const { color, icon, label } = ADDRESS_TYPE_CONFIG[type];
 
   return (

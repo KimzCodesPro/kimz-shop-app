@@ -5,11 +5,11 @@ import {
   InfoCardLeadingProps,
   InfoCardProps,
   InfoCardTrailingProps,
-} from "./types";
-import useStyles from "./useStyles";
+} from "./InfoCard.types";
+import useInfoCardStyles from "./useInfoCardStyles";
 
 const InfoCardLeading = ({ title, description }: InfoCardLeadingProps) => {
-  const { styles } = useStyles();
+  const { styles } = useInfoCardStyles();
 
   return (
     <View style={styles.leading}>
@@ -28,12 +28,12 @@ const InfoCardLeading = ({ title, description }: InfoCardLeadingProps) => {
 };
 
 const InfoCardTrailing = ({ children }: InfoCardTrailingProps) => {
-  const { styles } = useStyles();
+  const { styles } = useInfoCardStyles();
   return <View style={styles.trailing}>{children}</View>;
 };
 
 const InfoCard = ({ children, isSelected, onPress, style }: InfoCardProps) => {
-  const { styles } = useStyles(isSelected);
+  const { styles } = useInfoCardStyles(isSelected);
 
   return (
     <Pressable onPress={onPress}>

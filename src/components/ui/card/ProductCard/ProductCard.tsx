@@ -7,8 +7,8 @@ import { Image } from "expo-image";
 import { Pressable, View } from "react-native";
 import { Typography } from "../../typography";
 import { calculateDiscountPercentage } from "@/utils";
-import { ProductCardProps } from "./types";
-import useStyles from "./useStyles";
+import { ProductCardProps } from "./ProductCard.types";
+import useProductCardStyles from "./useProductCardStyles";
 
 const ProductCard = ({
   productName,
@@ -21,7 +21,7 @@ const ProductCard = ({
   imageHeight = "small",
   style,
 }: ProductCardProps) => {
-  const { styles, colors } = useStyles(imageHeight);
+  const { styles, colors } = useProductCardStyles(imageHeight);
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
 

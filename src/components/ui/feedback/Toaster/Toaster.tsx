@@ -16,9 +16,9 @@ import { useAppDispatch } from "@/store/hooks";
 import { hideToast } from "@/store/toast/toastSlice";
 import { useEffect } from "react";
 import { Typography } from "../../typography";
-import { TOASTER_DEFAULT_DURATION, TOASTER_ICON } from "./constants";
-import { ToasterProps } from "./types";
-import useStyles from "./useStyles";
+import { TOASTER_DEFAULT_DURATION, TOASTER_ICON } from "./Toaster.constants";
+import { ToasterProps } from "./Toaster.types";
+import useToasterStyles from "./useToasterStyles";
 
 const Toaster = ({
   id,
@@ -27,7 +27,7 @@ const Toaster = ({
   description,
   duration = TOASTER_DEFAULT_DURATION,
 }: ToasterProps) => {
-  const { styles, colors, toasterColors } = useStyles(type);
+  const { styles, colors, toasterColors } = useToasterStyles(type);
   const dispatch = useAppDispatch();
   const progressBarIndicator = useSharedValue(0);
 

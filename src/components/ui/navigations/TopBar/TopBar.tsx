@@ -2,9 +2,9 @@ import Icon from "@/components/icons";
 import { useRouter } from "expo-router";
 import { Pressable, View } from "react-native";
 import { Typography } from "../../typography";
-import { ICON_SIZE } from "./constants";
-import { TopBarProps } from "./types";
-import useStyles from "./useStyles";
+import { ICON_SIZE } from "./TopBar.constants";
+import { TopBarProps } from "./TopBar.types";
+import useTopBarStyles from "./useTopBarStyles";
 
 const TopBar = ({
   style,
@@ -14,7 +14,7 @@ const TopBar = ({
   actionBtn,
 }: TopBarProps) => {
   const router = useRouter();
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useTopBarStyles();
 
   const handleGoBack = () => {
     if (forceBack) {

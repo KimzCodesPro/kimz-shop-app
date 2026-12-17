@@ -1,6 +1,6 @@
 import { View } from "react-native";
-import { SIDE_PADDING } from "../ScreenLayout/constants";
-import type { GutterProps } from "./types";
+import { SIDE_PADDING } from "../ScreenLayout/ScreenLayout.constants";
+import type { GutterProps } from "./Gutter.types";
 
 // Adds the same left/right padding as ScreenLayout. Use it inside a screen
 // with paddingSides="none" for the parts that should still have the gutter,

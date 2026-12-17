@@ -2,7 +2,7 @@ import { radius, spacing } from "@/constants";
 import { useTheme } from "@/hooks";
 import { VS } from "@/utils";
 import { StyleSheet } from "react-native";
-const useStyles = () => {
+const useLanguageSwitcherStyles = () => {
   const colors = useTheme();
   const styles = StyleSheet.create({
     switcherContainer: {
@@ -25,4 +25,4 @@ const useStyles = () => {
   return { styles, colors };
 };
 
-export default useStyles;
+export default useLanguageSwitcherStyles;

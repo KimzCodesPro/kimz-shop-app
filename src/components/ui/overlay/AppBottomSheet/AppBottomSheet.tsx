@@ -13,13 +13,13 @@ import {
   useRef,
 } from "react";
 import { BackHandler, ScrollViewProps, View } from "react-native";
-import { AppBottomSheetProps } from "./types";
-import useStyles from "./useStyles";
+import { AppBottomSheetProps } from "./AppBottomSheet.types";
+import useAppBottomSheetStyles from "./useAppBottomSheetStyles";
 
 const AppBottomSheet = (props: AppBottomSheetProps) => {
   const { title, description, children, bottomSheetProps, ref } = props;
 
-  const { styles } = useStyles();
+  const { styles } = useAppBottomSheetStyles();
 
   const snapPoints = useMemo(() => ["25%", "50%"], []);
 
@@ -90,7 +90,7 @@ const Scroll = ({
   children,
   ...rest
 }: ComponentProps<typeof BottomSheetScrollView>) => {
-  const { styles } = useStyles();
+  const { styles } = useAppBottomSheetStyles();
   return (
     <BottomSheetScrollView
       style={[styles.content, style]}
@@ -107,7 +107,7 @@ const List = <T,>({
   contentContainerStyle,
   ...rest
 }: FlashListProps<T>) => {
-  const { styles } = useStyles();
+  const { styles } = useAppBottomSheetStyles();
   return (
     // BottomSheetScrollView as the scroller keeps scrolling in sync with the sheet's gestures
     <FlashList
@@ -122,7 +122,7 @@ const List = <T,>({
 };
 
 const Content = ({ style, children, ...rest }: ComponentProps<typeof View>) => {
-  const { styles } = useStyles();
+  const { styles } = useAppBottomSheetStyles();
   return (
     <View style={[styles.content, styles.contentContainer, style]} {...rest}>
       {children}

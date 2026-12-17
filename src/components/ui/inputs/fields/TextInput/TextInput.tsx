@@ -6,10 +6,10 @@ import {
 import { useState } from "react";
 import { Pressable, TextInput as RNTextInput } from "react-native";
 import FieldWrapper from "../shared/FieldWrapper";
-import { fieldCurrentStatus } from "../shared/helpers";
-import { StatusType } from "../shared/types";
+import { fieldCurrentStatus } from "../shared/shared.helpers";
+import { StatusType } from "../shared/shared.types";
 import useSharedStyles from "../shared/useSharedStyles";
-import { TextInputProps } from "./types";
+import { TextInputProps } from "./TextInput.types";
 
 const TextInput = ({
   label,

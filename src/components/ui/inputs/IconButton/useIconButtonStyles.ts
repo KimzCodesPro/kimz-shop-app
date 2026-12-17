@@ -2,10 +2,13 @@ import { opacity, radius } from "@/constants";
 import { useTheme } from "@/hooks";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
-import { getIconButtonColors } from "./helpers";
-import { IconButtonVariant } from "./types";
+import { getIconButtonColors } from "./IconButton.helpers";
+import { IconButtonVariant } from "./IconButton.types";
 
-const useStyle = (variant: IconButtonVariant, disabled?: boolean) => {
+const useIconButtonStyles = (
+  variant: IconButtonVariant,
+  disabled?: boolean,
+) => {
   const colors = useTheme();
 
   const currentVariantColor = getIconButtonColors(colors, variant);
@@ -27,4 +30,4 @@ const useStyle = (variant: IconButtonVariant, disabled?: boolean) => {
   return { styles, iconColor: currentVariantColor.icon };
 };
 
-export default useStyle;
+export default useIconButtonStyles;

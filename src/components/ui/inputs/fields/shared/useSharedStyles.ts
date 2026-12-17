@@ -2,8 +2,8 @@ import { radius, spacing } from "@/constants";
 import { useFontStyles, useTheme, useTranslation } from "@/hooks";
 import { VS } from "@/utils";
 import { Platform, StyleSheet } from "react-native";
-import { getFieldColors } from "./helpers";
-import { StatusType } from "./types";
+import { getFieldColors } from "./shared.helpers";
+import { StatusType } from "./shared.types";
 
 const useSharedStyles = (currentStatus: StatusType) => {
   const colors = useTheme();

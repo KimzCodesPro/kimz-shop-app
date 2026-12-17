@@ -1,5 +1,5 @@
 import { ColorValue, StyleProp, ViewStyle } from "react-native";
-import { ICON_SIZES } from "./constants";
+import { ICON_SIZES } from "./Icon.constants";
 import iconMap from "./components/iconMap";
 
 export type IconName = keyof typeof iconMap;

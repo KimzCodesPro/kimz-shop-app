@@ -2,8 +2,8 @@ import Icon from "@/components/icons";
 import { useEffect, useState } from "react";
 import { TouchableOpacity, View } from "react-native";
 import { Typography } from "../../typography";
-import { QuantityStepperProps } from "./types";
-import useStyles from "./useStyles";
+import { QuantityStepperProps } from "./QuantityStepper.types";
+import useQuantityStepperStyles from "./useQuantityStepperStyles";
 
 const QuantityStepper = ({
   size = "md",
@@ -12,7 +12,7 @@ const QuantityStepper = ({
   currentQuantity,
 }: QuantityStepperProps) => {
   const [quantity, setQuantity] = useState(startQuantity);
-  const { styles, colors, iconSize } = useStyles(size);
+  const { styles, colors, iconSize } = useQuantityStepperStyles(size);
 
   useEffect(() => {
     currentQuantity?.(quantity);

@@ -1,6 +1,6 @@
 import { IconName } from "@/components/icons";
 import { TextInputProps as RNTextInputProps } from "react-native";
-import { FieldProps } from "../shared/types";
+import { FieldProps } from "../shared/shared.types";
 
 type TextInputTypePros =
   | { type?: "text"; icon: IconName; clearInput?: () => void }

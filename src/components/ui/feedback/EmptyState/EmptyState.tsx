@@ -3,9 +3,9 @@ import Button from "../../inputs/Button/Button";
 import Typography from "../../typography/Typography/Typography";
 import StatusHalo from "../StatusHalo/StatusHalo";
 
-import { EMPTY_STATE_ICON } from "./constants";
-import { EmptyStateProps } from "./types";
-import useStyles from "./useStyles";
+import { EMPTY_STATE_ICON } from "./EmptyState.constants";
+import { EmptyStateProps } from "./EmptyState.types";
+import useEmptyStateStyles from "./useEmptyStateStyles";
 
 const EmptyState = ({
   type,
@@ -15,7 +15,7 @@ const EmptyState = ({
   actionBtn,
   style,
 }: EmptyStateProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useEmptyStateStyles();
 
   return (
     <View style={[styles.container, style]}>

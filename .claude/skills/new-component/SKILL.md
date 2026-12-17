@@ -1,6 +1,6 @@
 ---
 name: new-component
-description: Scaffold a new React Native component following this project's conventions (Name.tsx + types.ts + useStyles.ts, registered in the parent barrel index.ts). Use when the user runs /new-component <ComponentName> <parent-path>.
+description: Scaffold a new React Native component following this project's conventions (Name.tsx + Name.types.ts + useNameStyles.ts or Name.styles.ts, registered in the parent barrel index.ts). Use when the user runs /new-component <ComponentName> <parent-path>.
 argument-hint: <ComponentName> <parent-path>
 disable-model-invocation: true
 ---
@@ -18,7 +18,9 @@ If either argument is missing, ask the user for it before doing anything.
 
 1. Resolve `<parent-path>/<ComponentName>/`. If that folder already exists, stop and tell the user — never overwrite.
 2. If the parent folder doesn't exist, create it.
-3. Create the three files below, replacing `ComponentName` with the real name.
+3. Create the component, its types file and **one** styles file from the templates below, replacing `ComponentName` with the real name everywhere, including file names and the hook name. Pick the styles file by what the styles need:
+   - `useComponentNameStyles.ts` (default): the styles use a hook, such as theme colors or fonts, or depend on props or state.
+   - `ComponentName.styles.ts`: static styles only, with no hooks.
 4. Barrel export: if `<parent-path>/index.ts` exists, add
    `export { default as ComponentName } from "./ComponentName/ComponentName";`
    and keep the export lines sorted alphabetically. If no `index.ts` exists, create one with just that line.
@@ -27,7 +29,7 @@ If either argument is missing, ask the user for it before doing anything.
 
 ## File templates
 
-### `ComponentName/types.ts`
+### `ComponentName/ComponentName.types.ts`
 
 ```ts
 import { StyleProp, ViewStyle } from "react-native";
@@ -37,13 +39,13 @@ export type ComponentNameProps = {
 };
 ```
 
-### `ComponentName/useStyles.ts`
+### `ComponentName/useComponentNameStyles.ts` (default)
 
 ```ts
 import { useTheme } from "@/hooks";
 import { StyleSheet } from "react-native";
 
-const useStyles = () => {
+const useComponentNameStyles = () => {
   const colors = useTheme();
   const styles = StyleSheet.create({
     container: {},
@@ -52,18 +54,32 @@ const useStyles = () => {
   return { styles, colors };
 };
 
-export default useStyles;
+export default useComponentNameStyles;
 ```
+
+### `ComponentName/ComponentName.styles.ts` (static styles only)
+
+```ts
+import { StyleSheet } from "react-native";
+
+const styles = StyleSheet.create({
+  container: {},
+});
+
+export default styles;
+```
+
+With this file, the component uses `import styles from "./ComponentName.styles";` and has no hook call.
 
 ### `ComponentName/ComponentName.tsx`
 
 ```tsx
 import { View } from "react-native";
-import { ComponentNameProps } from "./types";
-import useStyles from "./useStyles";
+import { ComponentNameProps } from "./ComponentName.types";
+import useComponentNameStyles from "./useComponentNameStyles";
 
 const ComponentName = ({ style }: ComponentNameProps) => {
-  const { styles } = useStyles();
+  const { styles } = useComponentNameStyles();
   return <View style={[styles.container, style]} />;
 };
 
@@ -72,8 +88,9 @@ export default ComponentName;
 
 ## Conventions to keep
 
-- Arrow-function component with a **default export**; props type named `<ComponentName>Props` in `types.ts`.
-- Styles live in a `useStyles` hook that reads the theme via `useTheme()` from `@/hooks` and returns `{ styles, colors }`.
+- Arrow-function component with a **default export**; props type named `<ComponentName>Props` in `<ComponentName>.types.ts`.
+- Styles that need the theme live in a `use<ComponentName>Styles` hook that reads it via `useTheme()` from `@/hooks` and returns `{ styles, colors }`. A `use` prefix always means a hook; static styles go in `<ComponentName>.styles.ts`.
+- Add `<ComponentName>.constants.ts` and `<ComponentName>.helpers.ts` only when the component needs them.
 - Use `@/` path aliases. For sizing use `HS`/`VS` from `@/utils`, and `spacing` / `radius` from `@/constants/*` — no hard-coded magic numbers once real styles are added.
 - Root style key is `container`; always merge the optional `style` prop last.
 - If the user describes what the component should do, flesh out props/JSX/styles accordingly instead of leaving the bare template.

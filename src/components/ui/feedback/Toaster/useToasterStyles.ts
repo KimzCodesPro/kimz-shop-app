@@ -4,9 +4,9 @@ import { useTheme } from "@/hooks";
 import { ToastType } from "@/types";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
-import { getToasterColors } from "./helpers";
+import { getToasterColors } from "./Toaster.helpers";
 
-const useStyles = (type: ToastType) => {
+const useToasterStyles = (type: ToastType) => {
   const colors = useTheme();
   const toasterColors = getToasterColors(colors, type);
 
@@ -51,4 +51,4 @@ const useStyles = (type: ToastType) => {
   return { styles, colors, toasterColors };
 };
 
-export default useStyles;
+export default useToasterStyles;

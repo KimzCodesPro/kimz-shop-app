@@ -1,10 +1,10 @@
 import { useTheme } from "@/hooks";
 import { spacing } from "@/constants";
 import { StyleSheet } from "react-native";
-import { getUserGreetingTypography } from "./helpers";
-import { UserGreetingProps } from "./types";
+import { getUserGreetingTypography } from "./UserGreeting.helpers";
+import { UserGreetingProps } from "./UserGreeting.types";
 
-const useStyles = (size: UserGreetingProps["size"]) => {
+const useUserGreetingStyles = (size: UserGreetingProps["size"]) => {
   const colors = useTheme();
 
   const typography = getUserGreetingTypography(colors, size);
@@ -24,4 +24,4 @@ const useStyles = (size: UserGreetingProps["size"]) => {
   return { styles, colors, typography };
 };
 
-export default useStyles;
+export default useUserGreetingStyles;

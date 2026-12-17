@@ -1,11 +1,11 @@
 import Icon from "@/components/icons";
 import { View } from "react-native";
 import { Typography } from "../../typography";
-import { RowNavTrailingProps } from "./types";
-import useStyles from "./useStyles";
+import { RowNavTrailingProps } from "./RowNav.types";
+import useRowNavStyles from "./useRowNavStyles";
 
 const RowNavTrailing = ({ trailing, trailingValue }: RowNavTrailingProps) => {
-  const { styles, colors } = useStyles();
+  const { styles, colors } = useRowNavStyles();
   if (trailing === "noChevron") return null;
 
   return (

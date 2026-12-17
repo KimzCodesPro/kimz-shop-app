@@ -2,7 +2,7 @@ import Icon from "@/components/icons";
 import { useTheme } from "@/hooks";
 import { Pressable } from "react-native";
 import { Typography } from "../../../typography";
-import { DropdownListProps } from "./types";
+import { DropdownListProps } from "./Dropdown.types";
 
 const DropdownList = ({
   options,

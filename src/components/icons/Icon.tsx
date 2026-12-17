@@ -1,8 +1,8 @@
 import { useTranslation } from "@/hooks";
 import { Text, View } from "react-native";
 import iconMap from "./components/iconMap";
-import { ICON_SIZES } from "./constants";
-import { IconProps } from "./types";
+import { ICON_SIZES } from "./Icon.constants";
+import { IconProps } from "./Icon.types";
 
 const Icon = ({
   name,

@@ -1,4 +1,4 @@
-import { StatusVariant } from "@/types/theme";
+import { StatusVariant } from "@/types/theme.types";
 import { StyleProp, ViewStyle } from "react-native";
 
 export type PaymentCardProps = {

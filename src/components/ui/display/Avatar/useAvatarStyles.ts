@@ -2,7 +2,7 @@ import { useTheme } from "@/hooks";
 import { radius } from "@/constants";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
-import { Sizes } from "./types";
+import { Sizes } from "./Avatar.types";
 
 const sizes = {
   sm: {
@@ -19,7 +19,7 @@ const sizes = {
   },
 } as const;
 
-const useStyles = (size: Sizes) => {
+const useAvatarStyles = (size: Sizes) => {
   const colors = useTheme();
 
   const styles = StyleSheet.create({
@@ -56,4 +56,4 @@ const useStyles = (size: Sizes) => {
   return { styles, colors };
 };
 
-export default useStyles;
+export default useAvatarStyles;

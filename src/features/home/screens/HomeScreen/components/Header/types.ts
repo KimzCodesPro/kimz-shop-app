@@ -1,4 +1,4 @@
-import { UserGreetingProps } from "@/components/ui/display/UserGreeting/types";
+import { UserGreetingProps } from "@/components/ui/display/UserGreeting/UserGreeting.types";
 import { StyleProp, ViewStyle } from "react-native";
 
 export type HeaderProps = Omit<UserGreetingProps, "size"> & {

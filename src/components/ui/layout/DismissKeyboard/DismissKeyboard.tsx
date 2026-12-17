@@ -1,5 +1,5 @@
 import { Keyboard, Pressable } from "react-native";
-import { DismissKeyboardProps } from "./types";
+import { DismissKeyboardProps } from "./DismissKeyboard.types";
 
 // Wrap a screen so tapping any empty area blurs the focused input and hides the
 // keyboard. Interactive children (buttons, inputs) still handle their own taps.

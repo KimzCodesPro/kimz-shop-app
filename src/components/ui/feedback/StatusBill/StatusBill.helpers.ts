@@ -1,5 +1,5 @@
 import { StatusVariant, ThemePalette } from "@/types";
-import { StatusBillVariant } from "./types";
+import { StatusBillVariant } from "./StatusBill.types";
 
 // Returns the border, background and text colors for one variant + color.
 export const getStatusBillColors = (

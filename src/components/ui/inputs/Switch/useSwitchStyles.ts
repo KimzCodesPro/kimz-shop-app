@@ -3,7 +3,7 @@ import { useTheme } from "@/hooks";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
 
-const useStyles = (enabled: boolean, disabled?: boolean) => {
+const useSwitchStyles = (enabled: boolean, disabled?: boolean) => {
   const colors = useTheme();
   const styles = StyleSheet.create({
     track: {
@@ -28,4 +28,4 @@ const useStyles = (enabled: boolean, disabled?: boolean) => {
   return { styles };
 };
 
-export default useStyles;
+export default useSwitchStyles;

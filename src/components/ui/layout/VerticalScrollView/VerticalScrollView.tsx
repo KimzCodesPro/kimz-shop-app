@@ -1,6 +1,6 @@
 import { ScrollView, StyleSheet } from "react-native";
-import { CONTENT_BOTTOM_GAP } from "../ScreenLayout/constants";
-import { VerticalScrollViewProps } from "./types";
+import { CONTENT_BOTTOM_GAP } from "../ScreenLayout/ScreenLayout.constants";
+import { VerticalScrollViewProps } from "./VerticalScrollView.types";
 
 // Project defaults for every vertical scrollable surface. Any prop can be
 // overridden by the caller since props are spread after the defaults.

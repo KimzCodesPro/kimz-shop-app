@@ -4,7 +4,7 @@ import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-const useStyles = (focused?: boolean) => {
+const useCustomBottomTabStyles = (focused?: boolean) => {
   const colors = useTheme();
   // The headless <Tabs /> has no built-in safe area handling, so the bottom
   // inset has to be reserved by hand.
@@ -66,4 +66,4 @@ const useStyles = (focused?: boolean) => {
   return { styles, colors, focusedColor };
 };
 
-export default useStyles;
+export default useCustomBottomTabStyles;

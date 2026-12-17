@@ -2,8 +2,8 @@ import Icon from "@/components/icons";
 import { Pressable, View } from "react-native";
 import { Typography } from "../../typography";
 import RowNavTrailing from "./RowNavTrailing";
-import { RowNavProps } from "./types";
-import useStyles from "./useStyles";
+import { RowNavProps } from "./RowNav.types";
+import useRowNavStyles from "./useRowNavStyles";
 
 const RowNav = ({
   variant = "default",
@@ -13,7 +13,7 @@ const RowNav = ({
   onPress,
   ...trailingProps
 }: RowNavProps) => {
-  const { styles, itemColor } = useStyles(variant);
+  const { styles, itemColor } = useRowNavStyles(variant);
 
   return (
     <Pressable style={[styles.container, style]} onPress={onPress}>

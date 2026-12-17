@@ -1,4 +1,4 @@
-import { AddressTypes } from "@/components/ui/card/AddressCard/types";
+import { AddressTypes } from "@/components/ui/card/AddressCard/AddressCard.types";
 import { StyleProp, ViewStyle } from "react-native";
 
 export type ShippingAddressProps = {

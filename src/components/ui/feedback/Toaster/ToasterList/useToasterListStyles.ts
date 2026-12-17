@@ -3,7 +3,7 @@ import { useTheme } from "@/hooks";
 import { StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-const useStyles = () => {
+const useToasterListStyles = () => {
   const colors = useTheme();
   const insets = useSafeAreaInsets();
 
@@ -21,4 +21,4 @@ const useStyles = () => {
   return { styles, colors };
 };
 
-export default useStyles;
+export default useToasterListStyles;

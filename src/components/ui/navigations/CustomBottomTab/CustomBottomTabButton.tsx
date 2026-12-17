@@ -1,9 +1,9 @@
 import Icon from "@/components/icons";
 import Typography from "@/components/ui/typography/Typography/Typography";
 import { Pressable, View } from "react-native";
-import { MAX_BADGE_COUNT } from "./constants";
-import { CustomBottomTabButtonProps } from "./types";
-import useStyles from "./useStyles";
+import { MAX_BADGE_COUNT } from "./CustomBottomTab.constants";
+import { CustomBottomTabButtonProps } from "./CustomBottomTab.types";
+import useCustomBottomTabStyles from "./useCustomBottomTabStyles";
 
 /**
  * Rendered through `<TabTrigger asChild />`, which hands down `isFocused`,
@@ -23,7 +23,7 @@ const CustomBottomTabButton = ({
   style: _style,
   ...rest
 }: CustomBottomTabButtonProps) => {
-  const { styles, colors, focusedColor } = useStyles(isFocused);
+  const { styles, colors, focusedColor } = useCustomBottomTabStyles(isFocused);
   const showBadge = badge > MAX_BADGE_COUNT ? `${MAX_BADGE_COUNT}+` : badge;
 
   // "9+" is a visual truncation, so announce the real count instead.

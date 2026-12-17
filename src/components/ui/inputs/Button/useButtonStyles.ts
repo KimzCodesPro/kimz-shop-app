@@ -2,10 +2,14 @@ import { opacity, radius, spacing } from "@/constants";
 import { useTheme } from "@/hooks";
 import { VS } from "@/utils";
 import { StyleSheet } from "react-native";
-import { getButtonColors } from "./helpers";
-import { SizeType, VariantType } from "./types";
+import { getButtonColors } from "./Button.helpers";
+import { SizeType, VariantType } from "./Button.types";
 
-const useStyle = (size: SizeType, variant: VariantType, disabled?: boolean) => {
+const useButtonStyles = (
+  size: SizeType,
+  variant: VariantType,
+  disabled?: boolean,
+) => {
   const colors = useTheme();
   const buttonHeight = size === "sm" ? VS(39) : VS(49);
 
@@ -31,4 +35,4 @@ const useStyle = (size: SizeType, variant: VariantType, disabled?: boolean) => {
   return { styles, typographyColor: currentVariantColors.typography };
 };
 
-export default useStyle;
+export default useButtonStyles;

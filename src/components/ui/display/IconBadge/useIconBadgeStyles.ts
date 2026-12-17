@@ -3,9 +3,9 @@ import { useTheme } from "@/hooks";
 import { StatusVariant } from "@/types";
 import { HS } from "@/utils";
 import { StyleSheet } from "react-native";
-import { getIconBadgeColor } from "./helpers";
+import { getIconBadgeColor } from "./IconBadge.helpers";
 
-const useStyles = (variant: Exclude<StatusVariant, "secondary">) => {
+const useIconBadgeStyles = (variant: Exclude<StatusVariant, "secondary">) => {
   const colors = useTheme();
 
   const iconColor = getIconBadgeColor(colors, variant);
@@ -24,4 +24,4 @@ const useStyles = (variant: Exclude<StatusVariant, "secondary">) => {
   return { styles, colors, iconColor };
 };
 
-export default useStyles;
+export default useIconBadgeStyles;

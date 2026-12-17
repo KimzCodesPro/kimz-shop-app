@@ -1,4 +1,4 @@
-import { RowNavProps } from "@/components/ui/list/RowNav/types";
+import { RowNavProps } from "@/components/ui/list/RowNav/RowNav.types";
 
 export type PageNavigationSection = {
   title: string;

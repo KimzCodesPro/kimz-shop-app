@@ -2,7 +2,7 @@ import { useTranslation } from "@/hooks";
 import IconBadge from "../../display/IconBadge/IconBadge";
 import StatusBill from "../../feedback/StatusBill/StatusBill";
 import InfoCard from "../InfoCard/InfoCard";
-import { PaymentCardProps } from "./types";
+import { PaymentCardProps } from "./PaymentCard.types";
 
 const PaymentCard = ({
   cardNumber,

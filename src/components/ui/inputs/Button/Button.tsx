@@ -1,9 +1,9 @@
 import Icon from "@/components/icons";
 import { Typography } from "@/components/ui/typography";
 import { ActivityIndicator, Pressable } from "react-native";
-import { BUTTON_TYPOGRAPHY_VARIANT } from "./constants";
-import { ButtonProps } from "./types";
-import useStyles from "./useStyles";
+import { BUTTON_TYPOGRAPHY_VARIANT } from "./Button.constants";
+import { ButtonProps } from "./Button.types";
+import useButtonStyles from "./useButtonStyles";
 
 const Button = ({
   title,
@@ -19,7 +19,7 @@ const Button = ({
 
   const isDisabled = disabled || isLoading;
 
-  const { styles, typographyColor } = useStyles(size, variant, isDisabled);
+  const { styles, typographyColor } = useButtonStyles(size, variant, isDisabled);
 
   return (
     <Pressable

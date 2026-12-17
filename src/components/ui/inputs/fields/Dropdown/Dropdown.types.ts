@@ -1,6 +1,6 @@
 import { IconName } from "@/components/icons";
 import { StyleProp, ViewStyle } from "react-native";
-import { FieldProps } from "../shared/types";
+import { FieldProps } from "../shared/shared.types";
 
 export type DropdownOption = {
   label: string;

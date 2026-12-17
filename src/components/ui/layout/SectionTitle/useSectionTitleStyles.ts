@@ -1,7 +1,7 @@
 import { useTheme } from "@/hooks";
 import { StyleSheet } from "react-native";
 
-const useStyles = () => {
+const useSectionTitleStyles = () => {
   const colors = useTheme();
 
   const styles = StyleSheet.create({
@@ -15,4 +15,4 @@ const useStyles = () => {
   return { styles, colors };
 };
 
-export default useStyles;
+export default useSectionTitleStyles;

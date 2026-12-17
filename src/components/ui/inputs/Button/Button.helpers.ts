@@ -1,5 +1,5 @@
 import { ThemePalette } from "@/types";
-import { VariantType } from "./types";
+import { VariantType } from "./Button.types";
 
 // Built inside a function because the values come from the resolved theme,
 // so they can only be read once useTheme has run.

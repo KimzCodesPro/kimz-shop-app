@@ -1,4 +1,4 @@
-import { ADDRESS_TYPE_CONFIG } from "@/components/ui/card/AddressCard/constants";
+import { ADDRESS_TYPE_CONFIG } from "@/components/ui/card/AddressCard/AddressCard.constants";
 import { useTheme, useTranslation } from "@/hooks";
 import Icon from "@/components/icons";
 import { IconBadge } from "@/components/ui/display";

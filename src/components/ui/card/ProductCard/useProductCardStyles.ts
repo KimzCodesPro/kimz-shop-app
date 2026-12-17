@@ -2,10 +2,10 @@ import { radius, spacing } from "@/constants";
 import { useTheme } from "@/hooks";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
-import { IMAGE_HEIGHT } from "./constants";
-import { ProductCardImageHeight } from "./types";
+import { IMAGE_HEIGHT } from "./ProductCard.constants";
+import { ProductCardImageHeight } from "./ProductCard.types";
 
-const useStyles = (imageHeight: ProductCardImageHeight) => {
+const useProductCardStyles = (imageHeight: ProductCardImageHeight) => {
   const colors = useTheme();
 
   const styles = StyleSheet.create({
@@ -56,4 +56,4 @@ const useStyles = (imageHeight: ProductCardImageHeight) => {
   return { styles, colors };
 };
 
-export default useStyles;
+export default useProductCardStyles;

@@ -3,8 +3,8 @@ import { Typography } from "@/components/ui/typography";
 import { useTranslation } from "@/hooks/";
 import { Image } from "expo-image";
 import { Pressable, View } from "react-native";
-import { PromoBannerCardProps } from "./types";
-import useStyles from "./useStyles";
+import { PromoBannerCardProps } from "./PromoBannerCard.types";
+import usePromoBannerCardStyles from "./usePromoBannerCardStyles";
 
 const PromoBannerCard = ({
   title,
@@ -14,7 +14,7 @@ const PromoBannerCard = ({
   style,
 }: PromoBannerCardProps) => {
   const { t } = useTranslation();
-  const { styles, colors } = useStyles();
+  const { styles, colors } = usePromoBannerCardStyles();
 
   return (
     <Pressable onPress={onPress} style={[styles.container, style]}>

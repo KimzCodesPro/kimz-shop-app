@@ -1,4 +1,4 @@
-// Raw numbers — useStyles runs them through HS/VS. `icon` is an Icon size.
+// Raw numbers — useQuantityStepperStyles runs them through HS/VS. `icon` is an Icon size.
 export const QUANTITY_STEPPER_SIZE = {
   sm: {
     width: 70,

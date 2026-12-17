@@ -1,10 +1,10 @@
 import Icon from "@/components/icons";
 import { View } from "react-native";
-import { IconBadgeProps } from "./types";
-import useStyles from "./useStyles";
+import { IconBadgeProps } from "./IconBadge.types";
+import useIconBadgeStyles from "./useIconBadgeStyles";
 
 const IconBadge = ({ icon, variant = "info", style }: IconBadgeProps) => {
-  const { styles, iconColor } = useStyles(variant);
+  const { styles, iconColor } = useIconBadgeStyles(variant);
 
   return (
     <View style={[styles.container, style]}>
