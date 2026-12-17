@@ -15,7 +15,7 @@ Files that belong to a component live in its folder and carry its name, in the s
 | `Button.styles.ts` | Static styles only: a plain `StyleSheet.create`, no hooks |
 | `useButtonStyles.ts` | A hook that returns styles (theme, fonts, props or state) |
 
-- Create only the files a component needs.
+- `/new-component` scaffolds the types, constants, helpers and one styles file. Existing components do not need empty files added.
 - A `use` prefix always means a hook. Name the hook the same as its file: `useButtonStyles`, not `useStyles`.
 - If static styles start needing a hook, rename `Button.styles.ts` to `useButtonStyles.ts`.
 - In a folder shared by several components, use the folder's name: `shared.types.ts`, `useSharedStyles.ts`.
