@@ -11,9 +11,7 @@ const ChangePasswordScreen = () => {
   return (
     <ScreenLayout
       dismissKeyboardOnTap
-      renderTopBar={() => (
-        <TopBar title={t("common_changePassword")} goBack />
-      )}
+      renderTopBar={() => <TopBar title={t("common_changePassword")} goBack />}
     >
       <View style={styles.form}>
         <TextInput

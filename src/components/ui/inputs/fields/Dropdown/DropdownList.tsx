@@ -32,12 +32,7 @@ const DropdownList = ({
             >
               {option.label}
             </Typography>
-            {isSelected && (
-              <Icon
-                name="check"
-                color={colors.primary.base}
-              />
-            )}
+            {isSelected && <Icon name="check" color={colors.primary.base} />}
           </Pressable>
         );
       })}

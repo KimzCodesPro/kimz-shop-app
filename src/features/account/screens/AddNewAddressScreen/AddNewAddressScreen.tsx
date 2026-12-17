@@ -12,7 +12,9 @@ const AddNewAddressScreen = () => {
   return (
     <ScreenLayout
       scrollable
-      renderTopBar={() => <TopBar title={t("account_addAddressTitle")} goBack />}
+      renderTopBar={() => (
+        <TopBar title={t("account_addAddressTitle")} goBack />
+      )}
     >
       <View style={styles.form}>
         <Dropdown

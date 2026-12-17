@@ -25,11 +25,7 @@ const Avatar = ({
       {enableUploader && size === "lg" && (
         <View style={styles.uploaderRing}>
           <View style={styles.uploader}>
-            <Icon
-              name="camera"
-              size="md"
-              color={colors.foreground.contrast}
-            />
+            <Icon name="camera" size="md" color={colors.foreground.contrast} />
           </View>
         </View>
       )}

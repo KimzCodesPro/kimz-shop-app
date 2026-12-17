@@ -12,8 +12,5 @@ export type TypographyProps = {
   textTransform?: "none" | "capitalize" | "uppercase" | "lowercase";
   textAlign?: "left" | "right" | "center";
   textDecorationLine?:
-    | "none"
-    | "underline"
-    | "line-through"
-    | "underline line-through";
+    "none" | "underline" | "line-through" | "underline line-through";
 } & Omit<TextProps, "children">;

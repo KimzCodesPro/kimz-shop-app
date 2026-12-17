@@ -2,6 +2,7 @@ import { Button, QuantityStepper } from "@/components/ui/inputs";
 import { Divider } from "@/components/ui/layout";
 import { Typography } from "@/components/ui/typography";
 import { useTranslation } from "@/hooks";
+import { formatPrice } from "@/utils";
 import { View } from "react-native";
 import { StickyFooterProps } from "./StickyFooter.types";
 import useStickyFooterStyles from "./useStickyFooterStyles";
@@ -40,12 +41,12 @@ const StickyFooter = ({
               variant="smallRegular"
               color={colors.foreground.tertiary}
             >
-              {`${t("itemDetails_total")} ($${unitPrice.toFixed(2)} × ${quantity})`}
+              {`${t("itemDetails_total")} (${formatPrice(unitPrice)} × ${quantity})`}
             </Typography>
-            {/* "$ 149.00" + crossed-out "$ 186.25" when discounted */}
+            {/* "$149.00" + crossed-out "$186.25" when discounted */}
             <View style={styles.totalPriceRow}>
               <Typography variant="largeBold" color={colors.foreground.primary}>
-                {`$ ${totalPrice.toFixed(2)}`}
+                {formatPrice(totalPrice)}
               </Typography>
               {!!originalTotalPrice && (
                 <Typography
@@ -53,7 +54,7 @@ const StickyFooter = ({
                   textDecorationLine="line-through"
                   color={colors.foreground.tertiary}
                 >
-                  {`$ ${originalTotalPrice.toFixed(2)}`}
+                  {formatPrice(originalTotalPrice)}
                 </Typography>
               )}
             </View>

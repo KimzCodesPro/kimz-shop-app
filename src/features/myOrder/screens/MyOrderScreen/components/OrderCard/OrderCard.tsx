@@ -4,6 +4,7 @@ import { Typography } from "@/components/ui/typography";
 import { useTranslation } from "@/hooks";
 import { CardWrapper } from "@/components/ui/card";
 import { ORDER_STATUS_CONFIG } from "@/features/myOrder/constants";
+import { formatPrice } from "@/utils";
 import { Image } from "expo-image";
 import { View } from "react-native";
 import { OrderCardProps } from "./OrderCard.types";
@@ -89,7 +90,7 @@ const OrderCard = ({
           {t("common_total")}
         </Typography>
         <Typography variant="mediumBold" color={colors.primary.base}>
-          ${total}
+          {formatPrice(total)}
         </Typography>
       </View>
 

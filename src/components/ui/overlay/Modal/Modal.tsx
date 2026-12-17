@@ -19,11 +19,7 @@ const Modal = ({
         <View style={styles.content}>
           {closeModal && (
             <Pressable style={styles.contentCloseBTN} onPress={closeModal}>
-              <Icon
-                name="close"
-                size="md"
-                color={colors.foreground.primary}
-              />
+              <Icon name="close" size="md" color={colors.foreground.primary} />
             </Pressable>
           )}
           <View style={styles.contentHeader}>

@@ -8,8 +8,4 @@ export type ThemeColors = typeof colors;
 export type ThemePalette = ThemeColors["light"];
 
 export type StatusVariant =
-  | "success"
-  | "warning"
-  | "danger"
-  | "info"
-  | "secondary";
+  "success" | "warning" | "danger" | "info" | "secondary";

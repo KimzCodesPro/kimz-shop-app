@@ -1,4 +1,5 @@
 import { useTranslation } from "@/hooks";
+import { formatPrice } from "@/utils";
 import { Image } from "expo-image";
 import { View } from "react-native";
 import Typography from "../../typography/Typography/Typography";
@@ -49,7 +50,7 @@ const ProductLineItemCard = ({ item, style }: ProductLineItemCardProps) => {
         color={colors.foreground.primary}
         style={styles.price}
       >
-        $ {item.price.toFixed(2)}
+        {formatPrice(item.price)}
       </Typography>
     </CardWrapper>
   );

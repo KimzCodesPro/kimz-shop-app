@@ -19,7 +19,11 @@ const Button = ({
 
   const isDisabled = disabled || isLoading;
 
-  const { styles, typographyColor } = useButtonStyles(size, variant, isDisabled);
+  const { styles, typographyColor } = useButtonStyles(
+    size,
+    variant,
+    isDisabled,
+  );
 
   return (
     <Pressable
@@ -30,9 +34,7 @@ const Button = ({
       {isLoading ? (
         <ActivityIndicator size="small" color={typographyColor} />
       ) : (
-        icon && (
-          <Icon name={icon} size="md" color={typographyColor} />
-        )
+        icon && <Icon name={icon} size="md" color={typographyColor} />
       )}
       <Typography
         variant={BUTTON_TYPOGRAPHY_VARIANT[size]}

@@ -9,7 +9,6 @@ type TopBarBaseProps = {
 };
 
 type TopBarBackProps =
-  | { goBack?: false; forceBack?: never }
-  | { goBack: true; forceBack?: Href };
+  { goBack?: false; forceBack?: never } | { goBack: true; forceBack?: Href };
 
 export type TopBarProps = TopBarBaseProps & TopBarBackProps;

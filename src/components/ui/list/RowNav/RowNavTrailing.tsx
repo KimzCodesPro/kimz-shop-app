@@ -19,11 +19,7 @@ const RowNavTrailing = ({ trailing, trailingValue }: RowNavTrailingProps) => {
           {trailingValue}
         </Typography>
       )}
-      <Icon
-        name="chevron-right"
-        color={colors.foreground.tertiary}
-        flipOnRTL
-      />
+      <Icon name="chevron-right" color={colors.foreground.tertiary} flipOnRTL />
     </View>
   );
 };

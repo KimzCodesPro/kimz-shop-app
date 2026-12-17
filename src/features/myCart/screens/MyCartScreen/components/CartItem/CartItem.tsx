@@ -1,6 +1,7 @@
 import { productPlaceholder } from "@/assets/images";
 import { CheckBox, QuantityStepper } from "@/components/ui/inputs";
 import { Typography } from "@/components/ui/typography";
+import { formatPrice } from "@/utils";
 import { Image } from "expo-image";
 import { Pressable, View } from "react-native";
 import type { CartItemProps } from "./CartItem.types";
@@ -62,7 +63,7 @@ const CartItem = ({
             currentQuantity={onQuantityChangeHandler}
           />
           <Typography variant="mediumBold" color={colors.foreground.primary}>
-            $ {price}
+            {formatPrice(price)}
           </Typography>
         </View>
       </View>

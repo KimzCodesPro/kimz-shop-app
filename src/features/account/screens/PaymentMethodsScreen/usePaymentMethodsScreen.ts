@@ -11,8 +11,11 @@ const usePaymentMethodsScreen = () => {
   const paymentBottomSheetRef = useRef<BottomSheetRef | null>(null);
 
   // first payment method is the default when the screen opens
-  const [defaultPaymentMethodId, setDefaultPaymentMethodId] = useState<string>("1");
-  const [selectedPaymentMethodId, setSelectedPaymentMethodId] = useState<string | null>(null);
+  const [defaultPaymentMethodId, setDefaultPaymentMethodId] =
+    useState<string>("1");
+  const [selectedPaymentMethodId, setSelectedPaymentMethodId] = useState<
+    string | null
+  >(null);
 
   const selectedPaymentMethodInfo = paymentMethodsList.find(
     (item) => item.id === selectedPaymentMethodId,

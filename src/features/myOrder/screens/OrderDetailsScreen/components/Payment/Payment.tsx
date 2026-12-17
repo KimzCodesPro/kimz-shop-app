@@ -11,11 +11,7 @@ const Payment = ({ style, type, cardNumber }: PaymentProps) => {
   return (
     <CardWrapper style={[styles.container, style]}>
       <View style={styles.iconContainer}>
-        <Icon
-          name="credit-card"
-          size="sm"
-          color={colors.primary.pressed}
-        />
+        <Icon name="credit-card" size="sm" color={colors.primary.pressed} />
       </View>
       <Typography color={colors.foreground.primary} variant="smallBold">
         {type} · •••• {cardNumber}

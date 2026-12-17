@@ -11,10 +11,7 @@ const ETABanner = ({ title, subTitle, style }: ETABannerProps) => {
   return (
     <CardWrapper style={[styles.container, style]}>
       <View style={styles.iconContainer}>
-        <Icon
-          name="truck"
-          color={colors.primary.pressed}
-        />
+        <Icon name="truck" color={colors.primary.pressed} />
       </View>
 
       <View style={styles.info}>

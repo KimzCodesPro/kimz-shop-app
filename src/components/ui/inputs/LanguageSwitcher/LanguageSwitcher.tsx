@@ -38,11 +38,7 @@ const LanguageSwitcher = ({ style }: LanguageSwitcherProps) => {
         style={[styles.switcherContainer, style]}
         onPress={() => languageBottomSheetRef.current?.present()}
       >
-        <Icon
-          size="sm"
-          name="world"
-          color={colors.foreground.secondary}
-        />
+        <Icon size="sm" name="world" color={colors.foreground.secondary} />
         <Typography variant="smallBold" color={colors.foreground.secondary}>
           {t(LANGUAGE_SWITCHER_LABEL[language])}
         </Typography>

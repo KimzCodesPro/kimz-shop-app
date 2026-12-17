@@ -1,4 +1,3 @@
-
 export type ThemeSelectorOption = {
   label: string;
   value: string;

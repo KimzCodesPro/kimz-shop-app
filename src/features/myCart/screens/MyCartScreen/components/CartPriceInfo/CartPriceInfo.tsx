@@ -1,6 +1,7 @@
 import { Divider } from "@/components/ui/layout";
 import { Typography } from "@/components/ui/typography";
 import { useTranslation } from "@/hooks";
+import { formatPrice } from "@/utils";
 import { View } from "react-native";
 import { CartPriceInfoProps } from "./CartPriceInfo.types";
 import useCartPriceInfoStyles from "./useCartPriceInfoStyles";
@@ -17,7 +18,7 @@ const CartPriceInfo = ({ subtotal, shipping, total }: CartPriceInfoProps) => {
           {t("common_subtotal")}
         </Typography>
         <Typography variant="normalBold" color={colors.foreground.primary}>
-          $ {subtotal.toFixed(2)}
+          {formatPrice(subtotal)}
         </Typography>
       </View>
       {/* shipping */}
@@ -26,7 +27,7 @@ const CartPriceInfo = ({ subtotal, shipping, total }: CartPriceInfoProps) => {
           {t("common_shipping")}
         </Typography>
         <Typography variant="normalBold" color={colors.foreground.primary}>
-          $ {shipping.toFixed(2)}
+          {formatPrice(shipping)}
         </Typography>
       </View>
       <Divider space="sm" />
@@ -36,7 +37,7 @@ const CartPriceInfo = ({ subtotal, shipping, total }: CartPriceInfoProps) => {
           {t("myCart_totalAmount")}
         </Typography>
         <Typography variant="normalBold" color={colors.foreground.primary}>
-          $ {total.toFixed(2)}
+          {formatPrice(total)}
         </Typography>
       </View>
     </>
