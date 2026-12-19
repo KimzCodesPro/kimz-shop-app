@@ -2,10 +2,10 @@ import { Carousel } from "@/components/ui/display";
 import { Button, LanguageSwitcher } from "@/components/ui/inputs";
 import { ScreenLayout } from "@/components/ui/layout";
 import { useTranslation } from "@/hooks";
+import { WELCOME_SLIDES } from "@/mockData/welcome";
 import { router } from "expo-router";
 import { View } from "react-native";
 import { CarouselItem } from "./components";
-import { WELCOME_SLIDES } from "./data";
 import styles from "./WelcomeScreen.styles";
 
 const WelcomeScreen = () => {

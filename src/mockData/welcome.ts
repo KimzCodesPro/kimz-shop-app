@@ -1,6 +1,6 @@
 import { onBoard1, onBoard2, onBoard3 } from "@/assets/images";
 
-export const WELCOME_SLIDES = [
+const WELCOME_SLIDES = [
   {
     img: onBoard1,
     title: "onBoarding_titleOne",
@@ -17,3 +17,5 @@ export const WELCOME_SLIDES = [
     description: "onBoarding_descriptionThree",
   },
 ] as const;
+
+export { WELCOME_SLIDES };
