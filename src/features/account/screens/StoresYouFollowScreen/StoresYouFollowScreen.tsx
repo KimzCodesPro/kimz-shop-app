@@ -6,6 +6,7 @@ import { useTranslation } from "@/hooks";
 import { HAS_STORES, STORES_LIST } from "@/mockData/stores";
 import { FlashList } from "@shopify/flash-list";
 import { useRouter } from "expo-router";
+import { View } from "react-native";
 import styles from "./StoresYouFollowScreen.styles";
 
 const StoresYouFollowScreen = () => {
@@ -34,6 +35,7 @@ const StoresYouFollowScreen = () => {
           data={STORES_LIST}
           keyExtractor={(item) => item.id.toString()}
           showsVerticalScrollIndicator={false}
+          ItemSeparatorComponent={() => <View style={styles.separator} />}
           renderItem={({ item }) => (
             <StoreCard
               name={item.name}
@@ -43,7 +45,6 @@ const StoresYouFollowScreen = () => {
               isFollowing={true}
               onFollowPress={() => {}}
               onPress={() => router.push("/store")}
-              style={styles.card}
             />
           )}
         />
