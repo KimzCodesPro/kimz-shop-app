@@ -11,7 +11,6 @@ const useDividerStyles = (space: DividerSpace) => {
     divider: {
       height: VS(1),
       marginVertical: DIVIDER_SPACE[space],
-      backgroundColor: colors.border.default,
     },
   });
 
