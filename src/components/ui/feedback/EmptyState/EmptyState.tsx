@@ -3,7 +3,7 @@ import Button from "../../inputs/Button/Button";
 import Typography from "../../typography/Typography/Typography";
 import StatusHalo from "../StatusHalo/StatusHalo";
 
-import { EMPTY_STATE_ICON } from "./EmptyState.constants";
+import { EMPTY_STATE_ICONS } from "./EmptyState.constants";
 import { EmptyStateProps } from "./EmptyState.types";
 import useEmptyStateStyles from "./useEmptyStateStyles";
 
@@ -19,7 +19,7 @@ const EmptyState = ({
 
   return (
     <View style={[styles.container, style]}>
-      <StatusHalo variant={variant} icon={EMPTY_STATE_ICON[type]} />
+      <StatusHalo variant={variant} icon={EMPTY_STATE_ICONS[type]} />
       <View style={styles.textContainer}>
         <Typography
           variant="largeBold"
