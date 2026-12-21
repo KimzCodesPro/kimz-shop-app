@@ -1,5 +1,4 @@
 import { productSample } from "@/assets/images";
-import { TrackingStep } from "@/features/myOrder/screens/OrderTrackingScreen/components/TrackingTimeline/TrackingTimeline.types";
 
 const MY_ORDERS_LIST = [
   {
@@ -78,7 +77,7 @@ const ORDER_ITEMS = [
   },
 ];
 
-const TRACKING_STEPS: TrackingStep[] = [
+const TRACKING_STEPS = [
   { stage: "orderPlaced", date: "May 15", time: "14:23" },
   {
     stage: "shipped",
@@ -93,7 +92,7 @@ const TRACKING_STEPS: TrackingStep[] = [
     location: "Now in Alexandria",
   },
   { stage: "delivered", date: "Estimated May 20" },
-];
+] as const;
 
 const ACTIVE_STAGE = "inTransit";
 

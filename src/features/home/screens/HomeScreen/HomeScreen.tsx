@@ -45,8 +45,8 @@ const HomeScreen = () => {
       </Gutter>
       <Tabs
         withGutter
-        defaultTab="home"
-        items={[
+        initialTab="home"
+        tabs={[
           {
             tabPrefix: "home",
             tabTitle: t("home_tabHome"),

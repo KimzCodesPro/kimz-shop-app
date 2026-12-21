@@ -1,12 +1,13 @@
 import { EmptyState } from "@/components/ui/feedback";
 import { useTranslation } from "@/hooks";
+import { HAS_HISTORY_ORDERS } from "@/mockData/orders";
 import OrderList from "../OrderList/OrderList";
 import { OrderHistoryProps } from "./OrderHistory.types";
 
 const OrderHistory = ({ orders }: OrderHistoryProps) => {
   const { t } = useTranslation();
 
-  if (orders.length === 0) {
+  if (!HAS_HISTORY_ORDERS) {
     return (
       <EmptyState
         type="ordersHistory"

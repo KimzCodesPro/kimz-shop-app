@@ -1,12 +1,13 @@
 import { EmptyState } from "@/components/ui/feedback";
 import { useTranslation } from "@/hooks";
+import { HAS_MY_ORDERS } from "@/mockData/orders";
 import OrderList from "../OrderList/OrderList";
 import { ActiveOrdersProps } from "./ActiveOrders.types";
 
 const ActiveOrders = ({ orders }: ActiveOrdersProps) => {
   const { t } = useTranslation();
 
-  if (orders.length === 0) {
+  if (!HAS_MY_ORDERS) {
     return (
       <EmptyState
         type="ordersActive"

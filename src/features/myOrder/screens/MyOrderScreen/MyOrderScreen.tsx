@@ -14,8 +14,8 @@ const MyOrderScreen = () => {
       renderTopBar={() => <TopBar title={t("orders_title")} />}
     >
       <Tabs
-        defaultTab="myOrder"
-        items={[
+        initialTab="myOrder"
+        tabs={[
           {
             tabPrefix: "myOrder",
             tabTitle: t("orders_tabActive"),

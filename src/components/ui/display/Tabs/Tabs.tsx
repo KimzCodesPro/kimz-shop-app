@@ -6,35 +6,33 @@ import { TabsProps } from "./Tabs.types";
 import useTabsStyles from "./useTabsStyles";
 
 const Tabs = ({
-  items,
-  defaultTab,
+  tabs,
+  initialTab,
   onTabChange,
   withGutter = false,
   style,
 }: TabsProps) => {
-  const defaultActiveTab = defaultTab;
-
   const { styles, colors } = useTabsStyles();
-  const [activeTab, setActiveTab] = useState(defaultActiveTab);
+  const [activeTab, setActiveTab] = useState(initialTab);
 
   const handlePress = (tabPrefix: string) => {
     setActiveTab(tabPrefix);
     onTabChange?.(tabPrefix);
   };
 
-  const activeItem = items.find((el) => el.tabPrefix === activeTab);
+  const activeTabItem = tabs.find((tab) => tab.tabPrefix === activeTab);
 
   return (
     <View style={[styles.container, style]}>
       <Gutter paddingSides={withGutter ? "both" : "none"}>
         <View style={styles.tabBar}>
-          {items.map((item) => {
-            const isActive = item.tabPrefix === activeTab;
+          {tabs.map((tab) => {
+            const isActive = tab.tabPrefix === activeTab;
             return (
               <Pressable
-                key={item.tabPrefix}
+                key={tab.tabPrefix}
                 style={isActive ? [styles.tab, styles.activeTab] : styles.tab}
-                onPress={() => handlePress(item.tabPrefix)}
+                onPress={() => handlePress(tab.tabPrefix)}
               >
                 <Typography
                   textAlign="center"
@@ -45,7 +43,7 @@ const Tabs = ({
                       : colors.foreground.tertiary
                   }
                 >
-                  {item.tabTitle}
+                  {tab.tabTitle}
                 </Typography>
               </Pressable>
             );
@@ -53,7 +51,7 @@ const Tabs = ({
         </View>
       </Gutter>
 
-      <View style={styles.tabContent}>{activeItem?.tabContent}</View>
+      <View style={styles.tabContent}>{activeTabItem?.tabContent}</View>
     </View>
   );
 };

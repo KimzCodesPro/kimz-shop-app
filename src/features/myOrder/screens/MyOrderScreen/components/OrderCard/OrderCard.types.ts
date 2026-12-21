@@ -1,7 +1,7 @@
-import { OrderStatus } from "@/features/myOrder/types";
+import { OrderStatus } from "@/features/myOrder/types/orderStatus.type";
 import { StyleProp, ViewStyle } from "react-native";
 
-export type OrderProduct = {
+type OrderProduct = {
   id: string;
   title: string;
   imgSrc: string;
