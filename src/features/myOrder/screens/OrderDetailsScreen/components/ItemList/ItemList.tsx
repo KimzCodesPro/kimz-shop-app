@@ -9,7 +9,7 @@ const ItemList = ({ items }: ItemListProps) => {
   return (
     <View style={styles.container}>
       {items.map((item) => (
-        <ProductLineItemCard key={item.id} item={item} />
+        <ProductLineItemCard key={item.id} {...item} />
       ))}
     </View>
   );

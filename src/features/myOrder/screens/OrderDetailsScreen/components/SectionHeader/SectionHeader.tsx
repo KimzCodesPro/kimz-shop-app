@@ -1,10 +1,10 @@
 import { useTheme } from "@/hooks";
 import { Typography } from "@/components/ui/typography";
 import { View } from "react-native";
-import styles from "./SectionHead.styles";
-import { SectionHeadProps } from "./SectionHead.types";
+import styles from "./SectionHeader.styles";
+import { SectionHeaderProps } from "./SectionHeader.types";
 
-const SectionHead = ({ title, isFirst }: SectionHeadProps) => {
+const SectionHeader = ({ title, isFirst }: SectionHeaderProps) => {
   const colors = useTheme();
 
   return (
@@ -16,4 +16,4 @@ const SectionHead = ({ title, isFirst }: SectionHeadProps) => {
   );
 };
 
-export default SectionHead;
+export default SectionHeader;

@@ -1,5 +1,4 @@
 import { productSample, productSample2, productSample3 } from "@/assets/images";
-import { ProductLineItem } from "@/components/ui/card/ProductLineItemCard/ProductLineItemCard.types";
 
 const CART_SHIPPING = 4;
 
@@ -84,7 +83,7 @@ const CHECKOUT_PAYMENTS = [
   },
 ] as const;
 
-const CHECKOUT_ITEMS: ProductLineItem[] = [
+const CHECKOUT_ITEMS = [
   {
     id: "1",
     image: productSample2,

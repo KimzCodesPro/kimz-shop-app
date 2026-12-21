@@ -7,13 +7,20 @@ import CardWrapper from "../CardWrapper/CardWrapper";
 import { ProductLineItemCardProps } from "./ProductLineItemCard.types";
 import useProductLineItemCardStyles from "./useProductLineItemCardStyles";
 
-const ProductLineItemCard = ({ item, style }: ProductLineItemCardProps) => {
+const ProductLineItemCard = ({
+  image,
+  title,
+  color,
+  quantity,
+  price,
+  style,
+}: ProductLineItemCardProps) => {
   const { styles, colors } = useProductLineItemCardStyles();
   const { t } = useTranslation();
 
   return (
     <CardWrapper style={[styles.container, style]}>
-      <Image source={item.image} style={styles.image} />
+      <Image source={image} style={styles.image} />
 
       <View style={styles.info}>
         <Typography
@@ -21,7 +28,7 @@ const ProductLineItemCard = ({ item, style }: ProductLineItemCardProps) => {
           numberOfLines={1}
           color={colors.foreground.primary}
         >
-          {item.title}
+          {title}
         </Typography>
 
         <View style={styles.meta}>
@@ -29,7 +36,7 @@ const ProductLineItemCard = ({ item, style }: ProductLineItemCardProps) => {
             variant="xsmallRegular"
             color={colors.foreground.tertiary}
           >
-            {t("common_color")}: {item.color}
+            {t("common_color")}: {color}
           </Typography>
           <Typography
             variant="xsmallRegular"
@@ -41,7 +48,7 @@ const ProductLineItemCard = ({ item, style }: ProductLineItemCardProps) => {
             variant="xsmallRegular"
             color={colors.foreground.tertiary}
           >
-            {t("common_qty")}: {item.quantity}
+            {t("common_qty")}: {quantity}
           </Typography>
         </View>
       </View>
@@ -50,7 +57,7 @@ const ProductLineItemCard = ({ item, style }: ProductLineItemCardProps) => {
         color={colors.foreground.primary}
         style={styles.price}
       >
-        {formatPrice(item.price)}
+        {formatPrice(price)}
       </Typography>
     </CardWrapper>
   );

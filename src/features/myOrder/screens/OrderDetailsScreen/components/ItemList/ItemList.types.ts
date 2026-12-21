@@ -1,5 +1,10 @@
-import { ProductLineItem } from "@/components/ui/card/ProductLineItemCard/ProductLineItemCard.types";
-
 export type ItemListProps = {
-  items: ProductLineItem[];
+  items: {
+    id: string;
+    image: string;
+    title: string;
+    color: string;
+    quantity: number;
+    price: number;
+  }[];
 };
