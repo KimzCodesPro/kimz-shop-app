@@ -1,0 +1,23 @@
+import { EmptyState } from "@/components/ui/feedback";
+import { useTranslation } from "@/hooks";
+import OrderList from "../OrderList/OrderList";
+import { ActiveOrdersProps } from "./ActiveOrders.types";
+
+const ActiveOrders = ({ orders }: ActiveOrdersProps) => {
+  const { t } = useTranslation();
+
+  if (orders.length === 0) {
+    return (
+      <EmptyState
+        type="ordersActive"
+        variant="info"
+        title={t("orders_emptyActiveTitle")}
+        description={t("orders_emptyActiveDesc")}
+      />
+    );
+  }
+
+  return <OrderList orders={orders} />;
+};
+
+export default ActiveOrders;
