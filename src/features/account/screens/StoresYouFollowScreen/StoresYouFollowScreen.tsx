@@ -15,7 +15,9 @@ const StoresYouFollowScreen = () => {
 
   return (
     <ScreenLayout
-      renderTopBar={() => <TopBar title={t("common_storesYouFollow")} goBack />}
+      renderTopBar={() => (
+        <TopBar title={t("account_storesYouFollow")} goBack />
+      )}
     >
       {!HAS_STORES ? (
         <EmptyState

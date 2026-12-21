@@ -121,7 +121,7 @@ const useAccountScreen = () => {
         },
         {
           icon: "shopping-bag",
-          title: t("common_storesYouFollow"),
+          title: t("account_storesYouFollow"),
           trailing: "chevron",
           onPress: () => router.push("/account/storesYouFollow"),
         },

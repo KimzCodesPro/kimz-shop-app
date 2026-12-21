@@ -20,6 +20,7 @@ const useStoreCardStyles = () => {
       borderRadius: radius.sm,
     },
     info: {
+      flex: 1,
       gap: spacing.space4.height,
     },
     button: {

@@ -19,7 +19,9 @@ const StoreCard = ({
 }: StoreCardProps) => {
   const { t } = useTranslation();
   const { styles, colors } = useStoreCardStyles();
-
+  const followButtonTitle = t(
+    isFollowing ? "stores_followingButton" : "stores_followButton",
+  );
   return (
     // style goes on the Pressable so outside spacing (margins) still applies
     <Pressable onPress={onPress} style={style}>
@@ -54,9 +56,7 @@ const StoreCard = ({
           style={styles.button}
           size="sm"
           variant="chip"
-          title={t(
-            isFollowing ? "stores_followingButton" : "itemDetails_followButton",
-          )}
+          title={followButtonTitle}
           onPress={onFollowPress}
         />
       </CardWrapper>

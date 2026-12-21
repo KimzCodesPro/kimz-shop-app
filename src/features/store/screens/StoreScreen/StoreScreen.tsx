@@ -23,7 +23,7 @@ const StoreScreen = () => {
     // Not scrollable: FlashList is the scroller (header included). Nesting it in a
     // ScrollView would hand it unbounded height and render every item at once.
     <ScreenLayout
-      renderTopBar={() => <TopBar title={t("store_title")} goBack />}
+      renderTopBar={() => <TopBar title={t("stores_storeDetailTitle")} goBack />}
     >
       <FlashList
         ListHeaderComponent={
