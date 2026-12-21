@@ -1,7 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import { useTheme } from "@/hooks";
-import { spacing } from "@/constants";
-import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
 
 const useOrderInfoStyles = () => {
@@ -12,10 +9,6 @@ const useOrderInfoStyles = () => {
       flexDirection: "row",
       justifyContent: "space-between",
       alignItems: "center",
-      borderBottomWidth: 1,
-      borderBottomColor: colors.background.surfaceRaised,
-      paddingBottom: spacing.space8.height,
-      marginBottom: spacing.space8.height,
     },
     lastRow: {
       paddingBottom: 0,

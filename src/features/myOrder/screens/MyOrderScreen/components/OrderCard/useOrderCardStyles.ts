@@ -16,10 +16,6 @@ const useOrderCardStyles = () => {
       justifyContent: "space-between",
     },
     productsInfo: {
-      paddingVertical: spacing.space12.height,
-      borderTopWidth: 1,
-      borderColor: colors.border.default,
-      borderBottomWidth: 1,
       flexDirection: "row",
       alignItems: "center",
       justifyContent: "space-between",

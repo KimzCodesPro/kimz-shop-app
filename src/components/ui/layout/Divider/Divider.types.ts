@@ -5,5 +5,6 @@ export type DividerSpace = keyof typeof DIVIDER_SPACE;
 
 export type DividerProps = {
   space?: DividerSpace;
+  backgroundColor?: string;
   style?: StyleProp<ViewStyle>;
 };

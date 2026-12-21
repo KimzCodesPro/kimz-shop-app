@@ -1,9 +1,10 @@
+import { CardWrapper } from "@/components/ui/card";
 import { StatusPill } from "@/components/ui/feedback";
 import { Button } from "@/components/ui/inputs";
+import { Divider } from "@/components/ui/layout";
 import { Typography } from "@/components/ui/typography";
+import { ORDER_STATUS_CONFIG } from "@/features/myOrder/constants/order.constants";
 import { useTranslation } from "@/hooks";
-import { CardWrapper } from "@/components/ui/card";
-import { ORDER_STATUS_CONFIG } from "@/features/myOrder/constants";
 import { formatPrice } from "@/utils";
 import { Image } from "expo-image";
 import { View } from "react-native";
@@ -49,7 +50,7 @@ const OrderCard = ({
           color={ORDER_STATUS_CONFIG[status].color}
         />
       </View>
-
+      <Divider />
       <View style={styles.productsInfo}>
         <View style={styles.productInfoTitle}>
           <Typography
@@ -84,7 +85,7 @@ const OrderCard = ({
           ))}
         </View>
       </View>
-
+      <Divider />
       <View style={styles.total}>
         <Typography variant="xsmallRegular" color={colors.foreground.tertiary}>
           {t("common_total")}

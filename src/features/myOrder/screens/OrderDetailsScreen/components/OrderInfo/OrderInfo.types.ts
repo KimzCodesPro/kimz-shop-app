@@ -1,4 +1,4 @@
-import { OrderStatus } from "@/features/myOrder/types/orderStatus.type";
+import { OrderStatus } from "@/features/myOrder/types/order.types";
 import { StyleProp, ViewStyle } from "react-native";
 
 export type OrderInfoData = {

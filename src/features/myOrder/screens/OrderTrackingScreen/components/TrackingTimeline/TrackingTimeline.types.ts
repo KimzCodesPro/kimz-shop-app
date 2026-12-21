@@ -11,7 +11,7 @@ export type TrackingStep = {
 };
 
 export type TrackingTimelineProps = {
-  steps: TrackingStep[];
+  steps: readonly TrackingStep[];
   activeStage: TrackingStage;
   style?: StyleProp<ViewStyle>;
 };

@@ -1,18 +1,5 @@
-import { OrderStatus } from "@/features/myOrder/types/orderStatus.type";
+import { OrderProduct, OrderStatus } from "@/features/myOrder/types/order.types";
 import { StyleProp, ViewStyle } from "react-native";
-
-type OrderProduct = {
-  id: string;
-  title: string;
-  imgSrc: string;
-};
-
-export type Order = {
-  orderNumber: string;
-  products: readonly OrderProduct[];
-  total: number;
-  status: OrderStatus;
-};
 
 export type OrderCardProps = {
   orderNumber: string;

@@ -1,7 +1,8 @@
 import { CardWrapper } from "@/components/ui/card";
 import { StatusPill } from "@/components/ui/feedback";
+import { Divider } from "@/components/ui/layout";
 import { Typography } from "@/components/ui/typography";
-import { ORDER_STATUS_CONFIG } from "@/features/myOrder/constants";
+import { ORDER_STATUS_CONFIG } from "@/features/myOrder/constants/order.constants";
 import { useTranslation } from "@/hooks";
 import { View } from "react-native";
 import { OrderInfoProps } from "./OrderInfo.types";
@@ -21,7 +22,7 @@ const OrderInfo = ({ order, style }: OrderInfoProps) => {
           {order.orderNumber}
         </Typography>
       </View>
-
+      <Divider space="sm" />
       <View style={styles.row}>
         <Typography variant="xsmallRegular" color={colors.foreground.tertiary}>
           {t("orders_detailsPlaced")}
@@ -30,7 +31,7 @@ const OrderInfo = ({ order, style }: OrderInfoProps) => {
           {order.placedAt}
         </Typography>
       </View>
-
+      <Divider space="sm" />
       <View style={[styles.row, styles.lastRow]}>
         <Typography variant="xsmallRegular" color={colors.foreground.tertiary}>
           {t("orders_detailsStatus")}
