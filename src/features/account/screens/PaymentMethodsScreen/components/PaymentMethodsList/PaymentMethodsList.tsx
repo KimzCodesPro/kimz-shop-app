@@ -7,7 +7,7 @@ import { PaymentMethodsListProps } from "./PaymentMethodsList.types";
 const PaymentMethodsList = ({
   items,
   defaultPaymentMethodId,
-  selectedPaymentMethodId,
+  activePaymentMethodId,
   onPress,
   style,
 }: PaymentMethodsListProps) => {
@@ -18,7 +18,7 @@ const PaymentMethodsList = ({
       {items.map((item) => {
         const { color, label } = CARD_TYPE_CONFIG[item.cardType];
         const isDefault = defaultPaymentMethodId === item.id;
-        const isSelected = selectedPaymentMethodId === item.id;
+        const isSelected = activePaymentMethodId === item.id;
 
         return (
           <PaymentCard

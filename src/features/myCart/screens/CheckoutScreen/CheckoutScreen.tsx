@@ -19,8 +19,8 @@ const CheckoutScreen = () => {
     openAddressSheetHandler,
     openPaymentSheetHandler,
     addresses,
-    selectedAddressId,
-    setSelectedAddressId,
+    activeAddressId,
+    setActiveAddressId,
     selectedAddress,
     payments,
     selectedPaymentId,
@@ -97,8 +97,8 @@ const CheckoutScreen = () => {
                 city={item.city}
                 address={item.address}
                 type={item.type}
-                isSelected={item.id === selectedAddressId}
-                onPress={() => setSelectedAddressId(item.id)}
+                isSelected={item.id === activeAddressId}
+                onPress={() => setActiveAddressId(item.id)}
               />
             ))}
           </View>

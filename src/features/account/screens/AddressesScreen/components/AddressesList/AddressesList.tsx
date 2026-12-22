@@ -5,12 +5,12 @@ import { AddressListProps } from "./AddressesList.types";
 const AddressesList = ({
   items,
   defaultAddressId,
-  selectedAddressId,
+  activeAddressId,
   onPress,
 }: AddressListProps) => {
   return items.map((item) => {
     const isDefault = defaultAddressId === item.id;
-    const isSelected = selectedAddressId === item.id;
+    const isSelected = activeAddressId === item.id;
 
     return (
       <AddressCard

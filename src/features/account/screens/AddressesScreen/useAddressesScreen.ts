@@ -10,26 +10,26 @@ const useAddressesScreen = () => {
   const addressBottomSheetRef = useRef<BottomSheetRef | null>(null);
 
   const [defaultAddressId, setDefaultAddressId] = useState<string>("1");
-  const [selectedAddressId, setSelectedAddressId] = useState<string | null>(
+  const [activeAddressId, setActiveAddressId] = useState<string | null>(
     null,
   );
 
   const selectedAddressInfo = addressesList.find(
-    (item) => item.id === selectedAddressId,
+    (item) => item.id === activeAddressId,
   );
 
   const AddressOpenFullInfoHandler = (id: string) => {
-    setSelectedAddressId(id);
+    setActiveAddressId(id);
     addressBottomSheetRef.current?.present();
   };
 
   const addressSheetDismissHandler = () => {
-    setSelectedAddressId(null);
+    setActiveAddressId(null);
   };
 
   const setAddressAsDefaultHandler = () => {
-    if (selectedAddressId) {
-      setDefaultAddressId(selectedAddressId);
+    if (activeAddressId) {
+      setDefaultAddressId(activeAddressId);
       addressBottomSheetRef.current?.dismiss();
     }
   };
@@ -50,7 +50,7 @@ const useAddressesScreen = () => {
     addressesList,
     router,
     defaultAddressId,
-    selectedAddressId,
+    activeAddressId,
     addressBottomSheetRef,
     AddressOpenFullInfoHandler,
     addressSheetDismissHandler,

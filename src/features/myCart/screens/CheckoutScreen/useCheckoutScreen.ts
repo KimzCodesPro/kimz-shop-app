@@ -11,12 +11,12 @@ const useCheckoutScreen = () => {
   const paymentBottomSheetRef = useRef<BottomSheetRef | null>(null);
 
   // first address is the default
-  const [selectedAddressId, setSelectedAddressId] = useState<string>(
+  const [activeAddressId, setActiveAddressId] = useState<string>(
     CHECKOUT_ADDRESSES[0].id,
   );
 
   const selectedAddress =
-    CHECKOUT_ADDRESSES.find((item) => item.id === selectedAddressId) ??
+    CHECKOUT_ADDRESSES.find((item) => item.id === activeAddressId) ??
     CHECKOUT_ADDRESSES[0];
 
   // first card is the default
@@ -56,8 +56,8 @@ const useCheckoutScreen = () => {
     addNewAddressHandler,
     addNewPaymentHandler,
     addresses: CHECKOUT_ADDRESSES,
-    selectedAddressId,
-    setSelectedAddressId,
+    activeAddressId,
+    setActiveAddressId,
     selectedAddress,
     payments: CHECKOUT_PAYMENTS,
     selectedPaymentId,

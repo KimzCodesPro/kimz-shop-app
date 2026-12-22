@@ -13,26 +13,26 @@ const usePaymentMethodsScreen = () => {
   // first payment method is the default when the screen opens
   const [defaultPaymentMethodId, setDefaultPaymentMethodId] =
     useState<string>("1");
-  const [selectedPaymentMethodId, setSelectedPaymentMethodId] = useState<
+  const [activePaymentMethodId, setActivePaymentMethodId] = useState<
     string | null
   >(null);
 
   const selectedPaymentMethodInfo = paymentMethodsList.find(
-    (item) => item.id === selectedPaymentMethodId,
+    (item) => item.id === activePaymentMethodId,
   );
 
   const paymentMethodOpenFullInfoHandler = (id: string) => {
-    setSelectedPaymentMethodId(id);
+    setActivePaymentMethodId(id);
     paymentBottomSheetRef.current?.present();
   };
 
   const paymentMethodSheetDismissHandler = () => {
-    setSelectedPaymentMethodId(null);
+    setActivePaymentMethodId(null);
   };
 
   const setPaymentMethodAsDefaultHandler = () => {
-    if (selectedPaymentMethodId) {
-      setDefaultPaymentMethodId(selectedPaymentMethodId);
+    if (activePaymentMethodId) {
+      setDefaultPaymentMethodId(activePaymentMethodId);
       paymentBottomSheetRef.current?.dismiss();
     }
   };
@@ -50,7 +50,7 @@ const usePaymentMethodsScreen = () => {
     direction,
     paymentMethodsList,
     defaultPaymentMethodId,
-    selectedPaymentMethodId,
+    activePaymentMethodId,
     paymentBottomSheetRef,
     paymentMethodOpenFullInfoHandler,
     paymentMethodSheetDismissHandler,

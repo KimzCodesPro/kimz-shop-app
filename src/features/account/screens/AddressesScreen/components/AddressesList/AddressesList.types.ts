@@ -13,7 +13,7 @@ export type AddressItemInfo = {
 
 export type AddressListProps = {
   items: AddressItemInfo[];
-  selectedAddressId: string | null;
+  activeAddressId: string | null;
   defaultAddressId: string;
   onPress: (id: string) => void;
 };

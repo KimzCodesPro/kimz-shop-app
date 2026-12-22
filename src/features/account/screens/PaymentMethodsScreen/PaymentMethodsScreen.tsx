@@ -12,7 +12,7 @@ const PaymentMethodsScreen = () => {
     direction,
     paymentMethodsList,
     defaultPaymentMethodId,
-    selectedPaymentMethodId,
+    activePaymentMethodId,
     paymentBottomSheetRef,
     paymentMethodOpenFullInfoHandler,
     paymentMethodSheetDismissHandler,
@@ -33,7 +33,7 @@ const PaymentMethodsScreen = () => {
           <PaymentMethodsList
             items={paymentMethodsList}
             defaultPaymentMethodId={defaultPaymentMethodId}
-            selectedPaymentMethodId={selectedPaymentMethodId}
+            activePaymentMethodId={activePaymentMethodId}
             onPress={paymentMethodOpenFullInfoHandler}
             style={styles.list}
           />

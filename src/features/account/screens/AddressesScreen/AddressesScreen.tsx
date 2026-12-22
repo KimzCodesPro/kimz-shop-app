@@ -19,7 +19,7 @@ const AddressesScreen = () => {
     selectedAddressInfo,
     deleteAddressHandler,
     editAddressHandler,
-    selectedAddressId,
+    activeAddressId,
     setAddressAsDefaultHandler,
   } = useAddressesScreen();
 
@@ -32,7 +32,7 @@ const AddressesScreen = () => {
           <AddressesList
             items={addressesList}
             defaultAddressId={defaultAddressId}
-            selectedAddressId={selectedAddressId}
+            activeAddressId={activeAddressId}
             onPress={AddressOpenFullInfoHandler}
           />
         </VerticalScrollView>
