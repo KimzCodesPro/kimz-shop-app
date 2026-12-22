@@ -188,7 +188,7 @@ const useAccountScreen = () => {
         {
           variant: "danger",
           icon: "logout",
-          title: t("auth_logoutRow"),
+          title: t("auth_logout"),
           trailing: "chevron",
           onPress: () => {
             setLogoutConfirm(true);
