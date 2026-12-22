@@ -1,8 +1,8 @@
 import { HS, VS } from "@/utils";
 import Svg, { Path } from "react-native-svg";
-import { IconBase } from "../Icon.types";
+import { IconSvgProps } from "../Icon.types";
 
-function Biometric({ size = 24, color, style, strokeWidth = 1.5 }: IconBase) {
+function Biometric({ size = 24, color, style, strokeWidth = 1.5 }: IconSvgProps) {
   return (
     <Svg
       width={HS(size)}

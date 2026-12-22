@@ -7,7 +7,7 @@ export type IconName = keyof typeof iconMap;
 export type IconSize = keyof typeof ICON_SIZES;
 
 // What each glyph in iconMap receives: a raw number, resolved by Icon.
-export type IconBase = {
+export type IconSvgProps = {
   size?: number;
   color?: ColorValue;
   strokeWidth?: number;
@@ -18,4 +18,4 @@ export type IconProps = {
   name: IconName;
   size?: IconSize;
   flipOnRTL?: boolean;
-} & Omit<IconBase, "size">;
+} & Omit<IconSvgProps, "size">;

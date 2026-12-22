@@ -1,13 +1,13 @@
 import { HS, VS } from "@/utils";
 import Svg, { Path } from "react-native-svg";
-import { IconBase } from "../Icon.types";
+import { IconSvgProps } from "../Icon.types";
 
 const Check = ({
   size = 24,
   color = "black",
   style,
   strokeWidth = 1.5,
-}: IconBase) => (
+}: IconSvgProps) => (
   <Svg
     width={HS(size)}
     height={VS(size)}
