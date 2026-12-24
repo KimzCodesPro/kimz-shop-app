@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Pressable, View } from "react-native";
 import { Gutter } from "../../layout";
 import { Typography } from "../../typography";

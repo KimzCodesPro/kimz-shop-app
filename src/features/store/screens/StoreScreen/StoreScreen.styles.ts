@@ -4,8 +4,8 @@ import { StyleSheet } from "react-native";
 const styles = StyleSheet.create({
   // store card + carousel + section title, scrolls with the list
   header: {
-    gap: spacing.space16.height,
-    marginBottom: spacing.space20.height,
+    gap: spacing.space20.height,
+    marginBottom: spacing.space16.height,
   },
   // 2-column grid: FlashList gives each column half the row,
   // so 8 on the inner side of each card makes a 16 gap between them.
