@@ -1,13 +1,12 @@
 import { Button, QuantityStepper } from "@/components/ui/inputs";
-import { Divider } from "@/components/ui/layout";
 import { Typography } from "@/components/ui/typography";
 import { useTranslation } from "@/hooks";
 import { formatPrice } from "@/utils";
 import { View } from "react-native";
-import { StickyFooterProps } from "./StickyFooter.types";
-import useStickyFooterStyles from "./useStickyFooterStyles";
+import { ProductStickyFooterProps } from "./ProductStickyFooter.types";
+import useProductStickyFooterStyles from "./useProductStickyFooterStyles";
 
-const StickyFooter = ({
+const ProductStickyFooter = ({
   quantity,
   onQuantityChange,
   unitPrice,
@@ -15,13 +14,12 @@ const StickyFooter = ({
   originalTotalPrice,
   onAddToCart,
   style,
-}: StickyFooterProps) => {
+}: ProductStickyFooterProps) => {
   const { t } = useTranslation();
-  const { styles, colors } = useStickyFooterStyles();
+  const { styles, colors } = useProductStickyFooterStyles();
 
   return (
     <View style={[styles.container, style]}>
-      <Divider />
       <View style={styles.content}>
         {/* "Choose amount :" + quantity stepper */}
         <View style={styles.amountRow}>
@@ -71,4 +69,4 @@ const StickyFooter = ({
   );
 };
 
-export default StickyFooter;
+export default ProductStickyFooter;

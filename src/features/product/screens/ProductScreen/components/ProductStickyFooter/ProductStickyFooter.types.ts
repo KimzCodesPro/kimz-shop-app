@@ -1,6 +1,6 @@
 import { StyleProp, ViewStyle } from "react-native";
 
-export type StickyFooterProps = {
+export type ProductStickyFooterProps = {
   quantity: number;
   onQuantityChange: (quantity: number) => void;
   unitPrice: number;

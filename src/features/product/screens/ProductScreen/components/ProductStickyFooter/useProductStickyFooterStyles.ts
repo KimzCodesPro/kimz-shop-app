@@ -3,23 +3,25 @@ import { useTheme } from "@/hooks";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
 
-const useStickyFooterStyles = () => {
+const useProductStickyFooterStyles = () => {
   const colors = useTheme();
 
   const styles = StyleSheet.create({
     // pinned to the bottom of the screen, above the scroll content
     container: {
+      borderTopWidth: 1,
+      borderTopColor: colors.border.default,
       backgroundColor: colors.background.base,
       height: VS(129),
       position: "absolute",
       bottom: 0,
       left: 0,
       right: 0,
+      paddingTop: spacing.space12.height,
+      paddingHorizontal: spacing.space24.width,
     },
     content: {
       gap: spacing.space20.height,
-      paddingTop: spacing.space12.height,
-      paddingHorizontal: spacing.space24.width,
     },
     amountRow: {
       flexDirection: "row",
@@ -51,4 +53,4 @@ const useStickyFooterStyles = () => {
   return { styles, colors };
 };
 
-export default useStickyFooterStyles;
+export default useProductStickyFooterStyles;

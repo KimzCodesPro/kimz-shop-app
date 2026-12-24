@@ -14,7 +14,7 @@ import {
   ColorSwitcher,
   DiscountBadge,
   FavoriteButton,
-  StickyFooter,
+  ProductStickyFooter,
   StockBadge,
 } from "./components";
 import styles from "./ProductScreen.styles";
@@ -117,7 +117,7 @@ const ProductScreen = () => {
         </Gutter>
       </VerticalScrollView>
 
-      <StickyFooter
+      <ProductStickyFooter
         quantity={quantity}
         onQuantityChange={quantityChangeHandler}
         unitPrice={unitPrice}

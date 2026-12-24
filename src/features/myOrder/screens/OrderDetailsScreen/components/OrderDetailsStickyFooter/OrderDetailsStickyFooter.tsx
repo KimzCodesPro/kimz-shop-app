@@ -1,0 +1,24 @@
+import { Button } from "@/components/ui/inputs";
+import { useTranslation } from "@/hooks";
+import { View } from "react-native";
+import { OrderDetailsStickyFooterProps } from "./OrderDetailsStickyFooter.types";
+import useOrderDetailsStickyFooterStyles from "./useOrderDetailsStickyFooterStyles";
+
+const OrderDetailsStickyFooter = ({
+  onPress,
+}: OrderDetailsStickyFooterProps) => {
+  const { t } = useTranslation();
+  const { styles } = useOrderDetailsStickyFooterStyles();
+
+  return (
+    <View style={styles.container}>
+      <Button
+        title={t("orders_detailsTrackButton")}
+        variant="primary"
+        onPress={onPress}
+      />
+    </View>
+  );
+};
+
+export default OrderDetailsStickyFooter;

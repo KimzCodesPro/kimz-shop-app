@@ -1,12 +1,9 @@
-import { spacing } from "@/constants";
+import { VS } from "@/utils/scaling";
 import { StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: spacing.space12.width,
+  content: {
+    paddingBottom: VS(85),
   },
 });
 
