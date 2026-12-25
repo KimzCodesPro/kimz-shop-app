@@ -4,5 +4,5 @@ export type QuantityStepperProps = {
   size?: QuantityStepperSize;
   limit?: number;
   startQuantity: number;
-  currentQuantity: (quantity: number) => void;
+  onQuantityChange: (quantity: number) => void;
 };

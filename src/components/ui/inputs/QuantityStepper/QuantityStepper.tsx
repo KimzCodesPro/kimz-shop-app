@@ -9,14 +9,14 @@ const QuantityStepper = ({
   size = "md",
   limit,
   startQuantity,
-  currentQuantity,
+  onQuantityChange,
 }: QuantityStepperProps) => {
   const [quantity, setQuantity] = useState(startQuantity);
   const { styles, colors, iconSize } = useQuantityStepperStyles(size);
 
   useEffect(() => {
-    currentQuantity?.(quantity);
-  }, [currentQuantity, quantity]);
+    onQuantityChange?.(quantity);
+  }, [onQuantityChange, quantity]);
 
   const handleIncrease = () => {
     if (limit === undefined || quantity < limit) {

@@ -60,7 +60,7 @@ const CartItem = ({
         <View style={styles.detailsContainerQuantity}>
           <QuantityStepper
             startQuantity={quantity}
-            currentQuantity={onQuantityChangeHandler}
+            onQuantityChange={onQuantityChangeHandler}
           />
           <Typography variant="mediumBold" color={colors.foreground.primary}>
             {formatPrice(price)}

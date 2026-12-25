@@ -28,7 +28,7 @@ const ProductStickyFooter = ({
           </Typography>
           <QuantityStepper
             startQuantity={quantity}
-            currentQuantity={onQuantityChange}
+            onQuantityChange={onQuantityChange}
           />
         </View>
         {/* total + add to cart */}
