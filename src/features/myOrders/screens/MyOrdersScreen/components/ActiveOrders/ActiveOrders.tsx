@@ -19,7 +19,7 @@ const ActiveOrders = ({ orders }: ActiveOrdersProps) => {
         actionBtn={{
           title: t("common_startShopping"),
           onPress: () => {
-            router.push("/");
+            router.replace("/");
           },
         }}
       />

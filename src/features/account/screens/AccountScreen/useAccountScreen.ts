@@ -129,7 +129,7 @@ const useAccountScreen = () => {
           icon: "truck",
           title: t("account_rowMyOrders"),
           trailing: "chevron",
-          onPress: () => router.push("/(protected)/(tabs)/myOrder"),
+          onPress: () => router.push("/(protected)/(tabs)/myOrders"),
         },
       ],
     },

@@ -1,5 +1,5 @@
-import { MyOrderScreen } from "@/features/myOrder";
+import { MyOrdersScreen } from "@/features/myOrders";
 
-export default function MyOrder() {
-  return <MyOrderScreen />;
+export default function MyOrders() {
+  return <MyOrdersScreen />;
 }

@@ -1,4 +1,4 @@
-import { OrderDetailsScreen } from "@/features/myOrder";
+import { OrderDetailsScreen } from "@/features/myOrders";
 
 const OrderDetails = () => {
   return <OrderDetailsScreen />;

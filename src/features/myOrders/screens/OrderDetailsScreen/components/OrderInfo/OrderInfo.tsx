@@ -2,7 +2,7 @@ import { CardWrapper } from "@/components/ui/card";
 import { StatusPill } from "@/components/ui/feedback";
 import { Divider } from "@/components/ui/layout";
 import { Typography } from "@/components/ui/typography";
-import { ORDER_STATUS_CONFIG } from "@/features/myOrder/constants/order.constants";
+import { ORDER_STATUS_CONFIG } from "@/features/myOrders/constants/order.constants";
 import { useTranslation } from "@/hooks";
 import { View } from "react-native";
 import { OrderInfoProps } from "./OrderInfo.types";

@@ -19,10 +19,10 @@ export default function TabLayout() {
               label={t("common_bottomTabHome")}
             />
           </TabTrigger>
-          <TabTrigger name="myOrder" href="/myOrder" asChild>
+          <TabTrigger name="myOrders" href="/myOrders" asChild>
             <CustomBottomTabButton
               icon="truck"
-              label={t("common_bottomTabMyOrder")}
+              label={t("common_bottomTabMyOrders")}
             />
           </TabTrigger>
           <TabTrigger name="myCart" href="/myCart" asChild>

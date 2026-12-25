@@ -22,7 +22,7 @@ Naming rules, using `Button` as the example:
 - Rename the hook itself to match its file: `useStyles` becomes `useButtonStyles`, in the hook file and everywhere it is called. Some hooks may be misspelled `useStyle`; fix those too.
 - `src/components/icons` holds `Icon.tsx`, so its files become `Icon.types.ts` and `Icon.constants.ts`.
 - A folder shared by several components uses the folder name: `shared.types.ts`, `shared.helpers.ts`. Keep `useSharedStyles.ts`.
-- Do not rename screen logic hooks such as `useLoginScreen.ts`, `index.ts` files, or feature-level folders such as `src/features/myOrder/types/`.
+- Do not rename screen logic hooks such as `useLoginScreen.ts`, `index.ts` files, or feature-level folders such as `src/features/myOrders/types/`.
 - Do not create empty files for components that lack one of these files.
 
 How to do it:

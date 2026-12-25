@@ -19,7 +19,7 @@ const OrderHistory = ({ orders }: OrderHistoryProps) => {
         actionBtn={{
           title: t("common_startShopping"),
           onPress: () => {
-            router.push("/");
+            router.replace("/");
           },
         }}
       />

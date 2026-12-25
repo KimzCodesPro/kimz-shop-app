@@ -1,6 +1,6 @@
 import { Stack } from "expo-router";
 
-const MyOrderLayout = () => {
+const MyOrdersLayout = () => {
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="orderDetails" />
@@ -9,4 +9,4 @@ const MyOrderLayout = () => {
   );
 };
 
-export default MyOrderLayout;
+export default MyOrdersLayout;

@@ -1,5 +1,4 @@
-import { OrderProduct, OrderStatus } from "@/features/myOrder/types/order.types";
-import { StyleProp, ViewStyle } from "react-native";
+import { OrderProduct, OrderStatus } from "@/features/myOrders/types/order.types";
 
 export type OrderCardProps = {
   orderNumber: string;
@@ -8,5 +7,4 @@ export type OrderCardProps = {
   status: OrderStatus;
   onDetailsPress: () => void;
   onTrackingPress: () => void;
-  style?: StyleProp<ViewStyle>;
 };

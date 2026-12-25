@@ -4,7 +4,7 @@
     "keys": {
       "common_bottomTabHome": "الرئيسية",
       "common_bottomTabCategory": "الأقسام",
-      "common_bottomTabMyOrder": "طلباتي",
+      "common_bottomTabMyOrders": "طلباتي",
       "common_bottomTabFavorite": "المفضلة",
       "common_bottomTabMyCart": "سلتي",
       "common_bottomTabAccount": "حسابي",
@@ -288,7 +288,7 @@
     "keys": {
       "common_bottomTabHome": "Home",
       "common_bottomTabCategory": "Category",
-      "common_bottomTabMyOrder": "My Order",
+      "common_bottomTabMyOrders": "My Order",
       "common_bottomTabFavorite": "Favorite",
       "common_bottomTabMyCart": "My Cart",
       "common_bottomTabAccount": "Account",

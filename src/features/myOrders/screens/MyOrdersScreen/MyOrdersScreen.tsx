@@ -5,7 +5,7 @@ import { useTranslation } from "@/hooks";
 import { HISTORY_ORDERS_LIST, MY_ORDERS_LIST } from "@/mockData/orders";
 import { ActiveOrders, OrderHistory } from "./components";
 
-const MyOrderScreen = () => {
+const MyOrdersScreen = () => {
   const { t } = useTranslation();
 
   return (
@@ -14,10 +14,10 @@ const MyOrderScreen = () => {
       renderTopBar={() => <TopBar title={t("orders_title")} />}
     >
       <Tabs
-        initialTab="myOrder"
+        initialTab="myOrders"
         tabs={[
           {
-            tabPrefix: "myOrder",
+            tabPrefix: "myOrders",
             tabTitle: t("orders_tabActive"),
             tabContent: <ActiveOrders orders={MY_ORDERS_LIST} />,
           },
@@ -32,4 +32,4 @@ const MyOrderScreen = () => {
   );
 };
 
-export default MyOrderScreen;
+export default MyOrdersScreen;

@@ -27,7 +27,7 @@ const OrderDetailsScreen = () => {
 
   const trackOrderHandler = () =>
     router.push({
-      pathname: "/myOrder/orderTracking",
+      pathname: "/myOrders/orderTracking",
       params: { status },
     });
 

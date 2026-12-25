@@ -1,4 +1,4 @@
-import { Order } from "@/features/myOrder/types/order.types";
+import { Order } from "@/features/myOrders/types/order.types";
 
 export type OrderListProps = {
   orders: readonly Order[];

@@ -3,7 +3,7 @@ import { StatusPill } from "@/components/ui/feedback";
 import { Button } from "@/components/ui/inputs";
 import { Divider } from "@/components/ui/layout";
 import { Typography } from "@/components/ui/typography";
-import { ORDER_STATUS_CONFIG } from "@/features/myOrder/constants/order.constants";
+import { ORDER_STATUS_CONFIG } from "@/features/myOrders/constants/order.constants";
 import { useTranslation } from "@/hooks";
 import { formatPrice } from "@/utils";
 import { Image } from "expo-image";
@@ -18,7 +18,6 @@ const OrderCard = ({
   status,
   onDetailsPress,
   onTrackingPress,
-  style,
 }: OrderCardProps) => {
   const { t } = useTranslation();
   const { styles, colors } = useOrderCardStyles();
@@ -26,7 +25,7 @@ const OrderCard = ({
   const extraProductsCount = products.length - 1;
 
   return (
-    <CardWrapper style={[styles.container, style]}>
+    <CardWrapper style={styles.container}>
       <View style={styles.header}>
         <View>
           <Typography
