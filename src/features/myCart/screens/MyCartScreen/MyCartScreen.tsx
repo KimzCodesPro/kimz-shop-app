@@ -28,66 +28,64 @@ const MyCartScreen = () => {
   } = useMyCartScreen();
   // const  backToProduct = ;
   return (
-    <>
-      <ScreenLayout
-        hasTabBar
-        renderTopBar={() =>
-          // opened from a product: show back arrow to that product
-          // opened from the tab bar: no back arrow
-          productId ? (
-            <TopBar
-              title={t("myCart_title")}
-              goBack
-              forceBack={{
-                pathname: "/product",
-                params: { itemId: productId, from },
-              }}
-            />
-          ) : (
-            <TopBar title={t("myCart_title")} />
-          )
-        }
-      >
-        {!hasCartItems ? (
-          <EmptyState
-            type="cart"
-            variant="info"
-            title={t("myCart_emptyTitle")}
-            description={t("myCart_emptyDesc")}
-            actionBtn={{
-              title: t("common_startShopping"),
-              onPress: startShoppingHandler,
+    <ScreenLayout
+      hasTabBar
+      renderTopBar={() =>
+        // opened from a product: show back arrow to that product
+        // opened from the tab bar: no back arrow
+        productId ? (
+          <TopBar
+            title={t("myCart_title")}
+            goBack
+            forceBack={{
+              pathname: "/product",
+              params: { itemId: productId, from },
             }}
           />
         ) : (
-          <>
-            <FlashList
-              data={cartItems}
-              keyExtractor={(item) => item.id}
-              showsVerticalScrollIndicator={false}
-              ItemSeparatorComponent={() => <Divider space="lg" />}
-              renderItem={({ item }) => (
-                <CartItem
-                  itemId={item.id}
-                  image={item.image}
-                  product={item.title}
-                  color={item.color}
-                  price={item.price}
-                  quantity={item.quantity}
-                  selected={item.selected}
-                  onItemSelected={handleItemSelected}
-                  onQuantityChange={handleQuantityChange}
-                />
-              )}
-            />
-            <Button
-              title={t("myCart_proceed")}
-              onPress={openCheckoutSheetHandler}
-              disabled={!hasSelectedItems}
-            />
-          </>
-        )}
-      </ScreenLayout>
+          <TopBar title={t("myCart_title")} />
+        )
+      }
+    >
+      {!hasCartItems ? (
+        <EmptyState
+          type="cart"
+          variant="info"
+          title={t("myCart_emptyTitle")}
+          description={t("myCart_emptyDesc")}
+          actionBtn={{
+            title: t("common_startShopping"),
+            onPress: startShoppingHandler,
+          }}
+        />
+      ) : (
+        <>
+          <FlashList
+            data={cartItems}
+            keyExtractor={(item) => item.id}
+            showsVerticalScrollIndicator={false}
+            ItemSeparatorComponent={() => <Divider space="lg" />}
+            renderItem={({ item }) => (
+              <CartItem
+                itemId={item.id}
+                image={item.image}
+                product={item.title}
+                color={item.color}
+                price={item.price}
+                quantity={item.quantity}
+                selected={item.selected}
+                onItemSelected={handleItemSelected}
+                onQuantityChange={handleQuantityChange}
+              />
+            )}
+          />
+          <Button
+            title={t("myCart_proceed")}
+            onPress={openCheckoutSheetHandler}
+            disabled={!hasSelectedItems}
+          />
+        </>
+      )}
       {/* checkout bottom sheet */}
       <BottomSheet
         title={t("common_orderSummary")}
@@ -109,7 +107,7 @@ const MyCartScreen = () => {
           />
         </BottomSheet.Content>
       </BottomSheet>
-    </>
+    </ScreenLayout>
   );
 };
 

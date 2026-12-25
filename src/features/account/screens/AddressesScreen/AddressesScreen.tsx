@@ -24,24 +24,22 @@ const AddressesScreen = () => {
   } = useAddressesScreen();
 
   return (
-    <>
-      <ScreenLayout
-        renderTopBar={() => <TopBar title={t("account_addressTitle")} goBack />}
-      >
-        <VerticalScrollView>
-          <AddressesList
-            items={addressesList}
-            defaultAddressId={defaultAddressId}
-            activeAddressId={activeAddressId}
-            onPress={AddressOpenFullInfoHandler}
-          />
-        </VerticalScrollView>
-
-        <Button
-          title={t("account_addAddressTitle")}
-          onPress={() => router.push("/account/addNewAddress")}
+    <ScreenLayout
+      renderTopBar={() => <TopBar title={t("account_addressTitle")} goBack />}
+    >
+      <VerticalScrollView>
+        <AddressesList
+          items={addressesList}
+          defaultAddressId={defaultAddressId}
+          activeAddressId={activeAddressId}
+          onPress={AddressOpenFullInfoHandler}
         />
-      </ScreenLayout>
+      </VerticalScrollView>
+
+      <Button
+        title={t("account_addAddressTitle")}
+        onPress={() => router.push("/account/addNewAddress")}
+      />
       {/* details of the address the user tapped */}
       <BottomSheet
         ref={addressBottomSheetRef}
@@ -68,7 +66,7 @@ const AddressesScreen = () => {
           )}
         </BottomSheet.Content>
       </BottomSheet>
-    </>
+    </ScreenLayout>
   );
 };
 

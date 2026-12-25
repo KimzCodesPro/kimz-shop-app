@@ -23,27 +23,23 @@ const PaymentMethodsScreen = () => {
   } = usePaymentMethodsScreen();
 
   return (
-    <>
-      <ScreenLayout
-        renderTopBar={() => (
-          <TopBar title={t("common_paymentMethods")} goBack />
-        )}
-      >
-        <VerticalScrollView>
-          <PaymentMethodsList
-            items={paymentMethodsList}
-            defaultPaymentMethodId={defaultPaymentMethodId}
-            activePaymentMethodId={activePaymentMethodId}
-            onPress={paymentMethodOpenFullInfoHandler}
-            style={styles.list}
-          />
-        </VerticalScrollView>
-
-        <Button
-          title={t("common_addNewCard")}
-          onPress={addNewPaymentMethodHandler}
+    <ScreenLayout
+      renderTopBar={() => <TopBar title={t("common_paymentMethods")} goBack />}
+    >
+      <VerticalScrollView>
+        <PaymentMethodsList
+          items={paymentMethodsList}
+          defaultPaymentMethodId={defaultPaymentMethodId}
+          activePaymentMethodId={activePaymentMethodId}
+          onPress={paymentMethodOpenFullInfoHandler}
+          style={styles.list}
         />
-      </ScreenLayout>
+      </VerticalScrollView>
+
+      <Button
+        title={t("common_addNewCard")}
+        onPress={addNewPaymentMethodHandler}
+      />
       {/* details of the card the user tapped */}
       <BottomSheet
         ref={paymentBottomSheetRef}
@@ -66,7 +62,7 @@ const PaymentMethodsScreen = () => {
           )}
         </BottomSheet.Content>
       </BottomSheet>
-    </>
+    </ScreenLayout>
   );
 };
 

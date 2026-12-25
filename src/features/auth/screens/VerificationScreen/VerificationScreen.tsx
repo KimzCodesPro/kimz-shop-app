@@ -23,69 +23,62 @@ const VerificationScreen = () => {
   } = useVerificationScreen();
 
   return (
-    <>
-      <ScreenLayout
-        contentContainerStyle={styles.container}
-        dismissKeyboardOnTap
-        renderTopBar={() => (
-          <TopBar title={t("auth_verificationTitle")} goBack />
-        )}
-      >
-        <StatusHalo variant="info" icon="mail-opened" />
-        <View style={styles.infoContainer}>
-          <Typography
-            textAlign="center"
-            variant="largeBold"
-            color={colors.foreground.primary}
-            style={styles.infoContainerHeader}
-          >
-            {t("auth_verificationSub")}
-          </Typography>
-          <Typography
-            textAlign="center"
-            variant="smallRegular"
-            color={colors.foreground.tertiary}
-          >
-            {t("auth_verificationDesc")}
-          </Typography>
-          <Typography
-            textAlign="center"
-            variant="smallRegular"
-            color={colors.foreground.primary}
-          >
-            magdalena83@mail.com
-          </Typography>
-        </View>
+    <ScreenLayout
+      contentContainerStyle={styles.container}
+      dismissKeyboardOnTap
+      renderTopBar={() => <TopBar title={t("auth_verificationTitle")} goBack />}
+    >
+      <StatusHalo variant="info" icon="mail-opened" />
+      <View style={styles.infoContainer}>
+        <Typography
+          textAlign="center"
+          variant="largeBold"
+          color={colors.foreground.primary}
+          style={styles.infoContainerHeader}
+        >
+          {t("auth_verificationSub")}
+        </Typography>
+        <Typography
+          textAlign="center"
+          variant="smallRegular"
+          color={colors.foreground.tertiary}
+        >
+          {t("auth_verificationDesc")}
+        </Typography>
+        <Typography
+          textAlign="center"
+          variant="smallRegular"
+          color={colors.foreground.primary}
+        >
+          magdalena83@mail.com
+        </Typography>
+      </View>
 
-        <OtpInput
-          onFocus={otpFocusHandler}
-          onBlur={otpBlurHandler}
-          onTextChange={otpChangeHandler}
-          onFilled={otpFilledHandler}
-          verifyFailed={false}
-        />
-        <View style={styles.actionRow}>
-          <Typography
-            variant="smallRegular"
-            color={colors.foreground.secondary}
-          >
-            {t("auth_verificationDidntReceive")}
-          </Typography>
-          <Button
-            variant="link"
-            size="sm"
-            onPress={resendCodeHandler}
-            title={t("auth_verificationResend")}
-            style={styles.resendButton}
-          />
-        </View>
+      <OtpInput
+        onFocus={otpFocusHandler}
+        onBlur={otpBlurHandler}
+        onTextChange={otpChangeHandler}
+        onFilled={otpFilledHandler}
+        verifyFailed={false}
+      />
+      <View style={styles.actionRow}>
+        <Typography variant="smallRegular" color={colors.foreground.secondary}>
+          {t("auth_verificationDidntReceive")}
+        </Typography>
         <Button
-          style={styles.submitButton}
-          variant="primary"
-          onPress={openChangePasswordSheetHandler}
-          title={t("auth_verificationSubmit")}
+          variant="link"
+          size="sm"
+          onPress={resendCodeHandler}
+          title={t("auth_verificationResend")}
+          style={styles.resendButton}
         />
-      </ScreenLayout>
+      </View>
+      <Button
+        style={styles.submitButton}
+        variant="primary"
+        onPress={openChangePasswordSheetHandler}
+        title={t("auth_verificationSubmit")}
+      />
       {/* Change Password Bottom Sheet */}
       <BottomSheet
         ref={changePasswordSheetRef}
@@ -117,7 +110,7 @@ const VerificationScreen = () => {
           />
         </BottomSheet.Content>
       </BottomSheet>
-    </>
+    </ScreenLayout>
   );
 };
 

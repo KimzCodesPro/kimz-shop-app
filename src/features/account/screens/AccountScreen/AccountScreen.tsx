@@ -30,21 +30,19 @@ const AccountScreen = () => {
   } = useAccountScreen();
 
   return (
-    <>
-      <ScreenLayout
-        scrollable
-        hasTabBar
-        renderTopBar={() => <TopBar title={t("account_title")} />}
-      >
-        <UserGreeting
-          size="lg"
-          imgSrc={userSample}
-          userName="Kareem Nour"
-          meta="kareem@gmail.com"
-        />
-        {/* row navigation list  */}
-        <NavigationList navigationList={pageNavigationList} />
-      </ScreenLayout>
+    <ScreenLayout
+      scrollable
+      hasTabBar
+      renderTopBar={() => <TopBar title={t("account_title")} />}
+    >
+      <UserGreeting
+        size="lg"
+        imgSrc={userSample}
+        userName="Kareem Nour"
+        meta="kareem@gmail.com"
+      />
+      {/* row navigation list  */}
+      <NavigationList navigationList={pageNavigationList} />
       {/* language bottom sheet */}
       <BottomSheet
         ref={languageBottomSheetRef}
@@ -105,7 +103,7 @@ const AccountScreen = () => {
           />
         </View>
       </Modal>
-    </>
+    </ScreenLayout>
   );
 };
 
