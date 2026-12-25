@@ -16,26 +16,26 @@ export default function TabLayout() {
           <TabTrigger name="home" href="/" asChild>
             <CustomBottomTabButton
               icon="home"
-              label={t("common_bottomTabHome")}
+              label={t("bottomTab_home")}
             />
           </TabTrigger>
           <TabTrigger name="myOrders" href="/myOrders" asChild>
             <CustomBottomTabButton
               icon="truck"
-              label={t("common_bottomTabMyOrders")}
+              label={t("bottomTab_myOrders")}
             />
           </TabTrigger>
           <TabTrigger name="myCart" href="/myCart" asChild>
             <CustomBottomTabButton
               icon="shopping-cart"
-              label={t("common_bottomTabMyCart")}
+              label={t("bottomTab_myCart")}
               badge={10}
             />
           </TabTrigger>
           <TabTrigger name="account" href="/account" asChild>
             <CustomBottomTabButton
               icon="user"
-              label={t("common_bottomTabAccount")}
+              label={t("bottomTab_account")}
             />
           </TabTrigger>
         </CustomBottomTab>
