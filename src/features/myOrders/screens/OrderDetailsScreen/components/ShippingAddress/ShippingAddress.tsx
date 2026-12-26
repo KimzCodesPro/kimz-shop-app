@@ -7,17 +7,16 @@ import { ShippingAddressProps } from "./ShippingAddress.types";
 import useShippingAddressStyles from "./useShippingAddressStyles";
 
 const ShippingAddress = ({
-  style,
   type,
   userName,
   address,
   phoneNumber,
 }: ShippingAddressProps) => {
   const { styles, colors } = useShippingAddressStyles();
-  const colorSchema = ADDRESS_TYPE_CONFIG[type].color;
+  const { color: colorSchema } = ADDRESS_TYPE_CONFIG[type];
 
   return (
-    <CardWrapper style={[styles.container, style]}>
+    <CardWrapper style={styles.container}>
       <IconBadge icon="map-pin" variant={colorSchema} />
       <View style={styles.contentInfo}>
         <Typography variant="smallBold" color={colors.foreground.primary}>

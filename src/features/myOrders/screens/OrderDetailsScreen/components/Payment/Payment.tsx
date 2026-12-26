@@ -5,11 +5,11 @@ import { View } from "react-native";
 import { PaymentProps } from "./Payment.types";
 import usePaymentStyles from "./usePaymentStyles";
 
-const Payment = ({ style, type, cardNumber }: PaymentProps) => {
+const Payment = ({ type, cardNumber }: PaymentProps) => {
   const { styles, colors } = usePaymentStyles();
 
   return (
-    <CardWrapper style={[styles.container, style]}>
+    <CardWrapper style={styles.container}>
       <View style={styles.iconContainer}>
         <Icon name="credit-card" size="sm" color={colors.primary.pressed} />
       </View>

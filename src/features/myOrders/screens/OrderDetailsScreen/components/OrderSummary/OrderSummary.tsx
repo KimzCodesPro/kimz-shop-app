@@ -6,12 +6,12 @@ import { View } from "react-native";
 import { OrderSummaryProps } from "./OrderSummary.types";
 import useOrderSummaryStyles from "./useOrderSummaryStyles";
 
-const OrderSummary = ({ summary, style }: OrderSummaryProps) => {
+const OrderSummary = ({ summary }: OrderSummaryProps) => {
   const { styles, colors } = useOrderSummaryStyles();
   const { t } = useTranslation();
 
   return (
-    <CardWrapper style={style}>
+    <CardWrapper>
       <View style={styles.info}>
         <Typography variant="smallRegular" color={colors.foreground.tertiary}>
           {t("common_subtotal")}

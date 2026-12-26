@@ -8,12 +8,12 @@ import { View } from "react-native";
 import { OrderInfoProps } from "./OrderInfo.types";
 import useOrderInfoStyles from "./useOrderInfoStyles";
 
-const OrderInfo = ({ order, style }: OrderInfoProps) => {
+const OrderInfo = ({ order }: OrderInfoProps) => {
   const { styles, colors } = useOrderInfoStyles();
   const { t } = useTranslation();
 
   return (
-    <CardWrapper style={style}>
+    <CardWrapper>
       <View style={styles.row}>
         <Typography variant="xsmallRegular" color={colors.foreground.tertiary}>
           {t("orders_detailsOrderNumber")}
@@ -32,7 +32,7 @@ const OrderInfo = ({ order, style }: OrderInfoProps) => {
         </Typography>
       </View>
       <Divider space="sm" />
-      <View style={[styles.row, styles.lastRow]}>
+      <View style={styles.row}>
         <Typography variant="xsmallRegular" color={colors.foreground.tertiary}>
           {t("orders_detailsStatus")}
         </Typography>

@@ -10,12 +10,6 @@ const useOrderInfoStyles = () => {
       justifyContent: "space-between",
       alignItems: "center",
     },
-    lastRow: {
-      paddingBottom: 0,
-      marginBottom: 0,
-      borderBottomWidth: 0,
-      borderBottomColor: colors.background.base,
-    },
   });
 
   return { styles, colors };

@@ -1,7 +1,6 @@
 import { OrderStatus } from "@/features/myOrders/types/order.types";
-import { StyleProp, ViewStyle } from "react-native";
 
-export type OrderInfoData = {
+type OrderInfoData = {
   orderNumber: string;
   placedAt: string;
   status: OrderStatus;
@@ -9,5 +8,4 @@ export type OrderInfoData = {
 
 export type OrderInfoProps = {
   order: OrderInfoData;
-  style?: StyleProp<ViewStyle>;
 };
