@@ -1,5 +1,5 @@
-import { useTheme } from "@/hooks";
 import { radius, spacing } from "@/constants";
+import { useTheme } from "@/hooks";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
 
@@ -14,56 +14,60 @@ const useTrackingTimelineStyles = () => {
     stepContainer: {
       height: VS(65),
       flexDirection: "row",
+      gap: spacing.space16.width,
     },
-    stepIndicator: {
-      marginRight: spacing.space12.width,
-      alignItems: "center",
-      width: VS(28),
-    },
-    stepIndicatorLine: {
-      width: HS(2),
-      height: HS(65),
-    },
-    stepIndicatorLinePassed: {
-      backgroundColor: colors.success.base,
-    },
-    stepIndicatorLineDelivered: {
-      backgroundColor: colors.border.default,
-      height: HS(50),
-    },
-    stepIndicatorDot: {
-      alignItems: "center",
-      justifyContent: "center",
-      borderRadius: radius.full,
-      height: VS(22),
-      width: VS(22),
-    },
-    stepIndicatorDotPassed: {
-      backgroundColor: colors.success.base,
-    },
-    stepIndicatorDotCurrent: {
-      height: VS(28),
-      width: VS(28),
-      backgroundColor: colors.primary.base,
-    },
-    stepIndicatorDotLast: {
-      backgroundColor: colors.background.base,
-      borderWidth: HS(2),
-      borderColor: colors.border.default,
-    },
-    stepIndicatorCurrentInnerDot: {
-      height: VS(12),
-      width: VS(12),
-      borderRadius: radius.full,
-      backgroundColor: colors.foreground.contrast,
-    },
-
     stepStageInfo: {
       gap: spacing.space4.height,
     },
-    stepStageTitle: {
+    stepStageInfoHeader: {
       flexDirection: "row",
+      alignItems: "center",
       gap: spacing.space8.width,
+    },
+    stepStageStatus: {
+      width: HS(28),
+      alignItems: "center",
+    },
+    stepStageStatusLine: {
+      width: HS(2),
+      height: "100%",
+      backgroundColor: colors.border.default,
+    },
+    stepStageStatusLinePassed: {
+      backgroundColor: colors.success.base,
+    },
+    stepStageStatusLineLast: {
+      backgroundColor: "transparent",
+    },
+    stepStageStatusIndicatorDefault: {
+      position: "absolute",
+      zIndex: 1,
+      width: HS(22),
+      height: VS(22),
+      borderRadius: radius.full,
+      borderWidth: 2,
+      borderColor: colors.border.default,
+      backgroundColor: colors.background.base,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    stepStageStatusIndicatorSuccess: {
+      borderColor: colors.success.base,
+      backgroundColor: colors.success.base,
+    },
+    stepStageStatusIndicatorCurrent: {
+      borderColor: colors.primary.base,
+      backgroundColor: colors.primary.base,
+      width: HS(28),
+      height: VS(28),
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    stepStageStatusIndicatorCurrentInner: {
+      width: HS(10),
+      height: VS(10),
+      backgroundColor: colors.background.base,
+      borderRadius: radius.full,
     },
   });
 
