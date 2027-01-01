@@ -7,25 +7,19 @@ import {
   PRODUCT_STORE,
 } from "@/mockData/products";
 import { calculateDiscountPercentage } from "@/utils";
-import { Href, useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 
 const useProductDetailsScreen = () => {
   const colors = useTheme();
   const { t } = useTranslation();
   const router = useRouter();
-  // route params arrive as strings, e.g. { itemId: "1", from: "/favorites" }
-  // `from` is the screen that opened this product, used for the back button
-  const { itemId, from } = useLocalSearchParams<{
-    itemId: string;
-    from?: string;
-  }>();
+  // route params arrive as strings, e.g. { itemId: "1" }
+  const { itemId } = useLocalSearchParams<{ itemId: string }>();
   const productId = +itemId;
-  const backTo = from as Href | undefined;
   // first color is selected by default
   const [selectedColor, setSelectedColor] = useState(PRODUCT_COLORS[0].name);
   const [quantity, setQuantity] = useState(1);
-  const [isFollowingStore, setIsFollowingStore] = useState(false);
   const totalPrice = PRODUCT_PRICE * quantity;
   // pre-discount total, shown crossed out; undefined when there is no discount
   const originalTotalPrice = PRODUCT_ORIGINAL_PRICE
@@ -41,7 +35,7 @@ const useProductDetailsScreen = () => {
   };
 
   const toggleFollowStoreHandler = () => {
-    setIsFollowingStore((prev) => !prev);
+    // TODO: follow / unfollow the store
   };
 
   const openStoreHandler = () => {
@@ -51,8 +45,7 @@ const useProductDetailsScreen = () => {
   const openCartHandler = () => {
     router.push({
       pathname: "/myCart",
-      // the cart sends `from` back, so this screen's back button keeps working
-      params: { productId, from },
+      params: { productId },
     });
   };
 
@@ -60,7 +53,6 @@ const useProductDetailsScreen = () => {
     t,
     colors,
     productId,
-    backTo,
     productImages: PRODUCT_IMAGES,
     store: PRODUCT_STORE,
     colorPalette: PRODUCT_COLORS,
@@ -73,7 +65,6 @@ const useProductDetailsScreen = () => {
     originalTotalPrice,
     discountPercentage,
     addToCartHandler,
-    isFollowingStore,
     toggleFollowStoreHandler,
     openStoreHandler,
     openCartHandler,

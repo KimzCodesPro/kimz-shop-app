@@ -23,7 +23,6 @@ import useProductDetailsScreen from "./useProductDetailsScreen";
 const ProductDetailsScreen = () => {
   const {
     t,
-    backTo,
     productImages,
     store,
     colorPalette,
@@ -36,7 +35,6 @@ const ProductDetailsScreen = () => {
     originalTotalPrice,
     discountPercentage,
     addToCartHandler,
-    isFollowingStore,
     toggleFollowStoreHandler,
     openStoreHandler,
     openCartHandler,
@@ -52,7 +50,6 @@ const ProductDetailsScreen = () => {
           <TopBar
             title={t("product_title")}
             goBack
-            forceBack={backTo}
             actionBtn={{
               icon: "shopping-bag",
               onPress: openCartHandler,
@@ -102,7 +99,7 @@ const ProductDetailsScreen = () => {
             name={store.name}
             imgSrc={store.imgSrc}
             followerNumber={store.followerNumber}
-            isFollowing={isFollowingStore}
+            isFollowing={false}
             onFollowPress={toggleFollowStoreHandler}
             onPress={openStoreHandler}
           />

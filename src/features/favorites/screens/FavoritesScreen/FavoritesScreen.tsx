@@ -5,14 +5,13 @@ import { ScreenLayout } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
 import { useTranslation } from "@/hooks";
 import { FAVORITES_LIST, HAS_FAVORITES } from "@/mockData/favorites";
-import { usePathname, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import { FlashList } from "@shopify/flash-list";
 import styles from "./FavoritesScreen.styles";
 
 const FavoritesScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  const pathname = usePathname();
 
   return (
     <ScreenLayout
@@ -49,7 +48,7 @@ const FavoritesScreen = () => {
               onPress={() =>
                 router.push({
                   pathname: "/product",
-                  params: { itemId: index + 1, from: pathname },
+                  params: { itemId: index + 1 },
                 })
               }
             />

@@ -1,16 +1,15 @@
 import { useTranslation } from "@/hooks";
 import { STORE_PRODUCTS } from "@/mockData/stores";
-import { usePathname, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 
 const useStoreProductsScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  const pathname = usePathname();
 
   const openProductHandler = (itemId: number) => {
     router.push({
       pathname: "/product",
-      params: { itemId, from: pathname },
+      params: { itemId },
     });
   };
 

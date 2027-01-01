@@ -1,12 +1,11 @@
 import { useTheme, useTranslation } from "@/hooks";
 import { PRODUCTS_LIST } from "@/mockData/products";
-import { usePathname, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 
 const useHotDealsScreen = () => {
   const { t } = useTranslation();
   const colors = useTheme();
   const router = useRouter();
-  const pathname = usePathname();
 
   // TODO: show only discounted products, shows all products for now
   const products = PRODUCTS_LIST;
@@ -14,8 +13,7 @@ const useHotDealsScreen = () => {
   const openProductHandler = (itemId: number) => {
     router.push({
       pathname: "/product",
-      // `from` is this page, used by the product's back button
-      params: { itemId, from: pathname },
+      params: { itemId },
     });
   };
 

@@ -2,7 +2,7 @@ import { ProductCard, PromoBannerCard } from "@/components/ui/card";
 import { Brand, Carousel } from "@/components/ui/display";
 import { Gutter } from "@/components/ui/layout";
 import { useTranslation } from "@/hooks";
-import { usePathname, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import { View } from "react-native";
 import Section from "../Section/Section";
 import styles from "./HomeTab.styles";
@@ -11,7 +11,6 @@ import { HomeTabProps } from "./HomeTab.types";
 const HomeTab = ({ slides, products, brands }: HomeTabProps) => {
   const { t } = useTranslation();
   const router = useRouter();
-  const pathname = usePathname();
 
   return (
     <>
@@ -78,7 +77,7 @@ const HomeTab = ({ slides, products, brands }: HomeTabProps) => {
               onPress={() =>
                 router.push({
                   pathname: "/product",
-                  params: { itemId: item.id, from: pathname },
+                  params: { itemId: item.id },
                 })
               }
               isFavorite={false}
@@ -104,7 +103,7 @@ const HomeTab = ({ slides, products, brands }: HomeTabProps) => {
               onPress={() =>
                 router.push({
                   pathname: "/product",
-                  params: { itemId: item.id, from: pathname },
+                  params: { itemId: item.id },
                 })
               }
               isFavorite={false}
