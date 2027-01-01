@@ -12,11 +12,10 @@ const HomeHeader = ({
   onUserPress,
   onFavoritePress,
   onNotificationPress,
-  style,
 }: HomeHeaderProps) => {
   const { styles, colors } = useHomeHeaderStyles();
   return (
-    <View style={[styles.container, style]}>
+    <View style={styles.container}>
       <Pressable onPress={onUserPress}>
         <UserGreeting
           size="sm"

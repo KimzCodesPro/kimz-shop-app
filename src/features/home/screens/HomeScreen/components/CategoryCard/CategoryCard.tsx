@@ -11,13 +11,12 @@ const CategoryCard = ({
   productsCount,
   imgSrc,
   onPress,
-  style,
 }: CategoryCardProps) => {
   const { styles, colors } = useCategoryCardStyles();
   const { t } = useTranslation();
 
   return (
-    <Pressable onPress={onPress} style={[styles.container, style]}>
+    <Pressable onPress={onPress} style={styles.container}>
       <View style={styles.content}>
         <Typography
           textTransform="capitalize"

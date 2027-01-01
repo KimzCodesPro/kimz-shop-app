@@ -13,13 +13,12 @@ const ProductStickyFooter = ({
   totalPrice,
   originalTotalPrice,
   onAddToCart,
-  style,
 }: ProductStickyFooterProps) => {
   const { t } = useTranslation();
   const { styles, colors } = useProductStickyFooterStyles();
 
   return (
-    <View style={[styles.container, style]}>
+    <View style={styles.container}>
       <View style={styles.content}>
         {/* "Choose amount :" + quantity stepper */}
         <View style={styles.amountRow}>
