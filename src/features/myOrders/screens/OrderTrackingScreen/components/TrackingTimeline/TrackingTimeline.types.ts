@@ -1,7 +1,6 @@
-export type TrackingStage =
-  "orderPlaced" | "shipped" | "inTransit" | "delivered";
+type TrackingStage = "orderPlaced" | "shipped" | "inTransit" | "delivered";
 
-export type TrackingStep = {
+type TrackingStep = {
   stage: TrackingStage;
   date: string;
   time?: string;
