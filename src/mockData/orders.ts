@@ -100,11 +100,6 @@ const ORDER_TRACKING = {
   trackingNumber: "DHL-9847-2018",
   carrier: "DHL Express",
   estimatedDelivery: "May 20",
-  item: {
-    image: productSample,
-    title: "Bix Bag Limited Edition 229",
-    brand: "Linar 1883",
-  },
 } as const;
 
 export {
