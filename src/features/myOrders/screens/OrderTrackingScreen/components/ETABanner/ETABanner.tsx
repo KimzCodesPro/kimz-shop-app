@@ -5,11 +5,11 @@ import { View } from "react-native";
 import { ETABannerProps } from "./ETABanner.types";
 import useETABannerStyles from "./useETABannerStyles";
 
-const ETABanner = ({ title, subTitle, style }: ETABannerProps) => {
+const ETABanner = ({ title, trackingStatus, carrierName }: ETABannerProps) => {
   const { styles, colors } = useETABannerStyles();
 
   return (
-    <CardWrapper style={[styles.container, style]}>
+    <CardWrapper style={styles.container}>
       <View style={styles.iconContainer}>
         <Icon name="truck" color={colors.primary.pressed} />
       </View>
@@ -19,7 +19,7 @@ const ETABanner = ({ title, subTitle, style }: ETABannerProps) => {
           {title}
         </Typography>
         <Typography variant="xsmallRegular" color={colors.primary.pressed}>
-          {subTitle}
+          {trackingStatus} · {carrierName}
         </Typography>
       </View>
     </CardWrapper>

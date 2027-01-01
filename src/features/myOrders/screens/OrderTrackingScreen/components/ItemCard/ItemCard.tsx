@@ -1,17 +1,18 @@
-import { productSample } from "@/assets/images";
 import { Typography } from "@/components/ui/typography";
 import { CardWrapper } from "@/components/ui/card";
+import { useTranslation } from "@/hooks";
 import { Image } from "expo-image";
 import { View } from "react-native";
 import type { ItemCardProps } from "./ItemCard.types";
 import useItemCardStyles from "./useItemCardStyles";
 
-const ItemCard = ({ style }: ItemCardProps) => {
+const ItemCard = ({ image, title, brand, trackingNumber }: ItemCardProps) => {
   const { styles, colors } = useItemCardStyles();
+  const { t } = useTranslation();
 
   return (
-    <CardWrapper style={[styles.container, style]}>
-      <Image source={productSample} style={styles.image} />
+    <CardWrapper style={styles.container}>
+      <Image source={image} style={styles.image} />
 
       <View style={styles.info}>
         <Typography
@@ -19,21 +20,21 @@ const ItemCard = ({ style }: ItemCardProps) => {
           textTransform="capitalize"
           color={colors.foreground.primary}
         >
-          Bix Bag Limited Edition 229
+          {title}
         </Typography>
         <Typography
           variant="xsmallRegular"
           textTransform="capitalize"
           color={colors.foreground.tertiary}
         >
-          Linar 1883
+          {brand}
         </Typography>
         <Typography
           variant="xsmallRegular"
           textTransform="capitalize"
           color={colors.foreground.tertiary}
         >
-          Tracking # DHL-9847-2018
+          {t("orders_trackingNumber")} {trackingNumber}
         </Typography>
       </View>
     </CardWrapper>

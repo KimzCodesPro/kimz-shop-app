@@ -11,6 +11,7 @@ const useETABannerStyles = () => {
       flexDirection: "row",
       alignItems: "center",
       gap: spacing.space12.width,
+      marginBottom: spacing.space24.height,
       paddingVertical: spacing.space16.height,
       paddingHorizontal: spacing.space16.width,
       backgroundColor: colors.primary.tint,
@@ -27,8 +28,6 @@ const useETABannerStyles = () => {
     info: {
       gap: spacing.space4.height,
     },
-    title: {},
-    eta: {},
   });
 
   return { styles, colors };

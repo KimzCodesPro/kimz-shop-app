@@ -1,5 +1,3 @@
-import { StyleProp, ViewStyle } from "react-native";
-
 export type TrackingStage =
   "orderPlaced" | "shipped" | "inTransit" | "delivered";
 
@@ -13,5 +11,4 @@ export type TrackingStep = {
 export type TrackingTimelineProps = {
   steps: readonly TrackingStep[];
   activeStage: TrackingStage;
-  style?: StyleProp<ViewStyle>;
 };

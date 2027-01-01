@@ -1,5 +1,6 @@
-import { StyleProp, ViewStyle } from "react-native";
-
 export type ItemCardProps = {
-  style?: StyleProp<ViewStyle>;
+  image: string;
+  title: string;
+  brand: string;
+  trackingNumber: string;
 };

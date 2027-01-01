@@ -7,11 +7,7 @@ import { TRACKING_STAGE_LABEL } from "./TrackingTimeline.constants";
 import { TrackingTimelineProps } from "./TrackingTimeline.types";
 import useTrackingTimelineStyles from "./useTrackingTimelineStyles";
 
-const TrackingTimeline = ({
-  steps,
-  activeStage,
-  style,
-}: TrackingTimelineProps) => {
+const TrackingTimeline = ({ steps, activeStage }: TrackingTimelineProps) => {
   const { styles, colors } = useTrackingTimelineStyles();
   const { t } = useTranslation();
   const currentStageIndex = steps.findIndex(
@@ -20,7 +16,7 @@ const TrackingTimeline = ({
   //last stage delivered
 
   return (
-    <View style={[styles.container, style]}>
+    <View style={styles.container}>
       {steps.map((step, index) => {
         const isCurrentAndPrevStagePassed = index <= currentStageIndex;
         const isCurrentStage = activeStage === step.stage;

@@ -13,6 +13,7 @@ const useItemCardStyles = () => {
       flexDirection: "row",
       alignItems: "center",
       gap: spacing.space12.width,
+      marginBottom: spacing.space16.height,
     },
     image: {
       width: HS(64),

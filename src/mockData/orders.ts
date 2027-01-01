@@ -96,6 +96,17 @@ const TRACKING_STEPS = [
 
 const ACTIVE_STAGE = "inTransit";
 
+const ORDER_TRACKING = {
+  trackingNumber: "DHL-9847-2018",
+  carrier: "DHL Express",
+  estimatedDelivery: "May 20",
+  item: {
+    image: productSample,
+    title: "Bix Bag Limited Edition 229",
+    brand: "Linar 1883",
+  },
+} as const;
+
 export {
   ACTIVE_STAGE,
   HAS_HISTORY_ORDERS,
@@ -105,5 +116,6 @@ export {
   ORDER,
   ORDER_ITEMS,
   ORDER_SUMMARY,
+  ORDER_TRACKING,
   TRACKING_STEPS,
 };
