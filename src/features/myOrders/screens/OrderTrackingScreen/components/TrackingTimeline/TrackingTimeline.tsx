@@ -27,6 +27,15 @@ const TrackingTimeline = ({ steps, activeStage }: TrackingTimelineProps) => {
             <View style={styles.stepStageStatus}>
               <View
                 style={[
+                  styles.stepStageStatusLine,
+                  isCurrentAndPrevStagePassed &&
+                    !isCurrentStage &&
+                    styles.stepStageStatusLinePassed,
+                  isLastStep && styles.stepStageStatusLineLast,
+                ]}
+              />
+              <View
+                style={[
                   styles.stepStageStatusIndicatorDefault,
                   isCurrentAndPrevStagePassed && !isCurrentStage
                     ? styles.stepStageStatusIndicatorSuccess
@@ -45,15 +54,6 @@ const TrackingTimeline = ({ steps, activeStage }: TrackingTimelineProps) => {
                   <View style={styles.stepStageStatusIndicatorCurrentInner} />
                 )}
               </View>
-              <View
-                style={[
-                  styles.stepStageStatusLine,
-                  isCurrentAndPrevStagePassed &&
-                    !isCurrentStage &&
-                    styles.stepStageStatusLinePassed,
-                  isLastStep && styles.stepStageStatusLineLast,
-                ]}
-              />
             </View>
             <View style={styles.stepStageInfo}>
               <View style={styles.stepStageInfoHeader}>

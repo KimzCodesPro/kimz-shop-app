@@ -6,7 +6,8 @@ import {
   ORDER_TRACKING,
   TRACKING_STEPS,
 } from "@/mockData/orders";
-import { ETABanner, TrackingTimeline } from "./components";
+import { TrackingInfoCard, TrackingTimeline } from "./components";
+import styles from "./OrderTrackingScreen.styles";
 
 const OrderTrackingScreen = () => {
   const { t } = useTranslation();
@@ -16,9 +17,10 @@ const OrderTrackingScreen = () => {
     <ScreenLayout
       scrollable
       renderTopBar={() => <TopBar title={t("orders_trackingTitle")} goBack />}
+      contentContainerStyle={styles.content}
     >
-      <ETABanner
-        title={`${t("orders_arriving")} ${estimatedDelivery}`}
+      <TrackingInfoCard
+        arrivingDate={estimatedDelivery}
         carrierName={carrier}
         trackingNumber={trackingNumber}
       />

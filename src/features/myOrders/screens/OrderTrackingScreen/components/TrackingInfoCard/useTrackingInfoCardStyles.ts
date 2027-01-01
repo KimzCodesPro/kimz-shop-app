@@ -1,9 +1,9 @@
-import { useTheme } from "@/hooks";
 import { radius, spacing } from "@/constants";
+import { useTheme } from "@/hooks";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
 
-const useETABannerStyles = () => {
+const useTrackingInfoCardStyles = () => {
   const colors = useTheme();
 
   const styles = StyleSheet.create({
@@ -11,7 +11,6 @@ const useETABannerStyles = () => {
       flexDirection: "row",
       alignItems: "center",
       gap: spacing.space12.width,
-      marginBottom: spacing.space24.height,
       paddingVertical: spacing.space16.height,
       paddingHorizontal: spacing.space16.width,
       backgroundColor: colors.primary.tint,
@@ -33,4 +32,4 @@ const useETABannerStyles = () => {
   return { styles, colors };
 };
 
-export default useETABannerStyles;
+export default useTrackingInfoCardStyles;

@@ -3,11 +3,11 @@ import { CardWrapper } from "@/components/ui/card";
 import { Typography } from "@/components/ui/typography";
 import { useTranslation } from "@/hooks";
 import { View } from "react-native";
-import { ETABannerProps } from "./ETABanner.types";
-import useETABannerStyles from "./useETABannerStyles";
+import { TrackingInfoCardProps } from "./TrackingInfoCard.types";
+import useTrackingInfoCardStyles from "./useTrackingInfoCardStyles";
 
-const ETABanner = ({ title, carrierName, trackingNumber }: ETABannerProps) => {
-  const { styles, colors } = useETABannerStyles();
+const TrackingInfoCard = ({ arrivingDate, carrierName, trackingNumber }: TrackingInfoCardProps) => {
+  const { styles, colors } = useTrackingInfoCardStyles();
   const { t } = useTranslation();
 
   return (
@@ -18,7 +18,7 @@ const ETABanner = ({ title, carrierName, trackingNumber }: ETABannerProps) => {
 
       <View style={styles.info}>
         <Typography variant="smallBold" color={colors.foreground.primary}>
-          {title}
+          {t("orders_arriving")} {arrivingDate}
         </Typography>
         <Typography variant="xsmallRegular" color={colors.primary.pressed}>
           {carrierName}
@@ -31,4 +31,4 @@ const ETABanner = ({ title, carrierName, trackingNumber }: ETABannerProps) => {
   );
 };
 
-export default ETABanner;
+export default TrackingInfoCard;
