@@ -10,7 +10,7 @@ import { calculateDiscountPercentage } from "@/utils";
 import { Href, useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 
-const useProductScreen = () => {
+const useProductDetailsScreen = () => {
   const colors = useTheme();
   const { t } = useTranslation();
   const router = useRouter();
@@ -80,4 +80,4 @@ const useProductScreen = () => {
   };
 };
 
-export default useProductScreen;
+export default useProductDetailsScreen;

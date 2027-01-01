@@ -1,7 +1,7 @@
-import { ProductScreen } from "@/features/product";
+import { ProductDetailsScreen } from "@/features/productDetails";
 
 const Product = () => {
-  return <ProductScreen />;
+  return <ProductDetailsScreen />;
 };
 
 export default Product;

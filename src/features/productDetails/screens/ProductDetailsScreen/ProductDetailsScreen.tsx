@@ -17,10 +17,10 @@ import {
   ProductStickyFooter,
   StockBadge,
 } from "./components";
-import styles from "./ProductScreen.styles";
-import useProductScreen from "./useProductScreen";
+import styles from "./ProductDetailsScreen.styles";
+import useProductDetailsScreen from "./useProductDetailsScreen";
 
-const ProductScreen = () => {
+const ProductDetailsScreen = () => {
   const {
     t,
     backTo,
@@ -41,7 +41,7 @@ const ProductScreen = () => {
     openStoreHandler,
     openCartHandler,
     colors,
-  } = useProductScreen();
+  } = useProductDetailsScreen();
 
   return (
     <ScreenLayout
@@ -129,4 +129,4 @@ const ProductScreen = () => {
   );
 };
 
-export default ProductScreen;
+export default ProductDetailsScreen;
