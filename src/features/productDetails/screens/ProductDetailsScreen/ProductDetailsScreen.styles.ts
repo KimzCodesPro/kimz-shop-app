@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.space16.height,
   },
   descriptionRow: {
-    marginBottom: VS(140),
+    marginBottom: VS(110),
   },
 });
 
