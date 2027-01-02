@@ -82,6 +82,10 @@ const HS = (size: number) =>
 //   • borderRadius on pill shapes        → borderRadius: VS(24) // half of height
 //   • translateY in animations           → translateY: VS(100)
 //
+// ❌ DON'T USE FOR the height of CIRCLES or SQUARES — use HS for both:
+//   ✅ width: HS(32), height: HS(32)   → stays a circle
+//   ❌ width: HS(32), height: VS(32)   → becomes a pill on many Android phones
+//
 // 💡 NON-SQUARE IMAGES (e.g. banner, hero):
 //   Use HS for width and VS for height — they have their own aspect ratio
 //   that's allowed to flex slightly across devices.
