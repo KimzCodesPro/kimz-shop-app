@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import colors from "./colors";
+import colors from "./colors.json";
 import { ThemeColors } from "../../types/theme.types";
 
 const initialState: ThemeColors = colors;

@@ -1,4 +1,4 @@
-import colors from "@/store/theme/colors";
+import colors from "../store/theme/colors.json";
 
 export type Theme = "light" | "dark" | "system";
 
