@@ -3,8 +3,8 @@ import { useRef, useState } from "react";
 import { View } from "react-native";
 import { Carousel, CarouselRef } from "react-native-reanimated-carousel";
 import { DEFAULT_AUTOPLAY_INTERVAL } from "./Carousel.constants";
-import PaginationDot from "./PaginationDot/PaginationDot";
 import { CarouselProps } from "./Carousel.types";
+import PaginationDot from "./PaginationDot/PaginationDot";
 import useCarouselStyles from "./useCarouselStyles";
 
 const RNCarousel = <T,>({
@@ -15,8 +15,8 @@ const RNCarousel = <T,>({
   loop = false,
   autoplay = false,
   autoplayInterval = DEFAULT_AUTOPLAY_INTERVAL,
-  style,
   indicatorContainerStyle,
+  style,
 }: CarouselProps<T>) => {
   const ref = useRef<CarouselRef>(null);
   const [activeIndex, setActiveIndex] = useState(0);

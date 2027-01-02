@@ -77,7 +77,7 @@ const HomeTab = ({ slides, products, brands }: HomeTabProps) => {
               onPress={() =>
                 router.push({
                   pathname: "/product",
-                  params: { itemId: item.id },
+                  params: { id: item.id },
                 })
               }
               isFavorite={false}
@@ -103,7 +103,7 @@ const HomeTab = ({ slides, products, brands }: HomeTabProps) => {
               onPress={() =>
                 router.push({
                   pathname: "/product",
-                  params: { itemId: item.id },
+                  params: { id: item.id },
                 })
               }
               isFavorite={false}

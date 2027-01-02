@@ -1,7 +1,7 @@
 import { radius } from "@/constants";
 import { useTheme } from "@/hooks";
 import { StatusVariant } from "@/types";
-import { HS, VS } from "@/utils";
+import { HS } from "@/utils";
 import { StyleSheet } from "react-native";
 import { getStatusHaloColors } from "./StatusHalo.helpers";
 
@@ -13,7 +13,7 @@ const useStatusHaloStyles = (variant: StatusVariant) => {
   const styles = StyleSheet.create({
     halo: {
       width: HS(130),
-      height: VS(130),
+      height: HS(130),
       borderRadius: radius.full,
       alignItems: "center",
       justifyContent: "center",
@@ -21,7 +21,7 @@ const useStatusHaloStyles = (variant: StatusVariant) => {
     },
     inner: {
       width: HS(90),
-      height: VS(90),
+      height: HS(90),
       borderRadius: radius.full,
       alignItems: "center",
       justifyContent: "center",

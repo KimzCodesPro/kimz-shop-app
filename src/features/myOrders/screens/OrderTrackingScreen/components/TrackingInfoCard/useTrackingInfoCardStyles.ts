@@ -1,6 +1,6 @@
 import { radius, spacing } from "@/constants";
 import { useTheme } from "@/hooks";
-import { HS, VS } from "@/utils";
+import { HS } from "@/utils";
 import { StyleSheet } from "react-native";
 
 const useTrackingInfoCardStyles = () => {
@@ -21,7 +21,7 @@ const useTrackingInfoCardStyles = () => {
       justifyContent: "center",
       backgroundColor: colors.background.base,
       width: HS(40),
-      height: VS(40),
+      height: HS(40),
       borderRadius: radius.full,
     },
     info: {

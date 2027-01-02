@@ -48,7 +48,7 @@ const FavoritesScreen = () => {
               onPress={() =>
                 router.push({
                   pathname: "/product",
-                  params: { itemId: index + 1 },
+                  params: { id: index + 1 },
                 })
               }
             />

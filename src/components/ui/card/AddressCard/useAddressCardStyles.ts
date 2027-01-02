@@ -12,7 +12,7 @@ const useAddressCardStyles = () => {
       top: VS(5),
       start: HS(5),
       width: HS(17),
-      height: VS(17),
+      height: HS(17),
       backgroundColor: colors.primary.base,
       alignItems: "center",
       justifyContent: "center",

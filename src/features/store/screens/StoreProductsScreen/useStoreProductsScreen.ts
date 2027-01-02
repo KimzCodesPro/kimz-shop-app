@@ -6,10 +6,10 @@ const useStoreProductsScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
 
-  const openProductHandler = (itemId: number) => {
+  const openProductHandler = (id: number) => {
     router.push({
       pathname: "/product",
-      params: { itemId },
+      params: { id },
     });
   };
 

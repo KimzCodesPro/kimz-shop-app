@@ -1,6 +1,6 @@
 import { radius, spacing } from "@/constants";
 import { useTheme } from "@/hooks";
-import { HS, VS } from "@/utils";
+import { HS } from "@/utils";
 import { StyleSheet } from "react-native";
 
 const useOrderCardStyles = () => {
@@ -26,7 +26,7 @@ const useOrderCardStyles = () => {
     },
     productImage: {
       width: HS(28),
-      height: VS(28),
+      height: HS(28),
       borderRadius: radius.full,
       borderWidth: 2,
       borderColor: colors.background.base,

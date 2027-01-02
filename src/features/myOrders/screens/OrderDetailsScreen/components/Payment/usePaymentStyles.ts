@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { radius, spacing } from "@/constants";
 import { useTheme } from "@/hooks";
-import { HS, VS } from "@/utils";
+import { HS } from "@/utils";
 import { StyleSheet } from "react-native";
 
 const usePaymentStyles = () => {

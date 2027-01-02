@@ -38,7 +38,7 @@ const MyCartScreen = () => {
             goBack
             forceBack={{
               pathname: "/product",
-              params: { itemId: productId },
+              params: { id: productId },
             }}
           />
         ) : (

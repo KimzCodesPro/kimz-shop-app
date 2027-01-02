@@ -1,6 +1,6 @@
 import { radius, spacing } from "@/constants";
 import { useTheme } from "@/hooks";
-import { HS, VS } from "@/utils";
+import { HS } from "@/utils";
 import { StyleSheet } from "react-native";
 
 const useNotificationItemStyles = () => {
@@ -13,7 +13,7 @@ const useNotificationItemStyles = () => {
     },
     iconWrapper: {
       width: HS(48),
-      height: VS(48),
+      height: HS(48),
       backgroundColor: colors.background.surface,
       alignItems: "center",
       justifyContent: "center",

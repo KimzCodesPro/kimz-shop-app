@@ -1,6 +1,6 @@
 import { radius, spacing } from "@/constants";
 import { useTheme } from "@/hooks";
-import { HS, VS } from "@/utils";
+import { HS } from "@/utils";
 import { StyleSheet } from "react-native";
 import { IMAGE_HEIGHT } from "./ProductCard.constants";
 import { ProductCardImageHeight } from "./ProductCard.types";
@@ -26,7 +26,7 @@ const useProductCardStyles = (imageHeight: ProductCardImageHeight) => {
       top: spacing.space8.height,
       end: spacing.space8.width,
       backgroundColor: colors.background.base,
-      height: VS(32),
+      height: HS(32),
       width: HS(32),
       borderRadius: radius.full,
       alignItems: "center",

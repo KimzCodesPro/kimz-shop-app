@@ -26,7 +26,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    gap: spacing.space8.width,
   },
   titleRow: {
     flexDirection: "row",
@@ -42,7 +41,6 @@ const styles = StyleSheet.create({
   },
   descriptionRow: {
     marginBottom: VS(140),
-    // extra space to accommodate the sticky footer
   },
 });
 

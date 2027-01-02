@@ -1,6 +1,6 @@
 import { opacity, radius } from "@/constants";
 import { useTheme } from "@/hooks";
-import { HS, VS } from "@/utils";
+import { HS } from "@/utils";
 import { StyleSheet } from "react-native";
 import { getIconButtonColors } from "./IconButton.helpers";
 import { IconButtonVariant } from "./IconButton.types";
@@ -16,7 +16,7 @@ const useIconButtonStyles = (
   const styles = StyleSheet.create({
     button: {
       width: HS(49),
-      height: VS(49),
+      height: HS(49),
       alignItems: "center",
       justifyContent: "center",
       borderRadius: radius.sm,

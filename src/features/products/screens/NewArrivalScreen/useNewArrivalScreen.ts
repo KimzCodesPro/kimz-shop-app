@@ -10,10 +10,10 @@ const useNewArrivalScreen = () => {
   // TODO: sort by newest once products have a date
   const products = PRODUCTS_LIST;
 
-  const openProductHandler = (itemId: number) => {
+  const openProductHandler = (id: number) => {
     router.push({
       pathname: "/product",
-      params: { itemId },
+      params: { id },
     });
   };
 

@@ -10,10 +10,10 @@ const useHotDealsScreen = () => {
   // TODO: show only discounted products, shows all products for now
   const products = PRODUCTS_LIST;
 
-  const openProductHandler = (itemId: number) => {
+  const openProductHandler = (id: number) => {
     router.push({
       pathname: "/product",
-      params: { itemId },
+      params: { id },
     });
   };
 

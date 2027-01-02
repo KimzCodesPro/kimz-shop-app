@@ -1,6 +1,6 @@
 import { radius, spacing } from "@/constants";
 import { useTheme } from "@/hooks";
-import { HS, VS } from "@/utils";
+import { HS } from "@/utils";
 import { StyleSheet } from "react-native";
 
 const useProductLineItemCardStyles = () => {
@@ -14,7 +14,7 @@ const useProductLineItemCardStyles = () => {
     },
     image: {
       width: HS(60),
-      height: VS(60),
+      height: HS(60),
       borderRadius: radius.md,
     },
     info: {

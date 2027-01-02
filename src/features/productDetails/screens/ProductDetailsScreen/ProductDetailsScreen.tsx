@@ -81,21 +81,21 @@ const ProductDetailsScreen = () => {
             <StockBadge stockStatus="inStock" />
           </View>
         </View>
-        <Gutter>
-          <View style={styles.titleRow}>
-            <Typography variant="mediumBold" color={colors.foreground.primary}>
-              Box Bag Linar 1883
-            </Typography>
-            <FavoriteButton isFavorite={true} />
-          </View>
+        <Gutter style={styles.titleRow}>
+          <Typography variant="mediumBold" color={colors.foreground.primary}>
+            Box Bag Linar 1883
+          </Typography>
+          <FavoriteButton isFavorite={true} />
+        </Gutter>
+        <Gutter style={styles.colorSwitcherRow}>
           <ColorSwitcher
             selectedColor={selectedColor}
             colorPalette={colorPalette}
             onColorChange={colorChangeHandler}
-            style={styles.colorSwitcherRow}
           />
+        </Gutter>
+        <Gutter style={styles.storeRow}>
           <StoreCard
-            style={styles.storeRow}
             name={store.name}
             imgSrc={store.imgSrc}
             followerNumber={store.followerNumber}
@@ -103,10 +103,11 @@ const ProductDetailsScreen = () => {
             onFollowPress={toggleFollowStoreHandler}
             onPress={openStoreHandler}
           />
+        </Gutter>
+        <Gutter style={styles.descriptionRow}>
           <Typography
             variant="smallRegular"
             color={colors.foreground.secondary}
-            style={styles.descriptionRow}
           >
             Lorem Ipsum is simply dummy text of the printing and typesetting
             industry. Lorem Ipsum has been the industrys standard

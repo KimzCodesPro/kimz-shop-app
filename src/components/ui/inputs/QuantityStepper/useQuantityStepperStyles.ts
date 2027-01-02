@@ -1,4 +1,4 @@
-import { radius } from "@/constants";
+import { radius, spacing } from "@/constants";
 import { useTheme } from "@/hooks";
 import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
@@ -21,7 +21,7 @@ const useQuantityStepperStyles = (size: QuantityStepperSize) => {
       borderRadius: radius.full,
       borderColor: colors.border.default,
       backgroundColor: colors.background.base,
-      paddingHorizontal: HS(4),
+      paddingHorizontal: spacing.space4.width,
     },
     increase: {
       width: HS(currentSize.button),

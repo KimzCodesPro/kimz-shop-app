@@ -11,7 +11,7 @@ const useRadioStyles = (isSelected: boolean, disabled?: boolean) => {
       justifyContent: "center",
       alignItems: "center",
       width: HS(20),
-      height: VS(20),
+      height: HS(20),
       borderRadius: Math.min(HS(20), VS(20)) / 2,
       borderWidth: 1.5,
       borderColor: isSelected ? colors.primary.base : colors.border.default,
@@ -23,7 +23,7 @@ const useRadioStyles = (isSelected: boolean, disabled?: boolean) => {
     // compound with it and render the dot darker than the ring.
     innerIndicator: {
       width: HS(10),
-      height: VS(10),
+      height: HS(10),
       borderRadius: radius.full,
       backgroundColor: isSelected
         ? colors.primary.base

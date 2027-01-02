@@ -1,7 +1,7 @@
 import radius from "@/constants/radius";
 import spacing from "@/constants/spacing";
 import { useTheme } from "@/hooks";
-import { HS, VS } from "@/utils";
+import { HS } from "@/utils";
 import { StyleSheet } from "react-native";
 
 const useBrandStyles = () => {
@@ -14,7 +14,7 @@ const useBrandStyles = () => {
     },
     logo: {
       width: HS(64),
-      height: VS(64),
+      height: HS(64),
       borderRadius: radius.full,
     },
   });

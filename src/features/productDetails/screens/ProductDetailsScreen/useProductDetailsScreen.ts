@@ -14,21 +14,20 @@ const useProductDetailsScreen = () => {
   const colors = useTheme();
   const { t } = useTranslation();
   const router = useRouter();
-  // route params arrive as strings, e.g. { itemId: "1" }
-  const { itemId } = useLocalSearchParams<{ itemId: string }>();
-  const productId = +itemId;
+  // route params arrive as strings, e.g. { id: "1" }
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const productId = +id;
   // first color is selected by default
   const [selectedColor, setSelectedColor] = useState(PRODUCT_COLORS[0].name);
   const [quantity, setQuantity] = useState(1);
   const totalPrice = PRODUCT_PRICE * quantity;
   // pre-discount total, shown crossed out; undefined when there is no discount
-  const originalTotalPrice = PRODUCT_ORIGINAL_PRICE
-    ? PRODUCT_ORIGINAL_PRICE * quantity
-    : undefined;
+  const originalTotalPrice = PRODUCT_ORIGINAL_PRICE * quantity;
   // e.g. "-20%", or "" when there is no discount
-  const discountPercentage = PRODUCT_ORIGINAL_PRICE
-    ? calculateDiscountPercentage(PRODUCT_ORIGINAL_PRICE, PRODUCT_PRICE)
-    : "";
+  const discountPercentage = calculateDiscountPercentage(
+    PRODUCT_ORIGINAL_PRICE,
+    PRODUCT_PRICE,
+  );
 
   const addToCartHandler = () => {
     // TODO: add { productId, selectedColor, quantity } to the cart

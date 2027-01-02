@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { useTheme } from "@/hooks";
 import { radius, spacing } from "@/constants";
-import { HS, VS } from "@/utils";
 import { StyleSheet } from "react-native";
 
 const useCurrentPillStyles = () => {

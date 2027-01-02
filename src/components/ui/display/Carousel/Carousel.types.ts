@@ -8,9 +8,9 @@ type CarouselBaseProps<T> = {
   renderItem: (item: T) => ReactElement;
   paginationDotType?: PaginationDotType;
   loop?: boolean;
-  style?: StyleProp<ViewStyle>;
   // style for the pagination dots container, e.g. to overlay them on the slides
   indicatorContainerStyle?: StyleProp<ViewStyle>;
+  style?: StyleProp<ViewStyle>;
 };
 
 type CarouselPropsAutoplay =

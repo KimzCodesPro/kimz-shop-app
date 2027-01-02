@@ -1,7 +1,7 @@
 import radius from "@/constants/radius";
 import spacing from "@/constants/spacing";
 import { useTheme } from "@/hooks";
-import { HS, VS } from "@/utils";
+import { HS } from "@/utils";
 import { StyleSheet } from "react-native";
 
 const useHomeHeaderStyles = () => {
@@ -19,7 +19,7 @@ const useHomeHeaderStyles = () => {
     },
     notificationIndicator: {
       width: HS(6),
-      height: VS(6),
+      height: HS(6),
       borderRadius: radius.full,
       backgroundColor: colors.danger.base,
       position: "absolute",

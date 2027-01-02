@@ -8,7 +8,7 @@ export type ColorOption = {
 export type ColorSwitcherProps = {
   // name of the selected color, must match one of colorPalette's names
   selectedColor: string;
-  colorPalette: ColorOption[];
+  colorPalette: readonly ColorOption[];
   onColorChange: (colorName: string) => void;
   style?: StyleProp<ViewStyle>;
 };

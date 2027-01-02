@@ -1,6 +1,6 @@
 import Icon from "@/components/icons";
 import { useEffect, useState } from "react";
-import { TouchableOpacity, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { Typography } from "../../typography";
 import { QuantityStepperProps } from "./QuantityStepper.types";
 import useQuantityStepperStyles from "./useQuantityStepperStyles";
@@ -29,19 +29,19 @@ const QuantityStepper = ({
 
   return (
     <View style={styles.container}>
-      <TouchableOpacity style={styles.decrease} onPress={handleDecrease}>
+      <Pressable style={styles.decrease} onPress={handleDecrease}>
         <Icon
           size={iconSize}
           name="minus"
           color={colors.foreground.secondary}
         />
-      </TouchableOpacity>
+      </Pressable>
       <Typography variant="smallBold" color={colors.foreground.primary}>
         {quantity}
       </Typography>
-      <TouchableOpacity style={styles.increase} onPress={handleIncrease}>
+      <Pressable style={styles.increase} onPress={handleIncrease}>
         <Icon size={iconSize} name="plus" color={colors.foreground.contrast} />
-      </TouchableOpacity>
+      </Pressable>
     </View>
   );
 };

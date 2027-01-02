@@ -31,7 +31,7 @@ const useToasterStyles = (type: ToastType) => {
       justifyContent: "center",
       alignItems: "center",
       width: HS(28),
-      height: VS(28),
+      height: HS(28),
       borderRadius: radius.full,
       backgroundColor: toasterColors.iconBackground,
     },

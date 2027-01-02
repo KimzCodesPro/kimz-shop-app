@@ -16,10 +16,10 @@ const useStoreScreen = () => {
     router.push("/store/products");
   };
 
-  const openProductHandler = (itemId: number) => {
+  const openProductHandler = (id: number) => {
     router.push({
       pathname: "/product",
-      params: { itemId },
+      params: { id },
     });
   };
 

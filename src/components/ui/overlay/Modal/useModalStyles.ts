@@ -40,7 +40,7 @@ const useModalStyles = () => {
       position: "absolute",
       top: spacing.space12.height,
       end: spacing.space12.width,
-      height: VS(32),
+      height: HS(32),
       width: HS(32),
       backgroundColor: colors.background.surface,
       borderRadius: radius.full,
