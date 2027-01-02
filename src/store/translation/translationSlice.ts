@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import translation from "./translation.json";
+import translation from "./translation";
 
 type InitialStateType = typeof translation;
 

@@ -1,4 +1,4 @@
-import translation from "@/store/translation/translation.json";
+import translation from "@/store/translation/translation";
 
 export type Language = "en" | "ar";
 

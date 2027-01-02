@@ -1,7 +1,7 @@
 import { forcesRTL } from "@/constants";
 import { persistor } from "@/store";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import translation from "@/store/translation/translation.json";
+import translation from "@/store/translation/translation";
 import {
   setEnableNotifications,
   setLanguage,
