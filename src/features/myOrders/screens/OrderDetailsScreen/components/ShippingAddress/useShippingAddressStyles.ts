@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import { useTheme } from "@/hooks";
 import spacing from "@/constants/spacing";
 import { StyleSheet } from "react-native";

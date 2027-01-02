@@ -1,6 +1,6 @@
 import { StyleProp, ViewStyle } from "react-native";
 
-export type Sizes = "sm" | "md" | "lg";
+export type AvatarSize = "sm" | "md" | "lg";
 
 type AvatarBaseProps = { imgSrc: string; style?: StyleProp<ViewStyle> };
 type AvatarTypeProps =

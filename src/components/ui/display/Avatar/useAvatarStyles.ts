@@ -2,33 +2,21 @@ import { useTheme } from "@/hooks";
 import { radius } from "@/constants";
 import { HS } from "@/utils";
 import { StyleSheet } from "react-native";
-import { Sizes } from "./Avatar.types";
+import { AVATAR_SIZE } from "./Avatar.constants";
+import { AvatarSize } from "./Avatar.types";
 
-const sizes = {
-  sm: {
-    width: HS(44),
-    height: HS(44),
-  },
-  md: {
-    width: HS(60),
-    height: HS(60),
-  },
-  lg: {
-    width: HS(120),
-    height: HS(120),
-  },
-} as const;
-
-const useAvatarStyles = (size: Sizes) => {
+const useAvatarStyles = (size: AvatarSize) => {
   const colors = useTheme();
+
+  const currentSize = HS(AVATAR_SIZE[size]);
 
   const styles = StyleSheet.create({
     container: {
       alignSelf: "center",
     },
     img: {
-      width: sizes[size].width,
-      height: sizes[size].height,
+      width: currentSize,
+      height: currentSize,
       borderRadius: radius.full,
       overflow: "hidden",
     },

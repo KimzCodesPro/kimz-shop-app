@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import { radius, spacing } from "@/constants";
 import { useTheme } from "@/hooks";
 import { HS } from "@/utils";
