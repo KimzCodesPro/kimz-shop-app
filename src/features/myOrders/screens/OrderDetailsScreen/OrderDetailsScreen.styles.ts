@@ -3,6 +3,9 @@ import { VS } from "@/utils/scaling";
 import { StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({
+  cancelModalContent: {
+    gap: spacing.space12.height,
+  },
   content: {
     paddingBottom: VS(85),
   },

@@ -2,6 +2,7 @@ import { productSample } from "@/assets/images";
 
 const MY_ORDERS_LIST = [
   {
+    id: "1",
     orderNumber: "#10234",
     products: [
       { id: "1", title: "Marc Jacobs Mini", imgSrc: productSample },
@@ -12,6 +13,7 @@ const MY_ORDERS_LIST = [
     status: "onProgress",
   },
   {
+    id: "2",
     orderNumber: "#10235",
     products: [{ id: "4", title: "Fourth Item", imgSrc: productSample }],
     total: 129,
@@ -21,12 +23,14 @@ const MY_ORDERS_LIST = [
 
 const HISTORY_ORDERS_LIST = [
   {
+    id: "3",
     orderNumber: "#10120",
     products: [{ id: "5", title: "Fifth Item", imgSrc: productSample }],
     total: 59,
     status: "completed",
   },
   {
+    id: "4",
     orderNumber: "#10121",
     products: [{ id: "6", title: "Sixth Item", imgSrc: productSample }],
     total: 99,

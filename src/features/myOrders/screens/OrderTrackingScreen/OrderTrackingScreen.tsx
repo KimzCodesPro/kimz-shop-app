@@ -6,10 +6,15 @@ import {
   ORDER_TRACKING,
   TRACKING_STEPS,
 } from "@/mockData/orders";
+import { useLocalSearchParams } from "expo-router";
 import { TrackingInfoCard, TrackingTimeline } from "./components";
 import styles from "./OrderTrackingScreen.styles";
 
 const OrderTrackingScreen = () => {
+  const { orderId } = useLocalSearchParams<{
+    orderId: string;
+  }>();
+  console.log(orderId);
   const { t } = useTranslation();
   const { trackingNumber, carrier, estimatedDelivery } = ORDER_TRACKING;
 

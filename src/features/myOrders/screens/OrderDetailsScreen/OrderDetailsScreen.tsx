@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/inputs";
 import {
   Gutter,
   ScreenLayout,
@@ -5,9 +6,9 @@ import {
   VerticalScrollView,
 } from "@/components/ui/layout";
 import { TopBar } from "@/components/ui/navigations";
-import { useTranslation } from "@/hooks";
+import { Modal } from "@/components/ui/overlay";
 import { ORDER, ORDER_ITEMS, ORDER_SUMMARY } from "@/mockData/orders";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { View } from "react-native";
 import {
   ItemList,
   OrderDetailsStickyFooter,
@@ -17,19 +18,16 @@ import {
   ShippingAddress,
 } from "./components";
 import styles from "./OrderDetailsScreen.styles";
+import useOrderDetailsScreen from "./useOrderDetailsScreen";
 
 const OrderDetailsScreen = () => {
-  const { t } = useTranslation();
-  const router = useRouter();
-  const { status } = useLocalSearchParams<{
-    status: "onProgress" | "completed" | "canceled";
-  }>();
-
-  const trackOrderHandler = () =>
-    router.push({
-      pathname: "/myOrders/orderTracking",
-      params: { status },
-    });
+  const {
+    t,
+    cancelConfirm,
+    setCancelConfirm,
+    trackOrderHandler,
+    cancelOrderHandler,
+  } = useOrderDetailsScreen();
 
   return (
     <ScreenLayout
@@ -98,9 +96,30 @@ const OrderDetailsScreen = () => {
         </Gutter>
       </VerticalScrollView>
       {/* only an order still on its way can be tracked */}
-      {status === "onProgress" && (
-        <OrderDetailsStickyFooter onPress={trackOrderHandler} />
-      )}
+      <OrderDetailsStickyFooter
+        onCancel={() => setCancelConfirm(true)}
+        onTrack={trackOrderHandler}
+      />
+      {/* cancel order dialog */}
+      <Modal
+        title={t("orders_cancelDialogTitle")}
+        description={t("orders_cancelDialogDesc", {
+          number: ORDER.orderNumber,
+        })}
+        visible={cancelConfirm}
+      >
+        <View style={styles.cancelModalContent}>
+          <Button
+            title={t("orders_cancelDialogKeep")}
+            onPress={() => setCancelConfirm(false)}
+          />
+          <Button
+            variant="link-danger"
+            title={t("orders_detailsCancelButton")}
+            onPress={cancelOrderHandler}
+          />
+        </View>
+      </Modal>
     </ScreenLayout>
   );
 };

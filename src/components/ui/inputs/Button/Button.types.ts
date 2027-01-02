@@ -3,7 +3,13 @@ import { StyleProp, ViewStyle } from "react-native";
 
 export type ButtonSize = "sm" | "lg";
 export type ButtonVariant =
-  "primary" | "primary-outline" | "chip" | "link" | "link-danger" | "ghost";
+  | "primary"
+  | "danger"
+  | "primary-outline"
+  | "chip"
+  | "link"
+  | "link-danger"
+  | "ghost";
 
 export type ButtonProps = {
   title: string;

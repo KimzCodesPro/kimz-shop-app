@@ -20,7 +20,7 @@ const OrderList = ({ orders }: OrderListProps) => {
           onDetailsPress={() =>
             router.push({
               pathname: "/myOrders/orderDetails",
-              params: { status: item.status },
+              params: { id: item.id },
             })
           }
           onTrackingPress={() =>

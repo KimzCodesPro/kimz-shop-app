@@ -7,6 +7,7 @@ export type OrderProduct = {
 };
 
 export type Order = {
+  id: string;
   orderNumber: string;
   products: readonly OrderProduct[];
   total: number;

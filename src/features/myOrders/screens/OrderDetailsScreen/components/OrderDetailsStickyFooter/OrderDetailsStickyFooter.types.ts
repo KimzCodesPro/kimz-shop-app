@@ -1,3 +1,4 @@
 export type OrderDetailsStickyFooterProps = {
-  onPress: () => void;
+  onCancel: () => void;
+  onTrack: () => void;
 };

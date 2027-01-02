@@ -5,7 +5,8 @@ import { OrderDetailsStickyFooterProps } from "./OrderDetailsStickyFooter.types"
 import useOrderDetailsStickyFooterStyles from "./useOrderDetailsStickyFooterStyles";
 
 const OrderDetailsStickyFooter = ({
-  onPress,
+  onCancel,
+  onTrack,
 }: OrderDetailsStickyFooterProps) => {
   const { t } = useTranslation();
   const { styles } = useOrderDetailsStickyFooterStyles();
@@ -13,9 +14,16 @@ const OrderDetailsStickyFooter = ({
   return (
     <View style={styles.container}>
       <Button
+        title={t("orders_detailsCancelButton")}
+        variant="danger"
+        onPress={onCancel}
+        style={styles.cancelButton}
+      />
+      <Button
         title={t("orders_detailsTrackButton")}
         variant="primary"
-        onPress={onPress}
+        onPress={onTrack}
+        style={styles.trackButton}
       />
     </View>
   );
