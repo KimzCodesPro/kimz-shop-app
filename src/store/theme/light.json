@@ -1,0 +1,42 @@
+{
+  "foreground": {
+    "primary": "#0f1117",
+    "secondary": "#4b5563",
+    "tertiary": "#9ca3af",
+    "contrast": "#ffffff"
+  },
+  "background": {
+    "base": "#ffffff",
+    "surface": "#f8fafc",
+    "surfaceRaised": "#f1f5f9",
+    "card": "#ffffff",
+    "overlay": "#0f111780"
+  },
+  "border": {
+    "default": "#e5e7eb"
+  },
+  "primary": {
+    "base": "#2196f3",
+    "pressed": "#1565c0",
+    "tint": "#e3f2fd",
+    "mid": "#bbdefb"
+  },
+  "success": {
+    "base": "#25d366",
+    "strong": "#1faa54",
+    "tint": "#dcfce7"
+  },
+  "danger": {
+    "base": "#ef4444",
+    "strong": "#b91c1c",
+    "tint": "#fef2f2"
+  },
+  "warning": {
+    "base": "#f59e0b",
+    "tint": "#fef3c7"
+  },
+  "misc": {
+    "shadow": "#000000",
+    "rating": "#fbbf24"
+  }
+}
